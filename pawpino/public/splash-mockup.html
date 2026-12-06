@@ -16,15 +16,17 @@
   svg { display:block; width:100%; height:auto; overflow:visible }
   /* the yellow IS the paw: a solid paw silhouette blown up around the pair so it fills the screen, shrinking to its real size */
   .paw { transform-origin:1065px 350px; animation: gather .9s 2.4s cubic-bezier(.7,0,.6,1) both }
+  /* a hairline yellow stroke hides antialiasing seams between the paw's pieces while it is blown up */
+  .paw path { stroke:#FFC531; stroke-width:3; stroke-linejoin:round; animation: unstroke .2s 3.2s both }
   .dog,.cat { fill:#FFF9EC }
   .head { stroke:#FFC531; stroke-width:9; stroke-linejoin:round; paint-order:stroke }
   /* full sitting bodies for the close-up; they fade away as the camera pulls back and only the logo cut-outs remain */
-  .body { animation: bodyfade .4s 2.4s ease-in both }
+  .body { mask:url(#bodymask) }
+  /* the mask's soft edge sweeps up from the floor, dissolving the bodies into the yellow */
+  .wipe { animation: sweep .9s 2.25s ease-in-out both }
   .dog { transform-origin:1040px 435px; animation: dogplay .7s .3s ease-in-out 2, doglunge .3s 1.7s ease-out 2 }
   .cat { transform-origin:1140px 435px; animation: catplay .7s .3s ease-in-out 2, catstartle .5s 1.7s ease-out 1 }
   .head { animation: unstroke .3s 2.9s both }
-  /* melts the flat cut edge under the pair into the yellow while the paw arrives */
-  .melt { opacity:0; animation: melt .9s 2.4s ease-in-out both }
   .bark { opacity:0; transform-origin:1130px 300px; animation: barklines .3s 1.7s ease-out 2 }
   .word { clip-path: inset(0 100% 0 0); animation: wipe .5s 3.3s cubic-bezier(.2,.8,.2,1) both }
   .spark { opacity:0; transform-box:fill-box; transform-origin:center; transform:scale(.3); animation: pop .35s 3.7s cubic-bezier(.34,1.56,.64,1) both }
@@ -38,19 +40,18 @@
   @keyframes catstartle { 0%,100% { transform:translate(0,0) } 40% { transform:translate(16px,-40px) rotate(12deg) } 70% { transform:translate(8px,0) scale(1.06,.9) } }
   @keyframes doglunge { 0%,100% { transform:translate(0,0) } 50% { transform:translate(12px,-8px) rotate(3deg) } }
   @keyframes barklines { 0% { opacity:0; transform:scale(.6) } 40% { opacity:1 } 100% { opacity:0; transform:scale(1.25) translateX(12px) } }
-  @keyframes melt { 0% { opacity:0 } 35% { opacity:1 } 100% { opacity:0 } }
-  @keyframes bodyfade { to { opacity:0 } }
+  @keyframes sweep { from { transform:translateY(200px) } to { transform:translateY(-150px) } }
   @keyframes unstroke { to { stroke-width:0 } }
   @keyframes wipe { to { clip-path: inset(0 0 0 0) } }
   @keyframes pop { to { opacity:1; transform:scale(1) } }
   @keyframes fadeout { to { opacity:0; visibility:hidden } }
   @keyframes fadein { to { opacity:1 } }
-  @media (prefers-reduced-motion: reduce) { .camera,.paw,.dog,.cat,.head,.body,.melt,.bark,.word,.spark { animation-duration:.01s !important; animation-delay:0s !important } .splash { animation-delay:.8s } .home { animation-delay:.9s } }
+  @media (prefers-reduced-motion: reduce) { .camera,.paw,.dog,.cat,.head,.wipe,.bark,.word,.spark { animation-duration:.01s !important; animation-delay:0s !important } .splash { animation-delay:.8s } .home { animation-delay:.9s } }
   .note { position:fixed; top:16px; left:50%; transform:translateX(-50%); font-size:14px; color:var(--brown); text-align:center; max-width:540px }
 </style>
 </head>
 <body>
-<p class="note">Startup splash mockup. Opens close up on a sitting dog and cat, whole bodies, in the middle of the screen, yellow all around. The cat crouches and pounces to head-butt the dog, who leans into it. The dog barks twice and the cat leaps in surprise and lands. The camera pulls back, the bodies fade away so only the logo cut-outs remain, while the yellow shrinks as the paw itself into its real shape, "Pawpino" wipes in and the sparkle pops. Then the splash fades into the app.</p>
+<p class="note">Startup splash mockup. Opens close up on a sitting dog and cat, whole bodies, in the middle of the screen, yellow all around. The cat crouches and pounces to head-butt the dog, who leans into it. The dog barks twice and the cat leaps in surprise and lands. The camera pulls back, the bodies dissolve upward from the paws so only the logo cut-outs remain, while the yellow shrinks as the paw itself into its real shape, "Pawpino" wipes in and the sparkle pops. Then the splash fades into the app.</p>
 <div class="phone" id="phone">
   <div class="splash">
     <div class="camera">
@@ -66,8 +67,12 @@
           <path class="body" d="M 1103 428 L 1170 428 C 1184 436, 1206 470, 1215 504 C 1224 536, 1221 560, 1206 568 C 1197 572, 1188 571, 1178 567 C 1170 564, 1165 558, 1163 550 C 1161 561, 1157 570, 1146 570 L 1118 570 C 1109 570, 1104 566, 1105 559 C 1106 552, 1112 548, 1114 538 C 1117 510, 1117 480, 1114 460 C 1112 445, 1108 436, 1103 428 Z"/>
           <path class="body" d="M 1202 568 C 1232 556, 1242 522, 1240 490 C 1239 466, 1229 457, 1219 460 C 1209 463, 1209 477, 1217 479 C 1225 481, 1227 488, 1227 498 C 1227 520, 1219 546, 1196 557 Z"/>
         </g>
-        <defs><linearGradient id="meltg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC531" stop-opacity="0"/><stop offset="1" stop-color="#FFC531"/></linearGradient></defs>
-        <rect class="melt" x="900" y="385" width="320" height="60" fill="url(#meltg)"/>
+        <defs>
+          <linearGradient id="dissolve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+          <mask id="bodymask" maskUnits="userSpaceOnUse" x="700" y="0" width="700" height="900">
+            <g class="wipe"><rect x="700" y="0" width="700" height="380" fill="#fff"/><rect x="700" y="380" width="700" height="90" fill="url(#dissolve)"/></g>
+          </mask>
+        </defs>
         <g class="bark" fill="none" stroke="#3B2A20" stroke-width="6" stroke-linecap="round">
           <path d="M1140 282 q10 -10 22 -14" /><path d="M1146 300 h24" /><path d="M1140 318 q10 10 22 14" />
         </g>
