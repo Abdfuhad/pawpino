@@ -1,0 +1,61 @@
+import { createBrowserRouter, type RouteObject } from 'react-router'
+import { ForgotPasswordPage } from '@/features/auth/ForgotPasswordPage'
+import { LoginPage } from '@/features/auth/LoginPage'
+import { SignUpPage } from '@/features/auth/SignUpPage'
+import { WelcomePage } from '@/features/onboarding/WelcomePage'
+import { FullScreen } from './routes/FullScreen'
+import { Placeholder } from './routes/Placeholder'
+import { RequireAuth } from './routes/RequireAuth'
+import { TabsLayout } from './routes/TabsLayout'
+
+const ph = (title: string) => <Placeholder title={title} />
+
+export const routes: RouteObject[] = [
+  { path: '/', element: <WelcomePage /> },
+  { path: '/login', element: <LoginPage /> },
+  { path: '/signup', element: <SignUpPage /> },
+  { path: '/forgot', element: <ForgotPasswordPage /> },
+  {
+    element: <FullScreen />,
+    children: [
+      { path: '/intro', element: ph('What Pawpino does') },
+      { path: '/setup/pet', element: ph('Tell us about your pet') },
+      { path: '/setup/age', element: ph('Age') },
+      { path: '/setup/goals', element: ph('Goals') },
+      { path: '/share/:petId', element: ph('Care card') },
+    ],
+  },
+  {
+    element: <RequireAuth />,
+    children: [
+      {
+        element: <TabsLayout />,
+        children: [
+          { path: '/today', element: ph('Today') },
+          { path: '/health', element: ph('Health') },
+          { path: '/tips', element: ph('Tips') },
+          { path: '/profile', element: ph('Profile') },
+        ],
+      },
+      {
+        element: <FullScreen />,
+        children: [
+          { path: '/setup/card', element: ph('Care card') },
+          { path: '/walk', element: ph('Walk') },
+          { path: '/walk/done/:walkId', element: ph('Great walk!') },
+          { path: '/mood', element: ph('Mood check-in') },
+          { path: '/streak', element: ph('Streak') },
+          { path: '/health/vaccines', element: ph('Vaccines') },
+          { path: '/health/visits', element: ph('Vet visits') },
+          { path: '/tips/:slug', element: ph('Tip') },
+          { path: '/profile/emergency', element: ph('Emergency card') },
+          { path: '/notifications', element: ph('Notifications') },
+          { path: '/pets/new', element: ph('Add a pet') },
+          { path: '/pets/:petId/edit', element: ph('Edit pet') },
+        ],
+      },
+    ],
+  },
+]
+
+export const router = createBrowserRouter(routes)
