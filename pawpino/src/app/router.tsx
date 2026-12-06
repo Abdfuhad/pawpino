@@ -6,6 +6,8 @@ import { CareCardPage } from '@/features/onboarding/CareCardPage'
 import { AddPetPage } from '@/features/pets/AddPetPage'
 import { EditPetPage } from '@/features/pets/EditPetPage'
 import { TodayPage } from '@/features/today/TodayPage'
+import { WalkDonePage } from '@/features/walks/WalkDonePage'
+import { WalkPage } from '@/features/walks/WalkPage'
 import { AgeStep } from '@/features/onboarding/AgeStep'
 import { GoalsStep } from '@/features/onboarding/GoalsStep'
 import { IntroPage } from '@/features/onboarding/IntroPage'
@@ -49,8 +51,8 @@ export const routes: RouteObject[] = [
         element: <FullScreen />,
         children: [
           { path: '/setup/card', element: <CareCardPage /> },
-          { path: '/walk', element: ph('Walk') },
-          { path: '/walk/done/:walkId', element: ph('Great walk!') },
+          { path: '/walk', element: <WalkPage /> },
+          { path: '/walk/done/:walkId', element: <WalkDonePage /> },
           { path: '/mood', element: ph('Mood check-in') },
           { path: '/streak', element: ph('Streak') },
           { path: '/health/vaccines', element: ph('Vaccines') },
