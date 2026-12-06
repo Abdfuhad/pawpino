@@ -11,7 +11,7 @@ npm test -- --coverage       # 80% line gate (currently ~91%)
 npm run build                # tsc -b && vite build
 ```
 
-Git: work from the repo root `d:/persnoal project/fuhad/pet app`. Commit with `git -c core.safecrlf=false add -A` (CRLF noise). Remote `origin` is the SSH alias `github-personal` (GitHub account `vargheesk`), repo `Abdfuhad/pawpino`. Never switch it back to HTTPS: the stored HTTPS credential is the work account and gets a 403.
+Git: work from the repo root `d:/persnoal project/fuhad/pet app`. **Work on branch `dev2`, never commit to `main`**: `main` belongs to Fuhad, who merges `dev2` into it. If `main` moves, merge it into `dev2`. Commit with `git -c core.safecrlf=false add -A` (CRLF noise). Remote `origin` is the SSH alias `github-personal` (GitHub account `vargheesk`), repo `Abdfuhad/pawpino`. Never switch it back to HTTPS: the stored HTTPS credential is the work account and gets a 403.
 
 ## Stack
 
