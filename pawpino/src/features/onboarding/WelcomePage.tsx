@@ -8,10 +8,7 @@ export function WelcomePage() {
   return (
     <PhoneShell>
       <div className="flex flex-1 flex-col gap-4 px-6 pb-7 pt-5">
-        <div className="flex min-h-11 items-center gap-2 text-[20px] font-semibold">
-          <PawMark />
-          Pawpino
-        </div>
+        <img src="/logo-text.svg" alt="Pawpino" className="h-9 self-start" />
         <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
           <Pip pose="hello" size={270} />
           <h1 className="text-[30px] font-semibold leading-tight">Hello, pet parent!</h1>
@@ -25,17 +22,5 @@ export function WelcomePage() {
         </Link>
       </div>
     </PhoneShell>
-  )
-}
-
-export function PawMark({ size = 26 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
-      <ellipse cx="12" cy="16" rx="5" ry="4" fill="#111" />
-      <circle cx="6" cy="10" r="2.4" fill="#111" />
-      <circle cx="18" cy="10" r="2.4" fill="#111" />
-      <circle cx="9" cy="6" r="2.4" fill="#111" />
-      <circle cx="15" cy="6" r="2.4" fill="#111" />
-    </svg>
   )
 }

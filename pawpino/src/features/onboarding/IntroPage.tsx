@@ -1,7 +1,6 @@
 import { Link, useNavigate } from 'react-router'
 import { BigButton } from '@/shared/components/BigButton'
 import { PipSays } from '@/shared/components/PipSays'
-import { PawMark } from './WelcomePage'
 
 const BENEFITS = [
   { title: 'Never miss a thing', body: 'Meals, medicine and vet visits, right on time.', bg: 'bg-peach', icon: <BellIcon /> },
@@ -14,7 +13,7 @@ export function IntroPage() {
   return (
     <div className="flex flex-1 flex-col gap-4 px-6 pb-7 pt-5">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2 text-[22px] font-semibold"><PawMark />Pawpino</div>
+        <img src="/logo-text.svg" alt="Pawpino" className="h-9" />
         <Link to="/setup/pet" className="flex min-h-11 min-w-11 items-center justify-center text-[15px] font-medium">Skip</Link>
       </div>
       <PipSays size={104}>Here's how I'll help you and your pet.</PipSays>

@@ -25,14 +25,20 @@ import { IntroPage } from '@/features/onboarding/IntroPage'
 import { PetStep } from '@/features/onboarding/PetStep'
 import { WelcomePage } from '@/features/onboarding/WelcomePage'
 import { FullScreen } from './routes/FullScreen'
+import { RedirectIfAuthed } from './routes/RedirectIfAuthed'
 import { RequireAuth } from './routes/RequireAuth'
 import { TabsLayout } from './routes/TabsLayout'
 
 
 export const routes: RouteObject[] = [
-  { path: '/', element: <WelcomePage /> },
-  { path: '/login', element: <LoginPage /> },
-  { path: '/signup', element: <SignUpPage /> },
+  {
+    element: <RedirectIfAuthed />,
+    children: [
+      { path: '/', element: <WelcomePage /> },
+      { path: '/login', element: <LoginPage /> },
+      { path: '/signup', element: <SignUpPage /> },
+    ],
+  },
   { path: '/forgot', element: <ForgotPasswordPage /> },
   {
     element: <FullScreen />,

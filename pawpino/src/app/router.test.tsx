@@ -37,3 +37,9 @@ it('a protected route sends a signed-out visitor to /login', () => {
   renderAt('/today')
   expect(screen.getByRole('heading', { name: 'Log in' })).toBeInTheDocument()
 })
+
+it.each(['/', '/login'])('%s sends a signed-in visitor straight to Today', (path) => {
+  vi.mocked(useSession).mockReturnValue({ session: fakeSession, loading: false })
+  renderAt(path)
+  expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument()
+})

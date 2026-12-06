@@ -29,6 +29,7 @@ export function LoginPage() {
 
   return (
     <AuthShell title="Log in" back="/">
+      <img src="/logo.svg" alt="Pawpino" className="mx-auto h-24" />
       <div className="flex items-center gap-3">
         <Pip pose="hello" size={72} />
         <p className="text-sm text-brown">Welcome back! Your pet missed you.</p>
