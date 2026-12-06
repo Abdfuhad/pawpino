@@ -1,0 +1,143 @@
+[
+  {
+    "slug": "check-paws-after-walks",
+    "title": "Check your pet's paws after every walk",
+    "teaser": "Grit, salt and tiny cuts hide between the pads",
+    "category": "health",
+    "readMin": 2,
+    "species": ["dog"],
+    "ageBands": ["under_1", "1_3", "4_7", "8_plus"],
+    "sections": [
+      { "heading": "Why it matters.", "body": "Pads pick up grit, salt and seeds. A quick look catches small cuts before they get sore." },
+      { "heading": "How to do it.", "body": "Sit {pet} down, lift each paw and spread the toes. Wipe with a damp cloth and feel for anything stuck." },
+      { "heading": "See a vet if", "body": "a pad is bleeding, swollen, or {pet} keeps licking one paw for more than a day." }
+    ]
+  },
+  {
+    "slug": "walks-for-a-young-dog",
+    "title": "Walks for a young dog",
+    "teaser": "How much exercise {pet} really needs",
+    "category": "exercise",
+    "readMin": 3,
+    "species": ["dog"],
+    "ageBands": ["under_1", "1_3"],
+    "sections": [
+      { "heading": "A good rule.", "body": "Two walks a day, 30 to 45 minutes each, plus some play. Young dogs need variety more than distance." },
+      { "heading": "Mix it up.", "body": "Sniffing is tiring in a good way. Let {pet} choose the route one day a week." },
+      { "heading": "Watch for", "body": "lagging behind, lying down or panting hard. That is the sign to turn home." }
+    ]
+  },
+  {
+    "slug": "why-dogs-scratch",
+    "title": "Why dogs scratch",
+    "teaser": "Itching: fleas, food or dry skin?",
+    "category": "health",
+    "readMin": 3,
+    "species": ["dog"],
+    "ageBands": ["under_1", "1_3", "4_7", "8_plus"],
+    "sections": [
+      { "heading": "Common causes.", "body": "Fleas, dry skin, a new food or pollen. Check the skin behind the ears and near the tail." },
+      { "heading": "Try this first.", "body": "Comb for fleas, wipe paws after walks and keep a note of when it happens." },
+      { "heading": "See a vet if", "body": "the skin is red or sore, or it lasts more than a week." }
+    ],
+    "logPrompt": "{pet} scratched today. Want to log it?"
+  },
+  {
+    "slug": "fresh-water-always",
+    "title": "Fresh water, always",
+    "teaser": "How much water is enough each day",
+    "category": "food",
+    "readMin": 2,
+    "species": ["dog", "cat", "other"],
+    "ageBands": ["under_1", "1_3", "4_7", "8_plus"],
+    "sections": [
+      { "heading": "How much.", "body": "Roughly 50 ml per kilo a day. {pet} will drink more after walks and in warm weather." },
+      { "heading": "Keep it inviting.", "body": "Rinse the bowl daily and keep a second one in another room." },
+      { "heading": "See a vet if", "body": "{pet} suddenly drinks far more or far less than usual for a few days." }
+    ]
+  },
+  {
+    "slug": "sit-stay-treat",
+    "title": "Sit, stay, treat!",
+    "teaser": "Three 5-minute training games",
+    "category": "training",
+    "readMin": 4,
+    "species": ["dog"],
+    "ageBands": ["under_1", "1_3", "4_7", "8_plus"],
+    "sections": [
+      { "heading": "Sit.", "body": "Hold a treat above {pet}'s nose and move it back. The bottom goes down, the treat goes in." },
+      { "heading": "Stay.", "body": "Ask for a sit, take one step back, return and reward. Add a step each day." },
+      { "heading": "Find it.", "body": "Hide a treat under one of three cups. Great for rainy days." }
+    ]
+  },
+  {
+    "slug": "gentle-years",
+    "title": "Comfortable in the gentle years",
+    "teaser": "Small changes that help an older dog",
+    "category": "health",
+    "readMin": 3,
+    "species": ["dog"],
+    "ageBands": ["8_plus"],
+    "sections": [
+      { "heading": "Softer landings.", "body": "A thicker bed and a non-slip mat by the food bowl make a big difference to stiff joints." },
+      { "heading": "Shorter, more often.", "body": "Two gentle walks beat one long one. Let {pet} set the pace." },
+      { "heading": "See a vet if", "body": "{pet} struggles with stairs, pants at rest or loses weight without a diet change." }
+    ]
+  },
+  {
+    "slug": "cat-litter-basics",
+    "title": "Litter tray basics",
+    "teaser": "One tray per cat, plus one",
+    "category": "health",
+    "readMin": 2,
+    "species": ["cat"],
+    "ageBands": ["under_1", "1_3", "4_7", "8_plus"],
+    "sections": [
+      { "heading": "The rule.", "body": "One tray per cat, plus one spare, in quiet spots away from food." },
+      { "heading": "Keep it clean.", "body": "Scoop daily and change fully each week. {pet} will tell you if it slips." },
+      { "heading": "See a vet if", "body": "{pet} strains, cries in the tray or goes outside it suddenly." }
+    ]
+  },
+  {
+    "slug": "cat-play-hunt",
+    "title": "Ten minutes of hunting",
+    "teaser": "Play that burns energy and stress",
+    "category": "exercise",
+    "readMin": 2,
+    "species": ["cat"],
+    "ageBands": ["under_1", "1_3", "4_7", "8_plus"],
+    "sections": [
+      { "heading": "Chase, catch, eat.", "body": "Wand toy for ten minutes, let {pet} catch it, then a small meal. That is the whole hunt." },
+      { "heading": "Twice a day.", "body": "Morning and before bed. Fewer 4am wake-ups." },
+      { "heading": "Rotate toys", "body": "so {pet} does not get bored of the same feather." }
+    ]
+  },
+  {
+    "slug": "cat-food-portions",
+    "title": "Portions that fit",
+    "teaser": "How much to feed an indoor cat",
+    "category": "food",
+    "readMin": 3,
+    "species": ["cat"],
+    "ageBands": ["1_3", "4_7", "8_plus"],
+    "sections": [
+      { "heading": "Measure, don't pour.", "body": "Weigh the daily amount once and split it across two or three meals." },
+      { "heading": "Wet and dry.", "body": "Mixing both keeps {pet} hydrated and interested." },
+      { "heading": "See a vet if", "body": "{pet} gains or loses weight quickly, or stops eating for a day." }
+    ]
+  },
+  {
+    "slug": "cat-scratch-posts",
+    "title": "Scratching, sorted",
+    "teaser": "Save the sofa with the right post",
+    "category": "training",
+    "readMin": 2,
+    "species": ["cat"],
+    "ageBands": ["under_1", "1_3", "4_7", "8_plus"],
+    "sections": [
+      { "heading": "Tall and sturdy.", "body": "The post should be taller than {pet} at full stretch and not wobble." },
+      { "heading": "Place it well.", "body": "Next to the spot being scratched now, then move it slowly." },
+      { "heading": "Reward", "body": "every scratch on the post with a treat for the first week." }
+    ]
+  }
+]

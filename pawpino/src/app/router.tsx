@@ -13,6 +13,8 @@ import { StreakPage } from '@/features/streak/StreakPage'
 import { HealthPage } from '@/features/health/HealthPage'
 import { VaccinesPage } from '@/features/health/VaccinesPage'
 import { VetVisitsPage } from '@/features/health/VetVisitsPage'
+import { TipDetailPage } from '@/features/tips/TipDetailPage'
+import { TipsPage } from '@/features/tips/TipsPage'
 import { AgeStep } from '@/features/onboarding/AgeStep'
 import { GoalsStep } from '@/features/onboarding/GoalsStep'
 import { IntroPage } from '@/features/onboarding/IntroPage'
@@ -48,7 +50,7 @@ export const routes: RouteObject[] = [
         children: [
           { path: '/today', element: <TodayPage /> },
           { path: '/health', element: <HealthPage /> },
-          { path: '/tips', element: ph('Tips') },
+          { path: '/tips', element: <TipsPage /> },
           { path: '/profile', element: ph('Profile') },
         ],
       },
@@ -62,7 +64,7 @@ export const routes: RouteObject[] = [
           { path: '/streak', element: <StreakPage /> },
           { path: '/health/vaccines', element: <VaccinesPage /> },
           { path: '/health/visits', element: <VetVisitsPage /> },
-          { path: '/tips/:slug', element: ph('Tip') },
+          { path: '/tips/:slug', element: <TipDetailPage /> },
           { path: '/profile/emergency', element: ph('Emergency card') },
           { path: '/notifications', element: ph('Notifications') },
           { path: '/pets/new', element: <AddPetPage /> },
