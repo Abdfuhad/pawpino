@@ -3,7 +3,7 @@ import { useSession } from '@/features/auth/useSession'
 import { BigButton } from '@/shared/components/BigButton'
 import { ChoiceChip } from '@/shared/components/ChoiceChip'
 import { PipSays } from '@/shared/components/PipSays'
-import { SetupShell } from './SetupShell'
+import { SetupShell, type Go } from './SetupShell'
 import { useDraft } from './draft'
 
 export const GOALS = [
@@ -13,7 +13,7 @@ export const GOALS = [
   { v: 'activity', label: 'Activity and wellbeing', hint: 'Walks, play and happy moods' },
 ]
 
-export function GoalsStep({ onDone, back = '/setup/age' }: { onDone?: () => void; back?: string }) {
+export function GoalsStep({ onDone, back = '/setup/age' }: { onDone?: () => void; back?: Go }) {
   const navigate = useNavigate()
   const { session } = useSession()
   const [draft, setDraft] = useDraft()

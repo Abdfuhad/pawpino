@@ -1,9 +1,8 @@
-import { useNavigate } from 'react-router'
 import { BigButton } from '@/shared/components/BigButton'
 import { ChoiceChip } from '@/shared/components/ChoiceChip'
 import { PipSays } from '@/shared/components/PipSays'
 import type { AgeBand } from '@/shared/lib/database.types'
-import { SetupShell } from './SetupShell'
+import { SetupShell, useGo, type Go } from './SetupShell'
 import { useDraft } from './draft'
 
 export const AGE_BANDS: { v: AgeBand; label: string; hint: string }[] = [
@@ -13,8 +12,8 @@ export const AGE_BANDS: { v: AgeBand; label: string; hint: string }[] = [
   { v: '8_plus', label: '8 years and up', hint: 'Wise and wonderful' },
 ]
 
-export function AgeStep({ onNext = '/setup/goals', back = '/setup/pet' }: { onNext?: string; back?: string }) {
-  const navigate = useNavigate()
+export function AgeStep({ onNext = '/setup/goals', back = '/setup/pet' }: { onNext?: Go; back?: Go }) {
+  const go = useGo()
   const [draft, setDraft] = useDraft()
   const name = draft.name.trim() || 'your pet'
   return (
@@ -30,7 +29,7 @@ export function AgeStep({ onNext = '/setup/goals', back = '/setup/pet' }: { onNe
         ))}
       </div>
       <div className="flex-1" />
-      <BigButton disabled={!draft.ageBand} onClick={() => navigate(onNext)}>Next</BigButton>
+      <BigButton disabled={!draft.ageBand} onClick={() => go(onNext)}>Next</BigButton>
     </SetupShell>
   )
 }

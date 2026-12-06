@@ -1,18 +1,18 @@
-import { Link, useNavigate } from 'react-router'
+import { Link } from 'react-router'
 import { useSession } from '@/features/auth/useSession'
 import { BigButton } from '@/shared/components/BigButton'
 import { ChoiceChip } from '@/shared/components/ChoiceChip'
 import { Field } from '@/shared/components/Field'
 import { PipSays } from '@/shared/components/PipSays'
 import type { PetSex, Species } from '@/shared/lib/database.types'
-import { SetupShell } from './SetupShell'
+import { SetupShell, useGo, type Go } from './SetupShell'
 import { useDraft } from './draft'
 
 const KINDS: { v: Species; label: string }[] = [{ v: 'dog', label: 'Dog' }, { v: 'cat', label: 'Cat' }, { v: 'other', label: 'Other' }]
 const SEXES: { v: PetSex; label: string }[] = [{ v: 'boy', label: 'Boy' }, { v: 'girl', label: 'Girl' }, { v: 'unknown', label: 'Not sure' }]
 
-export function PetStep({ onNext = '/setup/age', back = '/intro' }: { onNext?: string; back?: string }) {
-  const navigate = useNavigate()
+export function PetStep({ onNext = '/setup/age', back = '/intro' }: { onNext?: Go; back?: Go }) {
+  const go = useGo()
   const { session } = useSession()
   const [draft, setDraft] = useDraft()
   const name = draft.name.trim()
@@ -43,7 +43,7 @@ export function PetStep({ onNext = '/setup/age', back = '/intro' }: { onNext?: s
         </Link>
       )}
       <div className="flex-1" />
-      <BigButton disabled={!valid} onClick={() => navigate(onNext)}>Next</BigButton>
+      <BigButton disabled={!valid} onClick={() => go(onNext)}>Next</BigButton>
     </SetupShell>
   )
 }
