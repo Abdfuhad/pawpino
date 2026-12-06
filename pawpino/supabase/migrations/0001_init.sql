@@ -51,7 +51,8 @@ create table tasks (
   title text not null,
   scheduled_time time not null,
   sort int not null default 0,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  unique (id, pet_id)
 );
 create index tasks_pet_idx on tasks (pet_id);
 
@@ -62,7 +63,9 @@ create table task_logs (
   done_on date not null,
   status log_status not null,
   done_at timestamptz not null default now(),
-  unique (task_id, done_on)
+  unique (task_id, done_on),
+  -- the log's pet must be the task's pet
+  foreign key (task_id, pet_id) references tasks (id, pet_id) on delete cascade
 );
 create index task_logs_pet_day_idx on task_logs (pet_id, done_on);
 

@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { ALICE, BOB, as, createUser, freshDb } from './pg'
 
 describe('row level security', () => {
@@ -35,4 +36,20 @@ describe('row level security', () => {
     const bob = await as(db, BOB, (q) => q<{ n: number }>(`select count(*)::int as n from tasks`))
     expect(bob.rows[0].n).toBe(0)
   })
+})
+
+it("a task log cannot point at another pet's task", async () => {
+  const db = await freshDb()
+  await createUser(db, ALICE); await createUser(db, BOB)
+  const mk = (uid: string) =>
+    as(db, uid, async (q) => {
+      const pet = await q<{ id: string }>(`insert into pets(owner_id, name, species, age_band) values ($1, 'P', 'dog', '1_3') returning id`, [uid])
+      const task = await q<{ id: string }>(`insert into tasks(pet_id, kind, title, scheduled_time) values ($1, 'meal', 'T', '08:00') returning id`, [pet.rows[0].id])
+      return { petId: pet.rows[0].id, taskId: task.rows[0].id }
+    })
+  const alice = await mk(ALICE)
+  const bob = await mk(BOB)
+  await expect(
+    as(db, BOB, (q) => q(`insert into task_logs(task_id, pet_id, done_on, status) values ($1, $2, current_date, 'done')`, [alice.taskId, bob.petId])),
+  ).rejects.toThrow(/foreign key|row-level security/)
 })

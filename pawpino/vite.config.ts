@@ -9,7 +9,6 @@ export default defineConfig({
   resolve: { alias: { '@': path.resolve(__dirname, './src') } },
   test: {
     environment: 'jsdom',
-    environmentMatchGlobs: [['supabase/**', 'node']],
     include: ['src/**/*.test.{ts,tsx}', 'supabase/**/*.test.ts'],
     setupFiles: './src/test/setup.ts',
     globals: true,
