@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
+import { useSyncNotifications } from '@/features/notifications/useSyncNotifications'
 import { useVaccines } from '@/features/health/useHealth'
 import { useLogMood } from '@/features/mood/useLogMood'
 import { useActivePet } from '@/features/pets/usePets'
@@ -30,6 +31,7 @@ export function TodayPage() {
   const streak = useStreak(pet?.id)
   const mood = useLogMood(pet?.id)
   const { data: vaccines } = useVaccines(pet?.id)
+  useSyncNotifications(pet?.id)
   const [mealOpen, setMealOpen] = useState<TodayTask | null>(null)
   const [deferred, setDeferred] = useState<string[]>([])
   const [moodPick, setMoodPick] = useState<Mood | null>(null)

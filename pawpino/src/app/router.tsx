@@ -13,6 +13,7 @@ import { StreakPage } from '@/features/streak/StreakPage'
 import { HealthPage } from '@/features/health/HealthPage'
 import { VaccinesPage } from '@/features/health/VaccinesPage'
 import { VetVisitsPage } from '@/features/health/VetVisitsPage'
+import { NotificationsPage } from '@/features/notifications/NotificationsPage'
 import { EmergencyCardPage } from '@/features/profile/EmergencyCardPage'
 import { ProfilePage } from '@/features/profile/ProfilePage'
 import { ShareCardPage } from '@/features/profile/ShareCardPage'
@@ -24,11 +25,9 @@ import { IntroPage } from '@/features/onboarding/IntroPage'
 import { PetStep } from '@/features/onboarding/PetStep'
 import { WelcomePage } from '@/features/onboarding/WelcomePage'
 import { FullScreen } from './routes/FullScreen'
-import { Placeholder } from './routes/Placeholder'
 import { RequireAuth } from './routes/RequireAuth'
 import { TabsLayout } from './routes/TabsLayout'
 
-const ph = (title: string) => <Placeholder title={title} />
 
 export const routes: RouteObject[] = [
   { path: '/', element: <WelcomePage /> },
@@ -69,7 +68,7 @@ export const routes: RouteObject[] = [
           { path: '/health/visits', element: <VetVisitsPage /> },
           { path: '/tips/:slug', element: <TipDetailPage /> },
           { path: '/profile/emergency', element: <EmergencyCardPage /> },
-          { path: '/notifications', element: ph('Notifications') },
+          { path: '/notifications', element: <NotificationsPage /> },
           { path: '/pets/new', element: <AddPetPage /> },
           { path: '/pets/:petId/edit', element: <EditPetPage /> },
         ],
