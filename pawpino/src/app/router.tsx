@@ -2,6 +2,10 @@ import { createBrowserRouter, type RouteObject } from 'react-router'
 import { ForgotPasswordPage } from '@/features/auth/ForgotPasswordPage'
 import { LoginPage } from '@/features/auth/LoginPage'
 import { SignUpPage } from '@/features/auth/SignUpPage'
+import { AgeStep } from '@/features/onboarding/AgeStep'
+import { GoalsStep } from '@/features/onboarding/GoalsStep'
+import { IntroPage } from '@/features/onboarding/IntroPage'
+import { PetStep } from '@/features/onboarding/PetStep'
 import { WelcomePage } from '@/features/onboarding/WelcomePage'
 import { FullScreen } from './routes/FullScreen'
 import { Placeholder } from './routes/Placeholder'
@@ -18,10 +22,10 @@ export const routes: RouteObject[] = [
   {
     element: <FullScreen />,
     children: [
-      { path: '/intro', element: ph('What Pawpino does') },
-      { path: '/setup/pet', element: ph('Tell us about your pet') },
-      { path: '/setup/age', element: ph('Age') },
-      { path: '/setup/goals', element: ph('Goals') },
+      { path: '/intro', element: <IntroPage /> },
+      { path: '/setup/pet', element: <PetStep /> },
+      { path: '/setup/age', element: <AgeStep /> },
+      { path: '/setup/goals', element: <GoalsStep /> },
       { path: '/share/:petId', element: ph('Care card') },
     ],
   },
