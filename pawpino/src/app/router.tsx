@@ -8,6 +8,7 @@ import { EditPetPage } from '@/features/pets/EditPetPage'
 import { TodayPage } from '@/features/today/TodayPage'
 import { WalkDonePage } from '@/features/walks/WalkDonePage'
 import { WalkPage } from '@/features/walks/WalkPage'
+import { MoodCheckInPage } from '@/features/mood/MoodCheckInPage'
 import { AgeStep } from '@/features/onboarding/AgeStep'
 import { GoalsStep } from '@/features/onboarding/GoalsStep'
 import { IntroPage } from '@/features/onboarding/IntroPage'
@@ -53,7 +54,7 @@ export const routes: RouteObject[] = [
           { path: '/setup/card', element: <CareCardPage /> },
           { path: '/walk', element: <WalkPage /> },
           { path: '/walk/done/:walkId', element: <WalkDonePage /> },
-          { path: '/mood', element: ph('Mood check-in') },
+          { path: '/mood', element: <MoodCheckInPage /> },
           { path: '/streak', element: ph('Streak') },
           { path: '/health/vaccines', element: ph('Vaccines') },
           { path: '/health/visits', element: ph('Vet visits') },

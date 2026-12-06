@@ -1,6 +1,15 @@
-// Minimal until Task 11 replaces it with the Supabase mutation.
-import type { Mood, SymptomDuration } from '@/shared/lib/database.types'
-export type MoodInput = { mood: Mood; symptoms?: string[]; duration?: SymptomDuration }
-export function useLogMood(_petId: string | undefined) {
-  return { mutate: (_input: MoodInput) => {}, isPending: false }
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { toast } from 'sonner'
+import { queryKeys } from '@/shared/lib/queryKeys'
+import { upsertMood, type MoodInput } from './moodApi'
+
+export type { MoodInput }
+
+export function useLogMood(petId: string | undefined) {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (input: MoodInput) => upsertMood(petId!, input),
+    onSuccess: () => qc.invalidateQueries({ queryKey: queryKeys.mood.byPet(petId ?? '') }),
+    onError: (e: Error) => toast.error(e.message),
+  })
 }
