@@ -1,0 +1,41 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import type { LogStatus } from '@/shared/lib/database.types'
+import { toLocalDate } from '@/shared/lib/dates'
+import { queryKeys } from '@/shared/lib/queryKeys'
+import { fetchTodayTasks, isNetworkError, upsertTaskLog, type TodayTask } from './tasksApi'
+
+export function useTodayTasks(petId: string | undefined, date = toLocalDate()) {
+  return useQuery({
+    queryKey: queryKeys.tasks.today(petId ?? '', date),
+    queryFn: () => fetchTodayTasks(petId!, date),
+    enabled: !!petId,
+  })
+}
+
+/** Optimistic: the tick shows at once; it is undone only if the server actually rejects the write. */
+export function useLogTask(petId: string, date = toLocalDate()) {
+  const qc = useQueryClient()
+  const key = queryKeys.tasks.today(petId, date)
+  return useMutation({
+    mutationFn: ({ taskId, status }: { taskId: string; status: LogStatus }) => upsertTaskLog({ taskId, petId, date, status }),
+    onMutate: async ({ taskId, status }) => {
+      await qc.cancelQueries({ queryKey: key })
+      const previous = qc.getQueryData<TodayTask[]>(key)
+      qc.setQueryData<TodayTask[]>(key, (old) =>
+        old?.map((t) =>
+          t.id === taskId
+            ? { ...t, log: { id: `local-${taskId}`, task_id: taskId, pet_id: petId, done_on: date, status, done_at: new Date().toISOString() } }
+            : t,
+        ),
+      )
+      return { previous }
+    },
+    onError: (e, _vars, ctx) => {
+      if (!isNetworkError(e) && ctx?.previous) qc.setQueryData(key, ctx.previous)
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: key })
+      qc.invalidateQueries({ queryKey: queryKeys.tasks.logs(petId) })
+    },
+  })
+}
