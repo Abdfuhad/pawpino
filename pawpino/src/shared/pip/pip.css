@@ -1,0 +1,20 @@
+.pip-anim {
+  animation-duration: 1.6s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+.pip-wave { animation-name: pip-wave; }
+@keyframes pip-wave { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(16deg); } }
+.pip-bob { animation-name: pip-bob; animation-duration: 0.8s; }
+@keyframes pip-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.pip-chew { animation-name: pip-chew; animation-duration: 0.9s; }
+@keyframes pip-chew { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+.pip-zz { animation-name: pip-zz; animation-duration: 2.4s; }
+@keyframes pip-zz { 0% { transform: translateY(4px); opacity: 0.2; } 50% { opacity: 1; } 100% { transform: translateY(-8px); opacity: 0.2; } }
+.pip-jump { animation-name: pip-jump; animation-duration: 0.9s; }
+@keyframes pip-jump { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.pip-swing { animation-name: pip-swing; animation-duration: 0.7s; }
+@keyframes pip-swing { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(12deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .pip-anim { animation: none !important; }
+}

@@ -1,6 +1,55 @@
 @import "./shared/theme/tokens.css";
+@import "tw-animate-css";
+
+/* shadcn semantic tokens, mapped onto the Pawpino palette */
+:root {
+  --background: #FFF9EC;
+  --foreground: #111111;
+  --card: #FFFFFF;
+  --card-foreground: #111111;
+  --popover: #FFFFFF;
+  --popover-foreground: #111111;
+  --primary: #FFC531;
+  --primary-foreground: #111111;
+  --secondary: #FFF1DC;
+  --secondary-foreground: #111111;
+  --muted: #F4EEDD;
+  --muted-foreground: #6B6250;
+  --accent: #D9F2E3;
+  --accent-foreground: #111111;
+  --destructive: #E8534A;
+  --border: #111111;
+  --input: #111111;
+  --ring: #FFC531;
+  --radius: 18px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
 
 body {
   margin: 0;
-  background: #fff9ec;
+  background: var(--background);
 }
