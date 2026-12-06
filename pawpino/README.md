@@ -1,4 +1,4 @@
-# Pawpino
+# 🐾 Pawpino
 
 A mobile-first pet care web app: today's tasks, walks, mood check-ins, streaks, health records, tips, an emergency card and a shareable care card. Built from the Pawpino Pet Card design.
 
@@ -6,13 +6,26 @@ A mobile-first pet care web app: today's tasks, walks, mood check-ins, streaks, 
 
 **Layout:** feature-based. `src/app` (router, providers), `src/shared` (design tokens, Pip mascot, layout, UI kit, Supabase client), `src/features/<feature>` (auth, onboarding, pets, today, walks, mood, streak, health, tips, profile, notifications).
 
-## Run it locally
+## 🚀 Quick start (clone and run)
+
+You need **Node 20+** and **Git**. No Docker.
 
 ```bash
-npm install
-cp .env.example .env.local   # then fill in the two values below
+git clone git@github.com:Abdfuhad/pawpino.git
+cd pawpino/pawpino
+npm install                  # uses the committed package-lock.json
+cp .env.example .env.local   # fill in the two values below
 npm run dev                  # http://localhost:5173
 ```
+
+Then pick a backend:
+
+- 🤝 **Join an existing project:** ask the project owner for the URL and publishable key and paste them into `.env.local`. Done.
+- 🆕 **Your own project:** create one at supabase.com, open the dashboard **SQL Editor**, paste and run `supabase/pawpino-setup.sql`, then untick **Authentication → Providers → Email → Confirm email**.
+
+Check it works with `npm test`.
+
+## 🔑 Environment
 
 `.env.local` needs:
 
@@ -21,9 +34,9 @@ VITE_SUPABASE_URL=https://<project-ref>.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 ```
 
-Both come from your Supabase dashboard under **Project Settings → API**. `.env.local` is git-ignored. The publishable (anon) key is safe in the browser because every table is protected by row-level security.
+Both come from your Supabase dashboard under **Project Settings → API**. `.env.local` is git-ignored and never committed. 🔐 The publishable (anon) key is safe in the browser because every table is protected by row-level security.
 
-## Set up the Supabase project (one time)
+## 🗄️ Set up the Supabase project (one time)
 
 The app expects the tables, policies and storage bucket from `supabase/migrations`. Apply them to your hosted project:
 
@@ -35,15 +48,15 @@ npx supabase db push
 
 If you would rather not use the CLI, open the dashboard **SQL Editor** and run the files in `supabase/migrations/` in order (`0001_init.sql`, `0002_public_cards.sql`, `0003_storage.sql`).
 
-Then flip one setting: **Authentication → Providers → Email → untick "Confirm email"**. Pawpino never sends email or push notifications. Sign-up and log-in are email + password only; "Forgot password", Google and Apple are UI-only placeholders. Reminders live in the in-app bell.
+Then flip one setting: **Authentication → Providers → Email → untick "Confirm email"**. 🔕 Pawpino never sends email or push notifications. Sign-up and log-in are email + password only; "Forgot password", Google and Apple are UI-only placeholders. Reminders live in the in-app bell.
 
 Optional demo data: run `supabase/seed.sql` in the SQL Editor, then log in as `demo@pawpino.app` / `pawpino123`.
 
-### Working fully offline
+### 💻 Working fully offline
 
 `npx supabase start` runs the stack in Docker and applies migrations + seed. Point `.env.local` at the printed local URL and anon key. The RLS tests do not need Docker: they run the migrations in PGlite.
 
-## Scripts
+## 📜 Scripts
 
 | Command | What it does |
 | --- | --- |
@@ -53,7 +66,7 @@ Optional demo data: run `supabase/seed.sql` in the SQL Editor, then log in as `d
 | `npm run build` | Type-check and production build to `dist/` |
 | `npm run types` | Regenerate `database.types.ts` from a running local Supabase |
 
-## Deploy
+## 🌍 Deploy
 
 Any static host works. Build command `npm run build`, output `dist/`, and set the two `VITE_SUPABASE_*` environment variables in the host's dashboard.
 
