@@ -5,6 +5,7 @@ import { SignUpPage } from '@/features/auth/SignUpPage'
 import { CareCardPage } from '@/features/onboarding/CareCardPage'
 import { AddPetPage } from '@/features/pets/AddPetPage'
 import { EditPetPage } from '@/features/pets/EditPetPage'
+import { TodayPage } from '@/features/today/TodayPage'
 import { AgeStep } from '@/features/onboarding/AgeStep'
 import { GoalsStep } from '@/features/onboarding/GoalsStep'
 import { IntroPage } from '@/features/onboarding/IntroPage'
@@ -38,7 +39,7 @@ export const routes: RouteObject[] = [
       {
         element: <TabsLayout />,
         children: [
-          { path: '/today', element: ph('Today') },
+          { path: '/today', element: <TodayPage /> },
           { path: '/health', element: ph('Health') },
           { path: '/tips', element: ph('Tips') },
           { path: '/profile', element: ph('Profile') },
