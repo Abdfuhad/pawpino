@@ -1,0 +1,6 @@
+@import "./shared/theme/tokens.css";
+
+body {
+  margin: 0;
+  background: #fff9ec;
+}

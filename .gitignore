@@ -114,3 +114,7 @@ android/.gradle/
 android/app/debug/
 android/app/profile/
 android/app/release/
+
+# local env
+.env.local
+.superpowers/
