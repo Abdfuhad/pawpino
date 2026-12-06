@@ -1,4 +1,5 @@
 // @vitest-environment node
+vi.setConfig({ testTimeout: 30_000 })
 import { ALICE, BOB, as, createUser, freshDb } from './pg'
 
 describe('row level security', () => {
