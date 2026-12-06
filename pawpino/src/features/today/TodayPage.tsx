@@ -1,20 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
+import { useVaccines } from '@/features/health/useHealth'
 import { useLogMood } from '@/features/mood/useLogMood'
-import { useNotifications } from '@/features/notifications/useNotifications'
-import { PetAvatar } from '@/features/pets/PetAvatar'
-import { PetSwitcherSheet } from '@/features/pets/PetSwitcherSheet'
 import { useActivePet } from '@/features/pets/usePets'
 import { useStreak } from '@/features/streak/useStreak'
 import { WeekDots } from '@/features/streak/WeekDots'
 import { EmptyState } from '@/shared/components/EmptyState'
+import { TabHeader } from '@/shared/layout/TabHeader'
 import type { Mood } from '@/shared/lib/database.types'
 import { cn } from '@/shared/lib/utils'
 import { Pip } from '@/shared/pip/Pip'
 import { AllDone } from './AllDone'
 import { ComingUpList } from './ComingUpList'
 import { greetingFor, nextTask } from './greeting'
-import { BellIcon, MoodFace } from './icons'
+import { MoodFace } from './icons'
 import { MealReminderDialog } from './MealReminderDialog'
 import { NextActionCard } from './NextActionCard'
 import type { TodayTask } from './tasksApi'
@@ -30,8 +29,7 @@ export function TodayPage() {
   const log = useLogTask(pet?.id ?? '')
   const streak = useStreak(pet?.id)
   const mood = useLogMood(pet?.id)
-  const { data: notifications = [] } = useNotifications()
-  const [switcher, setSwitcher] = useState(false)
+  const { data: vaccines } = useVaccines(pet?.id)
   const [mealOpen, setMealOpen] = useState<TodayTask | null>(null)
   const [deferred, setDeferred] = useState<string[]>([])
   const [moodPick, setMoodPick] = useState<Mood | null>(null)
@@ -50,8 +48,7 @@ export function TodayPage() {
   const candidates = open.filter((t) => !deferred.includes(t.id))
   const next = nextTask(candidates.length ? candidates : open)
   const rest = tasks.filter((t) => t.id !== next?.id)
-  const unread = notifications.filter((n) => !n.read).length
-  const hasVaccineDates = false // Task 13 wires the real check
+  const hasVaccineDates = !vaccines || vaccines.some((v) => v.last_dose)
 
   const toggle = (t: TodayTask) => log.mutate({ taskId: t.id, status: t.log?.status === 'done' ? 'skipped' : 'done' })
   const pickMood = (m: Mood) => {
@@ -68,17 +65,7 @@ export function TodayPage() {
 
   return (
     <div className="flex flex-1 flex-col gap-4 px-6 pb-6 pt-4">
-      <div className="flex items-center justify-between">
-        <button type="button" aria-label={`Switch pet. ${pet.name} is selected.`} onClick={() => setSwitcher(true)} className="flex min-h-11 items-center gap-2 rounded-full border-[2.5px] border-ink bg-white py-1 pl-1 pr-3 text-base font-semibold">
-          <PetAvatar pet={pet} size={32} className="rounded-full" />
-          {pet.name}
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
-        </button>
-        <button type="button" aria-label={unread ? `Notifications, ${unread} new` : 'Notifications'} onClick={() => navigate('/notifications')} className="relative flex size-11 items-center justify-center rounded-full border-[2.5px] border-ink bg-white">
-          <BellIcon />
-          {unread > 0 && <span className="absolute right-1.5 top-1.5 size-2.5 rounded-full border-2 border-ink bg-yellow" />}
-        </button>
-      </div>
+      <TabHeader pet={pet} />
 
       {tasksLoading ? null : tasks.length === 0 ? (
         <EmptyState variant="no-tasks" petName={pet.name} onAction={() => navigate(`/pets/${pet.id}/edit`)} />
@@ -124,7 +111,6 @@ export function TodayPage() {
         </>
       )}
 
-      <PetSwitcherSheet open={switcher} onOpenChange={setSwitcher} />
       <MealReminderDialog
         task={mealOpen}
         petName={pet.name}

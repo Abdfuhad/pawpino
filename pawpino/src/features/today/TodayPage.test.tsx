@@ -13,6 +13,7 @@ vi.mock('@/features/pets/usePets', () => ({ usePets: vi.fn(), useActivePet: vi.f
 vi.mock('@/features/streak/useStreak', () => ({ useStreak: vi.fn() }))
 vi.mock('@/features/mood/useLogMood', () => ({ useLogMood: vi.fn() }))
 vi.mock('@/features/notifications/useNotifications', () => ({ useNotifications: vi.fn() }))
+vi.mock('@/features/health/useHealth', () => ({ useVaccines: vi.fn(() => ({ data: [] })) }))
 vi.mock('./useTodayTasks', () => ({ useTodayTasks: vi.fn(), useLogTask: vi.fn() }))
 
 const pet = { id: 'p1', name: 'Buddy', species: 'dog', age_band: '1_3', walk_goal_min: 30 }
