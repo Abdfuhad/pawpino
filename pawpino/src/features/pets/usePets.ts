@@ -17,11 +17,14 @@ export function usePets() {
   return useQuery({ queryKey: queryKeys.pets.all(), queryFn: listPets })
 }
 
-export function useActivePet(): { pet: Pet | undefined; pets: Pet[]; isLoading: boolean; setActivePetId: (id: string) => void } {
-  const { data: pets = [], isLoading } = usePets()
+export function useActivePet(): { pet: Pet | undefined; pets: Pet[]; isLoading: boolean; isOffline: boolean; setActivePetId: (id: string) => void } {
+  const { data, isPending, fetchStatus } = usePets()
+  const pets = data ?? []
+  // Pending with the fetch paused means no network and nothing cached yet.
+  const isOffline = isPending && fetchStatus === 'paused'
   const activeId = useSyncExternalStore(subscribe, getActiveId, () => null)
   const pet = pets.find((p) => p.id === activeId) ?? pets[0]
-  return { pet, pets, isLoading, setActivePetId: useCallback(setActivePetId, []) }
+  return { pet, pets, isLoading: isPending, isOffline, setActivePetId: useCallback(setActivePetId, []) }
 }
 
 export function useUpdatePet() {

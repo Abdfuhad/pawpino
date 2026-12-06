@@ -19,7 +19,7 @@ it('inserts generated notices once for the pet', async () => {
   vi.mocked(useSession).mockReturnValue({ session: { user: { id: 'u1' } }, loading: false } as never)
   vi.mocked(useActivePet).mockReturnValue({ pets: [{ id: 'p1', name: 'Buddy' }] } as never)
   vi.mocked(useVaccines).mockReturnValue({ data: [] } as never)
-  vi.mocked(useStreak).mockReturnValue({ current: 4 } as never)
+  vi.mocked(useStreak).mockReturnValue({ current: 4, ready: true } as never)
   vi.mocked(useNotifications).mockReturnValue({ data: [] } as never)
   const wrapper = hookWrapper()
   const h = renderHook(() => useSyncNotifications('p1'), { wrapper })

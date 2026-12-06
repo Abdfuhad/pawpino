@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { toast } from 'sonner'
 import type { Database, EmergencyInfoRow } from '@/shared/lib/database.types'
 import { queryKeys } from '@/shared/lib/queryKeys'
 import { supabase } from '@/shared/lib/supabase'
@@ -23,6 +24,7 @@ export function useSaveEmergencyInfo(petId: string | undefined) {
       if (error) throw new Error(error.message)
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: queryKeys.health.emergency(petId ?? '') }),
+    onError: (e: Error) => toast.error(e.message),
   })
 }
 

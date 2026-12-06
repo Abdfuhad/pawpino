@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useVaccines, useWeights } from '@/features/health/useHealth'
 import { vaccineSummary } from '@/features/health/vaccines'
 import { SEX_LABEL } from '@/features/pets/labels'
@@ -5,6 +6,10 @@ import { useActivePet } from '@/features/pets/usePets'
 import { PageHeader } from '@/shared/layout/PageHeader'
 import { toLocalDate } from '@/shared/lib/dates'
 import { telHref } from '@/shared/lib/phone'
+import { BigButton } from '@/shared/components/BigButton'
+import { Field } from '@/shared/components/Field'
+import type { EmergencyInfoRow } from '@/shared/lib/database.types'
+import { Dialog, DialogContent, DialogTitle } from '@/shared/ui/dialog'
 import { Switch } from '@/shared/ui/switch'
 import { useEmergencyInfo, useSaveEmergencyInfo } from './useEmergencyInfo'
 
@@ -14,6 +19,7 @@ export function EmergencyCardPage() {
   const { data: weights = [] } = useWeights(pet?.id)
   const { data: vaccines = [] } = useVaccines(pet?.id)
   const save = useSaveEmergencyInfo(pet?.id)
+  const [editing, setEditing] = useState(false)
   if (!pet) return null
   const latest = [...weights].sort((a, b) => b.measured_on.localeCompare(a.measured_on))[0]
   const line = [pet.breed, latest && `${latest.kg} kg`, SEX_LABEL[pet.sex].toLowerCase()].filter(Boolean).join(', ')
@@ -45,6 +51,7 @@ export function EmergencyCardPage() {
             </div>
           ))}
         </section>
+        <button type="button" onClick={() => setEditing(true)} className="min-h-11 self-start text-[15px] font-semibold underline">Edit details</button>
         <div className="flex-1" />
         {info?.vet_phone ? (
           <a href={telHref(info.vet_phone)} className="flex min-h-14 items-center justify-center rounded-3xl border-[2.5px] border-ink bg-coral text-lg font-semibold text-white shadow-[0_4px_0_#111]">Call vet now</a>
@@ -56,6 +63,32 @@ export function EmergencyCardPage() {
           <Switch checked={lost} aria-label="Lost pet mode" onCheckedChange={(v) => save.mutate({ ...info, lost_mode: v })} />
         </label>
       </div>
+      {editing && <EditDetails initial={info ?? null} pending={save.isPending} onClose={() => setEditing(false)} onSave={(v) => save.mutate({ ...info, ...v }, { onSuccess: () => setEditing(false) })} />}
     </div>
+  )
+}
+
+type Details = Pick<EmergencyInfoRow, 'vet_name' | 'vet_phone' | 'allergies' | 'owner_name' | 'owner_phone'>
+const FIELDS: { k: keyof Details; label: string; placeholder: string; type?: string }[] = [
+  { k: 'vet_name', label: 'Vet name', placeholder: 'Dr. Rao' },
+  { k: 'vet_phone', label: 'Vet phone', placeholder: '98765 43210', type: 'tel' },
+  { k: 'allergies', label: 'Allergies', placeholder: 'Chicken, dust' },
+  { k: 'owner_name', label: 'Your name', placeholder: 'Asha' },
+  { k: 'owner_phone', label: 'Your phone', placeholder: '91234 56789', type: 'tel' },
+]
+
+function EditDetails({ initial, pending, onClose, onSave }: { initial: Details | null; pending: boolean; onClose: () => void; onSave: (v: Details) => void }) {
+  const [v, setV] = useState<Details>({ vet_name: initial?.vet_name ?? '', vet_phone: initial?.vet_phone ?? '', allergies: initial?.allergies ?? '', owner_name: initial?.owner_name ?? '', owner_phone: initial?.owner_phone ?? '' })
+  const trimmed = () => Object.fromEntries(Object.entries(v).map(([k, val]) => [k, (val ?? '').trim() || null])) as Details
+  return (
+    <Dialog open onOpenChange={(o) => !o && onClose()}>
+      <DialogContent className="w-[342px] gap-3 rounded-[28px] border-[2.5px] border-ink bg-cream p-5 font-display text-ink">
+        <DialogTitle className="text-[22px] font-semibold">Emergency details</DialogTitle>
+        {FIELDS.map((f) => (
+          <Field key={f.k} label={f.label} type={f.type} placeholder={f.placeholder} value={v[f.k] ?? ''} onChange={(e) => setV({ ...v, [f.k]: e.target.value })} />
+        ))}
+        <BigButton disabled={pending} onClick={() => onSave(trimmed())}>Save details</BigButton>
+      </DialogContent>
+    </Dialog>
   )
 }

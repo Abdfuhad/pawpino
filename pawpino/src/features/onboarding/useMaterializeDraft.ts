@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useSession } from '@/features/auth/useSession'
 import { createPetFromDraft } from '@/features/pets/petsApi'
 import { setActivePetId } from '@/features/pets/usePets'
@@ -12,6 +12,8 @@ export function useMaterializeDraft() {
   const qc = useQueryClient()
   const started = useRef(false)
   const [state, setState] = useState<{ status: 'idle' | 'saving' | 'done' | 'error'; error?: string }>({ status: 'idle' })
+  const [attempt, setAttempt] = useState(0)
+  const retry = useCallback(() => setAttempt((n) => n + 1), [])
 
   useEffect(() => {
     if (!session || started.current) return
@@ -30,7 +32,7 @@ export function useMaterializeDraft() {
         started.current = false // leave the draft so a retry can work
         setState({ status: 'error', error: e instanceof Error ? e.message : 'Something went wrong' })
       })
-  }, [session, qc])
+  }, [session, qc, attempt])
 
-  return state
+  return { ...state, retry }
 }

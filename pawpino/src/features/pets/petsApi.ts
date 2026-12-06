@@ -1,5 +1,6 @@
 import type { PetDraft } from '@/features/onboarding/draft'
 import type { Database, PetRow } from '@/shared/lib/database.types'
+import { toast } from 'sonner'
 import { supabase } from '@/shared/lib/supabase'
 
 export type Pet = PetRow
@@ -34,8 +35,14 @@ export async function createPetFromDraft(d: PetDraft, ownerId: string): Promise<
       .select()
       .single(),
   ) as Pet
-  check(await supabase.from('tasks').insert(DEFAULT_TASKS.map((t) => ({ ...t, pet_id: pet.id }))))
-  check(await supabase.from('vaccines').insert(DEFAULT_VACCINES.map((name) => ({ pet_id: pet.id, name, interval_months: 12, last_dose: null }))))
+  // The pet row is the thing that must not be lost or duplicated; defaults are best-effort and editable later.
+  try {
+    check(await supabase.from('tasks').insert(DEFAULT_TASKS.map((t) => ({ ...t, pet_id: pet.id }))))
+    check(await supabase.from('vaccines').insert(DEFAULT_VACCINES.map((name) => ({ pet_id: pet.id, name, interval_months: 12, last_dose: null }))))
+  } catch (e) {
+    toast.error(`${pet.name} was saved, but the default tasks could not be added. You can add them from the profile.`)
+    console.warn('seeding defaults failed', e)
+  }
   return pet
 }
 

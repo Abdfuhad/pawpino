@@ -15,6 +15,7 @@ export function CareCardPage() {
   const navigate = useNavigate()
   const qc = useQueryClient()
   const draftState = useMaterializeDraft()
+  const retryDraft = draftState.retry
   const { pet, isLoading } = useActivePet()
   const [reminders, setReminders] = useState(true)
   const fileRef = useRef<HTMLInputElement>(null)
@@ -25,7 +26,12 @@ export function CareCardPage() {
   })
 
   if (draftState.status === 'error') {
-    return <p role="alert" className="p-6 text-coral">{draftState.error}</p>
+    return (
+      <div className="flex flex-col gap-3 p-6">
+        <p role="alert" className="text-coral">{draftState.error}</p>
+        <BigButton onClick={retryDraft}>Try again</BigButton>
+      </div>
+    )
   }
   if (!pet) {
     return (
@@ -37,9 +43,9 @@ export function CareCardPage() {
   }
   const name = pet.name
 
-  async function askReminders(on: boolean) {
+  // No push in v1: the switch is a preference for the in-app bell only.
+  function askReminders(on: boolean) {
     setReminders(on)
-    if (on && 'Notification' in window && Notification.permission === 'default') await Notification.requestPermission()
   }
 
   return (

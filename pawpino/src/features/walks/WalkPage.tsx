@@ -24,15 +24,16 @@ export function WalkPage() {
 
   if (!pet || !walk) return null
   return <WalkBody walk={walk} petName={pet.name} goalMin={pet.walk_goal_min} onEnd={async (metres) => {
-    setEnding(true)
-    const finished = endWalk()
+    const finished = getActiveWalk()
     if (!finished) return
+    setEnding(true)
     try {
       const saved = await saveWalk(finished, metres)
+      endWalk() // only forget the walk once it is safely on the server
       navigate(`/walk/done/${saved.id}`, { replace: true, state: { walk: saved } })
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : 'Could not save the walk')
-      navigate('/today', { replace: true })
+      setEnding(false)
+      toast.error(e instanceof Error ? `${e.message}. Your walk is still here, try again.` : 'Could not save the walk')
     }
   }} />
 }

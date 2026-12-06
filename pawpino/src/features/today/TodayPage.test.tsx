@@ -80,3 +80,9 @@ it('a quick mood tap logs the mood, Not great goes to the check-in', async () =>
   await userEvent.click(screen.getByRole('radio', { name: 'Happy' }))
   expect(logMood).toHaveBeenCalledWith({ mood: 'happy' })
 })
+
+it('the Undo button asks for the log to be removed, not marked skipped', async () => {
+  setup([task('t1', 'meal', 'Breakfast', '08:00:00', 'done'), task('t2', 'meal', 'Dinner', '18:30:00')])
+  await userEvent.click(screen.getByRole('button', { name: 'Undo Breakfast' }))
+  expect(logTask).toHaveBeenCalledWith({ taskId: 't1', status: null })
+})

@@ -18,14 +18,14 @@ export function useSyncNotifications(petId: string | undefined) {
   const { pets } = useActivePet()
   const pet = pets.find((p) => p.id === petId)
   const { data: vaccines } = useVaccines(petId)
-  const { current } = useStreak(petId)
+  const { current, ready: streakReady } = useStreak(petId)
   const { data: existing } = useNotifications()
   const qc = useQueryClient()
   const running = useRef(false)
 
   useEffect(() => {
     const userId = session?.user.id
-    if (!pet || !vaccines || !existing || !userId || synced.has(pet.id) || running.current) return
+    if (!pet || !vaccines || !existing || !streakReady || !userId || synced.has(pet.id) || running.current) return
     const rows = generateNotifications({ pet, vaccines, streak: current, today: toLocalDate(), existing })
     synced.add(pet.id)
     if (rows.length === 0) return
@@ -34,5 +34,5 @@ export function useSyncNotifications(petId: string | undefined) {
       .then(() => qc.invalidateQueries({ queryKey: queryKeys.notifications.all() }))
       .catch(() => synced.delete(pet.id))
       .finally(() => { running.current = false })
-  }, [pet, vaccines, existing, current, session, qc])
+  }, [pet, vaccines, existing, current, streakReady, session, qc])
 }

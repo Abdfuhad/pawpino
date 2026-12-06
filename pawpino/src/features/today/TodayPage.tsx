@@ -25,7 +25,7 @@ const SNOOZE_MS = 15 * 60 * 1000
 
 export function TodayPage() {
   const navigate = useNavigate()
-  const { pet, pets, isLoading } = useActivePet()
+  const { pet, pets, isLoading, isOffline } = useActivePet()
   const { data: tasks = [], isLoading: tasksLoading } = useTodayTasks(pet?.id)
   const log = useLogTask(pet?.id ?? '')
   const streak = useStreak(pet?.id)
@@ -39,6 +39,7 @@ export function TodayPage() {
   useEffect(() => () => { if (snooze.current) clearTimeout(snooze.current) }, [])
 
   if (!pet) {
+    if (isOffline) return <div className="px-6 pt-10"><EmptyState variant="offline" onAction={() => window.location.reload()} /></div>
     if (isLoading) return <div className="flex flex-1 items-center justify-center"><Pip pose="resting" size={120} /></div>
     if (pets.length === 0) return <div className="px-6 pt-10"><EmptyState variant="no-pets" onAction={() => navigate('/pets/new')} /></div>
     return null
@@ -52,7 +53,7 @@ export function TodayPage() {
   const rest = tasks.filter((t) => t.id !== next?.id)
   const hasVaccineDates = !vaccines || vaccines.some((v) => v.last_dose)
 
-  const toggle = (t: TodayTask) => log.mutate({ taskId: t.id, status: t.log?.status === 'done' ? 'skipped' : 'done' })
+  const toggle = (t: TodayTask) => log.mutate({ taskId: t.id, status: t.log?.status === 'done' ? null : 'done' })
   const pickMood = (m: Mood) => {
     setMoodPick(m)
     if (m === 'not_great') navigate('/mood')

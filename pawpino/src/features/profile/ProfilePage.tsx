@@ -1,3 +1,4 @@
+import { useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { toast } from 'sonner'
@@ -7,6 +8,7 @@ import { PetAvatar } from '@/features/pets/PetAvatar'
 import { useActivePet, useUpdatePet } from '@/features/pets/usePets'
 import { ChevronRight } from '@/features/today/icons'
 import { TabHeader } from '@/shared/layout/TabHeader'
+import { clearLocalState } from '@/shared/lib/localState'
 
 const GOAL_MIN = 10, GOAL_MAX = 120, GOAL_STEP = 5
 
@@ -14,16 +16,19 @@ export function ProfilePage() {
   const { pet } = useActivePet()
   const update = useUpdatePet()
   const navigate = useNavigate()
+  const qc = useQueryClient()
   const [goalOpen, setGoalOpen] = useState(false)
   if (!pet) return null
   const goal = pet.walk_goal_min
   const setGoal = (n: number) => update.mutate({ id: pet.id, patch: { walk_goal_min: Math.min(GOAL_MAX, Math.max(GOAL_MIN, n)) } })
-  const reminders = async () => {
-    if (!('Notification' in window)) return toast('Reminders live in the bell for now')
-    const r = await Notification.requestPermission()
-    toast(r === 'granted' ? 'Reminders are on' : 'Reminders stay in the bell')
+  // No push in v1: reminders are the in-app bell, so there is nothing to ask the browser for.
+  const reminders = () => toast('Reminders live in the bell at the top of Today')
+  const logOut = async () => {
+    try { await signOut() } catch (e) { return toast.error(e instanceof Error ? e.message : 'Could not log out') }
+    qc.clear()
+    clearLocalState()
+    navigate('/')
   }
-  const logOut = async () => { await signOut(); navigate('/') }
   const row = 'flex min-h-16 w-full items-center gap-3 rounded-[20px] border-[2.5px] border-ink bg-white px-4 text-left'
 
   return (

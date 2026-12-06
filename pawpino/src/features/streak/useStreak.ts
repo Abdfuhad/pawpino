@@ -6,7 +6,7 @@ import { supabase } from '@/shared/lib/supabase'
 import { completeDays, computeStreak, weekOf } from './streak'
 
 export type WeekDay = { date: string; done: boolean; isToday: boolean }
-export type Streak = { current: number; best: number; week: WeekDay[]; month: Set<string>; today: string }
+export type Streak = { current: number; best: number; week: WeekDay[]; month: Set<string>; today: string; ready: boolean }
 
 const LOOKBACK_DAYS = 60
 
@@ -23,11 +23,11 @@ async function fetchStreakInput(petId: string) {
 
 export function useStreak(petId: string | undefined): Streak {
   const today = toLocalDate()
-  const { data } = useQuery({
+  const { data, isSuccess } = useQuery({
     queryKey: [...queryKeys.tasks.logs(petId ?? ''), 'streak', today],
     queryFn: () => fetchStreakInput(petId!),
     enabled: !!petId,
   })
   const days = data ? completeDays(data.logs, data.taskCount) : new Set<string>()
-  return { ...computeStreak(days, today), week: weekOf(today, days), month: days, today }
+  return { ...computeStreak(days, today), week: weekOf(today, days), month: days, today, ready: isSuccess }
 }

@@ -4,6 +4,7 @@ import { useSession } from '@/features/auth/useSession'
 import { RequireAuth } from './RequireAuth'
 
 vi.mock('@/features/auth/useSession', () => ({ useSession: vi.fn() }))
+vi.mock('@/features/onboarding/useMaterializeDraft', () => ({ useMaterializeDraft: vi.fn(() => ({ status: 'idle' })) }))
 
 it('redirects to /login when there is no session', () => {
   vi.mocked(useSession).mockReturnValue({ session: null, loading: false })
