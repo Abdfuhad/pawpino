@@ -9,6 +9,7 @@ import { TodayPage } from '@/features/today/TodayPage'
 import { WalkDonePage } from '@/features/walks/WalkDonePage'
 import { WalkPage } from '@/features/walks/WalkPage'
 import { MoodCheckInPage } from '@/features/mood/MoodCheckInPage'
+import { StreakPage } from '@/features/streak/StreakPage'
 import { AgeStep } from '@/features/onboarding/AgeStep'
 import { GoalsStep } from '@/features/onboarding/GoalsStep'
 import { IntroPage } from '@/features/onboarding/IntroPage'
@@ -55,7 +56,7 @@ export const routes: RouteObject[] = [
           { path: '/walk', element: <WalkPage /> },
           { path: '/walk/done/:walkId', element: <WalkDonePage /> },
           { path: '/mood', element: <MoodCheckInPage /> },
-          { path: '/streak', element: ph('Streak') },
+          { path: '/streak', element: <StreakPage /> },
           { path: '/health/vaccines', element: ph('Vaccines') },
           { path: '/health/visits', element: ph('Vet visits') },
           { path: '/tips/:slug', element: ph('Tip') },
