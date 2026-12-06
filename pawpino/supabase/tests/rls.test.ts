@@ -54,3 +54,13 @@ it("a task log cannot point at another pet's task", async () => {
     as(db, BOB, (q) => q(`insert into task_logs(task_id, pet_id, done_on, status) values ($1, $2, current_date, 'done')`, [alice.taskId, bob.petId])),
   ).rejects.toThrow(/foreign key|row-level security/)
 })
+
+it('anon can read public_cards but not pets', async () => {
+  const db = await freshDb()
+  await createUser(db, ALICE)
+  await as(db, ALICE, (q) => q(`insert into pets(owner_id, name, species, age_band) values ($1, 'Buddy', 'dog', '1_3')`, [ALICE]))
+  const cards = await as(db, null, (q) => q<{ name: string }>(`select name from public_cards`))
+  const pets = await as(db, null, (q) => q<{ n: number }>(`select count(*)::int as n from pets`))
+  expect(cards.rows.map((r) => r.name)).toEqual(['Buddy'])
+  expect(pets.rows[0].n).toBe(0)
+})
