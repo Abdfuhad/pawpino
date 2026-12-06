@@ -16,8 +16,9 @@
   svg { display:block; width:100%; height:auto; overflow:visible }
   /* the yellow IS the paw: a solid paw silhouette blown up around the pair so it fills the screen, shrinking to its real size */
   .paw { transform-origin:1065px 350px; animation: gather .9s 2.4s cubic-bezier(.7,0,.6,1) both }
-  .dog { stroke:#FFC531; stroke-width:9; stroke-linejoin:round; paint-order:stroke }
+  .dog,.cat { stroke:#FFC531; stroke-width:9; stroke-linejoin:round; paint-order:stroke }
   .dog { transform-origin:1040px 435px; animation: dogplay .7s .3s ease-in-out 2, doglunge .3s 1.7s ease-out 2, unstroke .3s 2.9s both }
+  .cat { transform-origin:1140px 435px; animation: catplay .7s .3s ease-in-out 2, catstartle .5s 1.7s ease-out 1, unstroke .3s 2.9s both }
   .bark { opacity:0; transform-origin:1130px 300px; animation: barklines .3s 1.7s ease-out 2 }
   .word { clip-path: inset(0 100% 0 0); animation: wipe .5s 3.3s cubic-bezier(.2,.8,.2,1) both }
   .spark { opacity:0; transform-box:fill-box; transform-origin:center; transform:scale(.3); animation: pop .35s 3.7s cubic-bezier(.34,1.56,.64,1) both }
@@ -27,6 +28,8 @@
   @keyframes zoom { from { transform:scale(4) } to { transform:scale(1) } }
   @keyframes gather { from { transform:scale(20) } to { transform:scale(1) } }
   @keyframes dogplay { 0%,30%,100% { transform:rotate(0) } 60% { transform:rotate(5deg) translate(5px,-6px) } 80% { transform:rotate(-2deg) } }
+  @keyframes catplay { 0%,100% { transform:translate(0,0) } 30% { transform:translate(0,5px) scale(1,.9) } 60% { transform:translate(-2px,-30px) rotate(-10deg) } 80% { transform:translate(0,-6px) rotate(-3deg) } }
+  @keyframes catstartle { 0%,100% { transform:translate(0,0) } 40% { transform:translate(16px,-40px) rotate(12deg) } 70% { transform:translate(8px,0) scale(1.06,.9) } }
   @keyframes doglunge { 0%,100% { transform:translate(0,0) } 50% { transform:translate(12px,-8px) rotate(3deg) } }
   @keyframes barklines { 0% { opacity:0; transform:scale(.6) } 40% { opacity:1 } 100% { opacity:0; transform:scale(1.25) translateX(12px) } }
   @keyframes unstroke { to { stroke-width:0 } }
@@ -34,12 +37,12 @@
   @keyframes pop { to { opacity:1; transform:scale(1) } }
   @keyframes fadeout { to { opacity:0; visibility:hidden } }
   @keyframes fadein { to { opacity:1 } }
-  @media (prefers-reduced-motion: reduce) { .camera,.paw,.dog,.bark,.word,.spark { animation-duration:.01s !important; animation-delay:0s !important } .splash { animation-delay:.8s } .home { animation-delay:.9s } }
+  @media (prefers-reduced-motion: reduce) { .camera,.paw,.dog,.cat,.bark,.word,.spark { animation-duration:.01s !important; animation-delay:0s !important } .splash { animation-delay:.8s } .home { animation-delay:.9s } }
   .note { position:fixed; top:16px; left:50%; transform:translateX(-50%); font-size:14px; color:var(--brown); text-align:center; max-width:540px }
 </style>
 </head>
 <body>
-<p class="note">Startup splash mockup. Opens close up on the dog and cat at the bottom of the screen, yellow all around. The dog wiggles and leans in, then barks twice while the cat sits still. The camera pulls back while the yellow shrinks as the paw itself into its real shape, "Pawpino" wipes in and the sparkle pops. Then the splash fades into the app.</p>
+<p class="note">Startup splash mockup. Opens close up on the dog and cat at the bottom of the screen, yellow all around. The cat crouches and pounces to head-butt the dog, who leans into it. The dog barks twice and the cat leaps in surprise and lands. The camera pulls back while the yellow shrinks as the paw itself into its real shape, "Pawpino" wipes in and the sparkle pops. Then the splash fades into the app.</p>
 <div class="phone" id="phone">
   <div class="splash">
     <div class="camera">
