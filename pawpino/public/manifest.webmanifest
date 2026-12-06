@@ -1,0 +1,10 @@
+{
+  "name": "Pawpino",
+  "short_name": "Pawpino",
+  "description": "Everything your pet needs, in one place.",
+  "start_url": "/today",
+  "display": "standalone",
+  "background_color": "#FFF9EC",
+  "theme_color": "#FFF9EC",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

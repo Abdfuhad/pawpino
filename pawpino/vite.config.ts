@@ -13,5 +13,10 @@ export default defineConfig({
     setupFiles: './src/test/setup.ts',
     globals: true,
     css: false,
+    coverage: {
+      include: ['src/**'],
+      exclude: ['src/shared/ui/**', 'src/test/**', 'src/main.tsx', 'src/shared/lib/database.types.ts', 'src/**/*.test.{ts,tsx}'],
+      thresholds: { lines: 80 },
+    },
   },
 })
