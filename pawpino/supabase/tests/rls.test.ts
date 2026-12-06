@@ -55,12 +55,13 @@ it("a task log cannot point at another pet's task", async () => {
   ).rejects.toThrow(/foreign key|row-level security/)
 })
 
-it('anon can read public_cards but not pets', async () => {
+it('anon can fetch one public card by id but cannot list pets or cards', async () => {
   const db = await freshDb()
   await createUser(db, ALICE)
-  await as(db, ALICE, (q) => q(`insert into pets(owner_id, name, species, age_band) values ($1, 'Buddy', 'dog', '1_3')`, [ALICE]))
-  const cards = await as(db, null, (q) => q<{ name: string }>(`select name from public_cards`))
+  const pet = await as(db, ALICE, (q) => q<{ id: string }>(`insert into pets(owner_id, name, species, age_band) values ($1, 'Buddy', 'dog', '1_3') returning id`, [ALICE]))
+  const card = await as(db, null, (q) => q<{ name: string }>(`select name from get_public_card($1)`, [pet.rows[0].id]))
   const pets = await as(db, null, (q) => q<{ n: number }>(`select count(*)::int as n from pets`))
-  expect(cards.rows.map((r) => r.name)).toEqual(['Buddy'])
+  expect(card.rows.map((r) => r.name)).toEqual(['Buddy'])
   expect(pets.rows[0].n).toBe(0)
+  await expect(as(db, null, (q) => q(`select * from public_cards`))).rejects.toThrow(/does not exist/)
 })
