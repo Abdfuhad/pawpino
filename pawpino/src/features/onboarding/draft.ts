@@ -7,13 +7,13 @@ export const petDraftSchema = z.object({
   name: z.string(),
   species: z.enum(['dog', 'cat', 'other']),
   breed: z.string().optional(),
-  sex: z.enum(['boy', 'girl', 'unknown']),
+  sex: z.enum(['male', 'female', 'other']),
   ageBand: z.enum(['under_1', '1_3', '4_7', '8_plus']).optional(),
   goals: z.array(z.string()),
 })
 export type PetDraft = z.infer<typeof petDraftSchema>
 
-export const emptyDraft: PetDraft = { name: '', species: 'dog', sex: 'unknown', goals: [] }
+export const emptyDraft: PetDraft = { name: '', species: 'dog', sex: 'other', goals: [] }
 
 export function readDraft(): PetDraft | null {
   try {

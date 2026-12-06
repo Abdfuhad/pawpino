@@ -10,7 +10,7 @@ vi.mock('@/features/pets/usePets', () => ({ useActivePet: vi.fn(), usePets: vi.f
 vi.mock('@/features/notifications/useNotifications', () => ({ useNotifications: vi.fn() }))
 vi.mock('sonner', () => ({ toast: vi.fn() }))
 
-const pet = { id: 'p1', name: 'Buddy', species: 'dog', sex: 'boy', age_band: '1_3', breed: null, photo_url: null, walk_goal_min: 30 }
+const pet = { id: 'p1', name: 'Buddy', species: 'dog', sex: 'male', age_band: '1_3', breed: null, photo_url: null, walk_goal_min: 30 }
 
 it('the Reminders row never asks the browser for push permission; reminders live in the bell', () => {
   const requestPermission = vi.fn()

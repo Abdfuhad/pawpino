@@ -9,7 +9,7 @@ import { useMaterializeDraft } from './useMaterializeDraft'
 vi.mock('@/features/auth/useSession', () => ({ useSession: vi.fn() }))
 vi.mock('@/features/pets/petsApi', () => ({ createPetFromDraft: vi.fn() }))
 
-const draft: PetDraft = { name: 'Buddy', species: 'dog', sex: 'boy', ageBand: '1_3', goals: [] }
+const draft: PetDraft = { name: 'Buddy', species: 'dog', sex: 'male', ageBand: '1_3', goals: [] }
 
 beforeEach(() => {
   sessionStorage.clear(); localStorage.clear()

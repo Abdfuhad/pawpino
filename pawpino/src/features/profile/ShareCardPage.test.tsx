@@ -7,7 +7,7 @@ import { ShareCardPage } from './ShareCardPage'
 vi.mock('./profileApi', () => ({ fetchPublicCard: vi.fn() }))
 
 beforeEach(() => {
-  vi.mocked(fetchPublicCard).mockResolvedValue({ id: 'p1', name: 'Buddy', breed: 'Golden retriever', species: 'dog', sex: 'boy', age_band: '1_3', photo_url: null })
+  vi.mocked(fetchPublicCard).mockResolvedValue({ id: 'p1', name: 'Buddy', breed: 'Golden retriever', species: 'dog', sex: 'male', age_band: '1_3', photo_url: null })
 })
 
 it('renders the public card from the view', async () => {
@@ -15,7 +15,7 @@ it('renders the public card from the view', async () => {
   expect(await screen.findByText('Buddy')).toBeInTheDocument()
   expect(screen.getByText('Golden retriever')).toBeInTheDocument()
   expect(screen.getByText('Dog')).toBeInTheDocument()
-  expect(screen.getByText('Boy')).toBeInTheDocument()
+  expect(screen.getByText('Male')).toBeInTheDocument()
   expect(screen.getByText('1 to 3 yrs')).toBeInTheDocument()
   expect(screen.getByText('Made with Pawpino')).toBeInTheDocument()
   expect(fetchPublicCard).toHaveBeenCalledWith('p1')

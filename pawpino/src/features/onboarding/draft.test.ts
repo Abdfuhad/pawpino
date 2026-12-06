@@ -3,8 +3,8 @@ import { clearDraft, readDraft, writeDraft } from './draft'
 beforeEach(() => sessionStorage.clear())
 
 it('round-trips a draft through sessionStorage', () => {
-  writeDraft({ name: 'Buddy', species: 'dog', sex: 'boy', goals: [] })
-  expect(readDraft()).toEqual({ name: 'Buddy', species: 'dog', sex: 'boy', goals: [] })
+  writeDraft({ name: 'Buddy', species: 'dog', sex: 'male', goals: [] })
+  expect(readDraft()).toEqual({ name: 'Buddy', species: 'dog', sex: 'male', goals: [] })
 })
 
 it('returns null for corrupt storage', () => {
@@ -13,7 +13,7 @@ it('returns null for corrupt storage', () => {
 })
 
 it('clearDraft removes it', () => {
-  writeDraft({ name: 'Buddy', species: 'dog', sex: 'boy', goals: [] })
+  writeDraft({ name: 'Buddy', species: 'dog', sex: 'male', goals: [] })
   clearDraft()
   expect(readDraft()).toBeNull()
 })

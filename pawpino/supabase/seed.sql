@@ -5,7 +5,7 @@ values ('11111111-1111-1111-1111-111111111111', '00000000-0000-0000-0000-0000000
   '{"provider":"email","providers":["email"]}', '{"name":"Asha"}', now(), now());
 
 insert into pets (id, owner_id, name, species, breed, sex, age_band, goals, walk_goal_min, meals_per_day)
-values ('22222222-2222-2222-2222-222222222222', '11111111-1111-1111-1111-111111111111', 'Buddy', 'dog', 'Golden retriever', 'boy', '1_3',
+values ('22222222-2222-2222-2222-222222222222', '11111111-1111-1111-1111-111111111111', 'Buddy', 'dog', 'Golden retriever', 'male', '1_3',
   '{care_reminders,health_tracking}', 30, 2);
 
 insert into tasks (pet_id, kind, title, scheduled_time, sort) values

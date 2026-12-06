@@ -11,7 +11,7 @@ vi.mock('@/features/auth/useSession', () => ({ useSession: vi.fn() }))
 vi.mock('@/features/pets/petsApi', () => ({ createPetFromDraft: vi.fn() }))
 
 import type { PetDraft } from './draft'
-const draft: PetDraft = { name: 'Buddy', species: 'dog', sex: 'boy', ageBand: '1_3', goals: [] }
+const draft: PetDraft = { name: 'Buddy', species: 'dog', sex: 'male', ageBand: '1_3', goals: [] }
 const pet = { id: 'pet-1', name: 'Buddy' }
 const wrapper = ({ children }: PropsWithChildren) => (
   <QueryClientProvider client={new QueryClient()}>{children}</QueryClientProvider>

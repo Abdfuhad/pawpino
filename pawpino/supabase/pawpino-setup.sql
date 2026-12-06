@@ -5,7 +5,7 @@
 -- Pawpino schema. Every table has RLS; access flows from pet ownership.
 
 create type species as enum ('dog', 'cat', 'other');
-create type pet_sex as enum ('boy', 'girl', 'unknown');
+create type pet_sex as enum ('male', 'female', 'other');
 create type age_band as enum ('under_1', '1_3', '4_7', '8_plus');
 create type task_kind as enum ('meal', 'walk', 'medicine', 'custom');
 create type log_status as enum ('done', 'skipped');
@@ -38,7 +38,7 @@ create table pets (
   name text not null,
   species species not null,
   breed text,
-  sex pet_sex not null default 'unknown',
+  sex pet_sex not null default 'other',
   age_band age_band not null,
   goals text[] not null default '{}',
   photo_url text,

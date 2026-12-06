@@ -9,7 +9,7 @@ vi.mock('@/features/pets/usePets', () => ({ useActivePet: vi.fn() }))
 vi.mock('./useMaterializeDraft', () => ({ useMaterializeDraft: vi.fn() }))
 vi.mock('@/features/pets/petsApi', () => ({ uploadPetPhoto: vi.fn() }))
 
-const pet = { id: 'p1', name: 'Buddy', species: 'dog', sex: 'boy', age_band: '1_3', breed: 'Labrador', photo_url: null, meals_per_day: 2, walk_goal_min: 30 }
+const pet = { id: 'p1', name: 'Buddy', species: 'dog', sex: 'male', age_band: '1_3', breed: 'Labrador', photo_url: null, meals_per_day: 2, walk_goal_min: 30 }
 
 it('shows the fresh card and goes to Today', () => {
   vi.mocked(useMaterializeDraft).mockReturnValue({ status: 'done', error: null } as never)

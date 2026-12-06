@@ -11,7 +11,7 @@ vi.mock('./useEmergencyInfo', () => ({ useEmergencyInfo: vi.fn(), useSaveEmergen
 
 const save = vi.fn()
 beforeEach(() => {
-  vi.mocked(useActivePet).mockReturnValue({ pet: { id: 'p1', name: 'Buddy', breed: 'Labrador', sex: 'boy', species: 'dog' } } as never)
+  vi.mocked(useActivePet).mockReturnValue({ pet: { id: 'p1', name: 'Buddy', breed: 'Labrador', sex: 'male', species: 'dog' } } as never)
   vi.mocked(useWeights).mockReturnValue({ data: [] } as never)
   vi.mocked(useVaccines).mockReturnValue({ data: [] } as never)
   vi.mocked(useEmergencyInfo).mockReturnValue({ data: null } as never)

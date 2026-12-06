@@ -29,7 +29,7 @@ export function EditPetPage() {
       <fieldset><legend className="mb-2 text-sm font-semibold">Kind</legend>
         <div className="flex gap-2" role="radiogroup">{(Object.keys(SPECIES_LABEL) as Species[]).map((s) => <ChoiceChip key={s} mode="radio" label={SPECIES_LABEL[s]} selected={f.species === s} onSelect={() => setForm({ ...f, species: s })} />)}</div>
       </fieldset>
-      <fieldset><legend className="mb-2 text-sm font-semibold">Boy or girl?</legend>
+      <fieldset><legend className="mb-2 text-sm font-semibold">Male or female?</legend>
         <div className="flex gap-2" role="radiogroup">{(Object.keys(SEX_LABEL) as PetSex[]).map((s) => <ChoiceChip key={s} mode="radio" label={SEX_LABEL[s]} selected={f.sex === s} onSelect={() => setForm({ ...f, sex: s })} />)}</div>
       </fieldset>
       <fieldset><legend className="mb-2 text-sm font-semibold">Age</legend>

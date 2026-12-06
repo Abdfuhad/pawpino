@@ -12,7 +12,7 @@ vi.mock('@/features/notifications/useNotifications', () => ({ useNotifications: 
 
 const mutate = vi.fn()
 beforeEach(() => {
-  vi.mocked(useActivePet).mockReturnValue({ pet: { id: 'p1', name: 'Buddy', species: 'dog', sex: 'boy', age_band: '1_3', breed: 'Labrador', photo_url: null, walk_goal_min: 30 }, pets: [], isLoading: false, setActivePetId: vi.fn() } as never)
+  vi.mocked(useActivePet).mockReturnValue({ pet: { id: 'p1', name: 'Buddy', species: 'dog', sex: 'male', age_band: '1_3', breed: 'Labrador', photo_url: null, walk_goal_min: 30 }, pets: [], isLoading: false, setActivePetId: vi.fn() } as never)
   vi.mocked(usePets).mockReturnValue({ data: [] } as never)
   vi.mocked(useNotifications).mockReturnValue({ data: [] } as never)
   vi.mocked(useUpdatePet).mockReturnValue({ mutate } as never)
@@ -20,7 +20,7 @@ beforeEach(() => {
 
 it('shows rows, steps the walk goal within bounds and logs out', async () => {
   renderWithRouter(<Routes><Route path="/profile" element={<ProfilePage />} /><Route path="/" element={<p>welcome</p>} /></Routes>, { route: '/profile' })
-  expect(screen.getByText('Labrador, boy, 1 to 3 years')).toBeInTheDocument()
+  expect(screen.getByText('Labrador, male, 1 to 3 years')).toBeInTheDocument()
   expect(screen.getByText('Coming soon')).toBeInTheDocument()
   expect(screen.getByRole('link', { name: /Care card/ })).toHaveAttribute('href', '/share/p1')
   fireEvent.click(screen.getByRole('button', { name: /Walk goal/ }))

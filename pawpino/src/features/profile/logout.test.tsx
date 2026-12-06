@@ -10,7 +10,7 @@ vi.mock('@/features/auth/authApi', () => ({ signOut: vi.fn().mockResolvedValue(u
 vi.mock('@/features/pets/usePets', () => ({ useActivePet: vi.fn(), usePets: vi.fn(), useUpdatePet: vi.fn() }))
 vi.mock('@/features/notifications/useNotifications', () => ({ useNotifications: vi.fn() }))
 
-const pet = { id: 'p1', name: 'Buddy', species: 'dog', sex: 'boy', age_band: '1_3', breed: null, photo_url: null, walk_goal_min: 30 }
+const pet = { id: 'p1', name: 'Buddy', species: 'dog', sex: 'male', age_band: '1_3', breed: null, photo_url: null, walk_goal_min: 30 }
 
 beforeEach(() => {
   vi.mocked(useActivePet).mockReturnValue({ pet, pets: [pet], isLoading: false, setActivePetId: vi.fn() } as never)

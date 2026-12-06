@@ -17,7 +17,7 @@ it('intro leads to pet setup', () => {
 })
 
 it('age step stores the band and moves on', () => {
-  writeDraft({ name: 'Buddy', species: 'dog', sex: 'boy', goals: [] })
+  writeDraft({ name: 'Buddy', species: 'dog', sex: 'male', goals: [] })
   renderWithRouter(<Routes><Route path="/setup/age" element={<AgeStep />} /><Route path="/setup/goals" element={<p>goals</p>} /></Routes>, { route: '/setup/age' })
   expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled()
   fireEvent.click(screen.getByRole('radio', { name: /1 to 3 years/ }))
@@ -27,7 +27,7 @@ it('age step stores the band and moves on', () => {
 })
 
 it('goals step toggles goals and sends a signed-out user to sign up', () => {
-  writeDraft({ name: 'Buddy', species: 'dog', sex: 'boy', ageBand: '1_3', goals: [] })
+  writeDraft({ name: 'Buddy', species: 'dog', sex: 'male', ageBand: '1_3', goals: [] })
   renderWithRouter(<Routes><Route path="/setup/goals" element={<GoalsStep />} /><Route path="/signup" element={<p>signup</p>} /></Routes>, { route: '/setup/goals' })
   fireEvent.click(screen.getByRole('checkbox', { name: /Care reminders/ }))
   fireEvent.click(screen.getByRole('checkbox', { name: /Health tracking/ }))

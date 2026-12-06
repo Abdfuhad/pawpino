@@ -9,7 +9,7 @@ import { SetupShell, useGo, type Go } from './SetupShell'
 import { useDraft } from './draft'
 
 const KINDS: { v: Species; label: string }[] = [{ v: 'dog', label: 'Dog' }, { v: 'cat', label: 'Cat' }, { v: 'other', label: 'Other' }]
-const SEXES: { v: PetSex; label: string }[] = [{ v: 'boy', label: 'Boy' }, { v: 'girl', label: 'Girl' }, { v: 'unknown', label: 'Not sure' }]
+const SEXES: { v: PetSex; label: string }[] = [{ v: 'male', label: 'Male' }, { v: 'female', label: 'Female' }, { v: 'other', label: 'Other' }]
 
 export function PetStep({ onNext = '/setup/age', back = '/intro' }: { onNext?: Go; back?: Go }) {
   const go = useGo()
@@ -31,7 +31,7 @@ export function PetStep({ onNext = '/setup/age', back = '/intro' }: { onNext?: G
       <Field label="What's their name?" value={draft.name} onChange={(e) => setDraft({ name: e.target.value })} autoComplete="off" />
       <Field label="Breed" hint="(optional)" placeholder="e.g. Labrador" value={draft.breed ?? ''} onChange={(e) => setDraft({ breed: e.target.value })} />
       <fieldset className="flex flex-col gap-2">
-        <legend className="mb-2 text-sm font-semibold">Is {name || 'your pet'} a boy or a girl?</legend>
+        <legend className="mb-2 text-sm font-semibold">Is {name || 'your pet'} male or female?</legend>
         <div className="flex gap-2" role="radiogroup">
           {SEXES.map((s) => <ChoiceChip key={s.v} mode="radio" label={s.label} selected={draft.sex === s.v} onSelect={() => setDraft({ sex: s.v })} />)}
         </div>

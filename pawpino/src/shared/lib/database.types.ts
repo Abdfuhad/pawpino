@@ -2,7 +2,7 @@
 // Regenerate with `npm run types` once a local or hosted database is reachable.
 
 export type Species = 'dog' | 'cat' | 'other'
-export type PetSex = 'boy' | 'girl' | 'unknown'
+export type PetSex = 'male' | 'female' | 'other'
 export type AgeBand = 'under_1' | '1_3' | '4_7' | '8_plus'
 export type TaskKind = 'meal' | 'walk' | 'medicine' | 'custom'
 export type LogStatus = 'done' | 'skipped'

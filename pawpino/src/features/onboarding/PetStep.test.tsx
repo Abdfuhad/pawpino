@@ -17,7 +17,7 @@ it('requires a name and kind before Next and interpolates the name into the sex 
   expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled()
   await userEvent.click(screen.getByRole('radio', { name: 'Dog' }))
   await userEvent.type(screen.getByLabelText("What's their name?"), 'Buddy')
-  expect(screen.getByText('Is Buddy a boy or a girl?')).toBeInTheDocument()
+  expect(screen.getByText('Is Buddy male or female?')).toBeInTheDocument()
   expect(screen.getByRole('button', { name: 'Next' })).toBeEnabled()
 })
 
