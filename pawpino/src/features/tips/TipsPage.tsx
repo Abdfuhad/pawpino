@@ -7,9 +7,12 @@ import { TabHeader } from '@/shared/layout/TabHeader'
 import { toLocalDate } from '@/shared/lib/dates'
 import { cn } from '@/shared/lib/utils'
 import { Pip } from '@/shared/pip/Pip'
+import { pipKindFor } from '@/shared/pip/species'
+import { ResourceCard } from './ResourceCard'
+import { mixFeed, resourcesFor, resourcesInCategory, TYPE_LABEL, type ResourceType } from './resources'
 import { CATEGORY_LABEL, forPet, tipOfTheDay, tipsFor, type TipCategory } from './tips'
 
-type Filter = 'for' | TipCategory
+type Filter = 'for' | TipCategory | ResourceType
 
 export function TipsPage() {
   const { pet } = useActivePet()
@@ -17,8 +20,14 @@ export function TipsPage() {
   if (!pet) return null
   const mine = tipsFor(pet)
   const today = tipOfTheDay(mine, toLocalDate())
-  const list = (filter === 'for' ? mine : mine.filter((t) => t.category === filter)).filter((t) => t.slug !== today?.slug)
-  const filters: { v: Filter; label: string }[] = [{ v: 'for', label: `For ${pet.name}` }, { v: 'food', label: 'Food' }, { v: 'health', label: 'Health' }, { v: 'training', label: 'Training' }]
+  const kind = pipKindFor(pet.species, pet.breed)
+  const isResource = filter === 'news' || filter === 'blog' || filter === 'video'
+  const resources = isResource ? resourcesFor(kind, filter) : []
+  const list = isResource ? [] : (filter === 'for' ? mine : mine.filter((t) => t.category === filter)).filter((t) => t.slug !== today?.slug)
+  // Tips tabs mix in the videos, blogs and news for that topic; the first tab mixes everything.
+  const feedResources = filter === 'for' ? (['video', 'blog', 'news'] as const).flatMap((t) => resourcesFor(kind, t)) : isResource ? [] : resourcesInCategory(kind, filter)
+  const feed = mixFeed(list, feedResources)
+  const filters: { v: Filter; label: string }[] = [{ v: 'for', label: `For ${pet.name}` }, { v: 'food', label: 'Food' }, { v: 'health', label: 'Health' }, { v: 'training', label: 'Training' }, { v: 'news', label: TYPE_LABEL.news }, { v: 'blog', label: TYPE_LABEL.blog }, { v: 'video', label: TYPE_LABEL.video }]
 
   return (
     <div className="flex flex-1 flex-col gap-4 px-6 pb-6 pt-4">
@@ -34,6 +43,13 @@ export function TipsPage() {
           </button>
         ))}
       </div>
+      {isResource && (
+        <div className="flex flex-col gap-3">
+          {resources.map((r) => <ResourceCard key={r.id} r={r} />)}
+          {resources.length === 0 && <p className="py-6 text-center text-sm text-brown">Nothing here for {pet.name} yet.</p>}
+          <p className="text-center text-xs text-brown">Hand-picked links, last checked 14 Dec 2026. They open on the original site.</p>
+        </div>
+      )}
       {today && filter === 'for' && (
         <Link to={`/tips/${today.slug}`} className="flex items-center gap-3 rounded-[26px] border-[2.5px] border-ink bg-yellow px-4 py-3.5 shadow-[0_5px_0_#111]">
           <div className="flex flex-1 flex-col gap-1.5">
@@ -45,7 +61,7 @@ export function TipsPage() {
         </Link>
       )}
       <div className="flex flex-col gap-2.5">
-        {list.map((t) => (
+        {feed.map((item) => item.kind === 'resource' ? <ResourceCard key={item.resource.id} r={item.resource} /> : ((t) => (
           <Link key={t.slug} to={`/tips/${t.slug}`} className="flex min-h-16 items-center gap-3 rounded-[20px] border-[2.5px] border-ink bg-white px-3 py-2">
             <span className={cn('flex size-11 flex-none items-center justify-center rounded-[14px]', { food: 'bg-peach', health: 'bg-mint', training: 'bg-lilac', exercise: 'bg-sky' }[t.category])} aria-hidden="true"><CategoryIcon c={t.category} /></span>
             <div className="flex flex-1 flex-col">
@@ -54,8 +70,8 @@ export function TipsPage() {
             </div>
             <ChevronRight />
           </Link>
-        ))}
-        {list.length === 0 && <p className="py-6 text-center text-sm text-brown">No {filter === 'for' ? '' : CATEGORY_LABEL[filter as TipCategory].toLowerCase()} tips for {pet.name} yet.</p>}
+        ))(item.tip))}
+        {!isResource && feed.length === 0 && <p className="py-6 text-center text-sm text-brown">No {filter === 'for' ? '' : CATEGORY_LABEL[filter as TipCategory].toLowerCase()} tips for {pet.name} yet.</p>}
       </div>
     </div>
   )

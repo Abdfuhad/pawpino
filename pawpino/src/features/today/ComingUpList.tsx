@@ -5,15 +5,15 @@ import { cn } from '@/shared/lib/utils'
 import { ChevronRight, SyringeIcon, TaskIcon } from './icons'
 import type { TodayTask } from './tasksApi'
 
-type Props = { tasks: TodayTask[]; doneCount: number; total: number; onToggle: (task: TodayTask) => void; showVaccineNudge: boolean }
+type Props = { title: string; meta?: string; tasks: TodayTask[]; onToggle: (task: TodayTask) => void; onRemove?: (task: TodayTask) => void; showVaccineNudge?: boolean }
 
-export function ComingUpList({ tasks, doneCount, total, onToggle, showVaccineNudge }: Props) {
+export function ComingUpList({ title, meta, tasks, onToggle, onRemove, showVaccineNudge = false }: Props) {
   const navigate = useNavigate()
   return (
-    <section aria-label="Coming up" className="flex flex-col gap-2">
+    <section aria-label={title} className="flex flex-col gap-2">
       <div className="flex items-baseline justify-between">
-        <span className="text-base font-semibold">Coming up</span>
-        <span className="text-[13px] text-brown">{doneCount} of {total} done</span>
+        <span className="text-base font-semibold">{title}</span>
+        {meta && <span className="text-[13px] text-brown">{meta}</span>}
       </div>
       <AnimatePresence initial={false}>
         {tasks.map((t) => {
@@ -27,11 +27,16 @@ export function ComingUpList({ tasks, doneCount, total, onToggle, showVaccineNud
               exit={{ opacity: 0, height: 0 }}
               className={cn('flex min-h-15 items-center gap-3 rounded-[18px] border-[2.5px] border-ink px-3 py-2', done ? 'bg-mint' : 'bg-white', t.log?.status === 'skipped' && 'opacity-60')}
             >
-              <span className="flex size-10 flex-none items-center justify-center rounded-xl bg-card" aria-hidden="true"><TaskIcon kind={t.kind} /></span>
+              <span className="flex size-10 flex-none items-center justify-center rounded-xl bg-card" aria-hidden="true"><TaskIcon kind={t.kind} title={t.title} /></span>
               <div className="flex flex-1 flex-col">
                 <span className={cn('text-base font-semibold', done && 'line-through')}>{t.title}</span>
                 <span className="text-[13px] text-brown">{t.log?.status === 'skipped' ? 'Skipped' : formatTime(t.scheduled_time)}</span>
               </div>
+              {onRemove && (
+                <button type="button" aria-label={`Remove ${t.title}`} onClick={() => onRemove(t)} className="flex size-9 items-center justify-center text-lg text-brown">
+                  <span aria-hidden="true">×</span>
+                </button>
+              )}
               <button
                 type="button"
                 aria-label={done ? `Undo ${t.title}` : `Mark ${t.title} done`}

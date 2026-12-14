@@ -50,3 +50,21 @@ it('detail page shows Saved for a saved tip and handles unknown slugs', () => {
   renderWithRouter(<Routes><Route path="/tips/:slug" element={<TipDetailPage />} /></Routes>, { route: '/tips/nope' })
   expect(screen.getByText('That tip has wandered off.')).toBeInTheDocument()
 })
+
+it('Videos tab shows linked thumbnails that open in a new tab', () => {
+  renderWithRouter(<Routes><Route path="/tips" element={<TipsPage />} /></Routes>, { route: '/tips' })
+  fireEvent.click(screen.getByRole('tab', { name: 'Videos' }))
+  const link = screen.getByRole('link', { name: /trim your cat's and dog's nails/i })
+  expect(link).toHaveAttribute('href', 'https://www.youtube.com/watch?v=sqdHs-5XJ-8')
+  expect(link).toHaveAttribute('target', '_blank')
+  expect(link.querySelector('img')).toHaveAttribute('src', 'https://img.youtube.com/vi/sqdHs-5XJ-8/hqdefault.jpg')
+  expect(screen.queryByText('Tip of the day')).not.toBeInTheDocument()
+})
+
+it('Food tab mixes food videos and blogs in with the food tips', () => {
+  renderWithRouter(<Routes><Route path="/tips" element={<TipsPage />} /></Routes>, { route: '/tips' })
+  fireEvent.click(screen.getByRole('tab', { name: 'Food' }))
+  expect(screen.getByRole('link', { name: /veterinarian's guide to dog nutrition/i })).toHaveAttribute('target', '_blank')
+  expect(screen.getByRole('link', { name: /dog food ingredients/i })).toBeInTheDocument()
+  expect(screen.queryByRole('link', { name: /how much should i feed my cat/i })).not.toBeInTheDocument()
+})

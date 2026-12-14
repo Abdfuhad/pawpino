@@ -32,3 +32,16 @@ it('hides Add another pet when signed out', () => {
   renderWithRouter(<PetStep />)
   expect(screen.queryByText('Add another pet')).toBeNull()
 })
+
+it('for Other, asks the type above the name, suggests common pets on focus and requires it', async () => {
+  renderWithRouter(<PetStep />)
+  await userEvent.click(screen.getAllByRole('radio', { name: 'Other' })[0])
+  await userEvent.type(screen.getByLabelText("What's their name?"), 'Thumper')
+  expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled()
+  expect(screen.queryByRole('button', { name: 'Rabbit' })).toBeNull()
+  await userEvent.click(screen.getByLabelText('What type of pet?'))
+  await userEvent.click(screen.getByRole('button', { name: 'Rabbit' }))
+  expect(screen.getByLabelText('What type of pet?')).toHaveValue('Rabbit')
+  expect(screen.getByRole('button', { name: 'Next' })).toBeEnabled()
+  expect(readDraft()).toMatchObject({ species: 'other', petType: 'Rabbit' })
+})

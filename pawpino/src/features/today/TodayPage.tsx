@@ -1,40 +1,43 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
+import { toast } from 'sonner'
 import { useSyncNotifications } from '@/features/notifications/useSyncNotifications'
-import { useVaccines } from '@/features/health/useHealth'
-import { useLogMood } from '@/features/mood/useLogMood'
+import { useVaccines, useVisits } from '@/features/health/useHealth'
 import { useActivePet } from '@/features/pets/usePets'
 import { useStreak } from '@/features/streak/useStreak'
 import { WeekDots } from '@/features/streak/WeekDots'
 import { EmptyState } from '@/shared/components/EmptyState'
 import { TabHeader } from '@/shared/layout/TabHeader'
-import type { Mood } from '@/shared/lib/database.types'
-import { cn } from '@/shared/lib/utils'
 import { Pip } from '@/shared/pip/Pip'
-import { AllDone } from './AllDone'
+import { AddTaskDialog } from './AddTaskDialog'
+import { AllDoneCard } from './AllDoneCard'
+import { TodayTips } from './TodayTips'
+import { nextVisit, UpcomingVisitCard } from './UpcomingVisitCard'
 import { ComingUpList } from './ComingUpList'
 import { greetingFor, nextTask } from './greeting'
-import { MoodFace } from './icons'
+import { RemoveTaskDialog } from './RemoveTaskDialog'
 import { MealReminderDialog } from './MealReminderDialog'
 import { NextActionCard } from './NextActionCard'
 import type { TodayTask } from './tasksApi'
-import { useLogTask, useTodayTasks } from './useTodayTasks'
+import { useAddTask, useLogTask, useRemoveTask, useTodayTasks } from './useTodayTasks'
 
-const MOODS: { v: Mood; label: string }[] = [{ v: 'happy', label: 'Happy' }, { v: 'sleepy', label: 'Sleepy' }, { v: 'itchy', label: 'Itchy' }, { v: 'not_great', label: 'Not great' }]
 const SNOOZE_MS = 15 * 60 * 1000
 
 export function TodayPage() {
   const navigate = useNavigate()
   const { pet, pets, isLoading, isOffline } = useActivePet()
-  const { data: tasks = [], isLoading: tasksLoading } = useTodayTasks(pet?.id)
+  const { data: tasks = [], isLoading: tasksLoading, error: tasksError, refetch } = useTodayTasks(pet?.id)
   const log = useLogTask(pet?.id ?? '')
+  const addTask = useAddTask(pet?.id ?? '')
+  const removeTask = useRemoveTask(pet?.id ?? '')
+  const [addOpen, setAddOpen] = useState(false)
+  const [removing, setRemoving] = useState<TodayTask | null>(null)
   const streak = useStreak(pet?.id)
-  const mood = useLogMood(pet?.id)
   const { data: vaccines } = useVaccines(pet?.id)
+  const { data: visits = [] } = useVisits(pet?.id)
   useSyncNotifications(pet?.id)
   const [mealOpen, setMealOpen] = useState<TodayTask | null>(null)
   const [deferred, setDeferred] = useState<string[]>([])
-  const [moodPick, setMoodPick] = useState<Mood | null>(null)
   const snooze = useRef<ReturnType<typeof setTimeout> | null>(null)
   useEffect(() => () => { if (snooze.current) clearTimeout(snooze.current) }, [])
 
@@ -50,15 +53,15 @@ export function TodayPage() {
   const allDone = tasks.length > 0 && open.length === 0
   const candidates = open.filter((t) => !deferred.includes(t.id))
   const next = nextTask(candidates.length ? candidates : open)
-  const rest = tasks.filter((t) => t.id !== next?.id)
+  const handled = tasks.filter((t) => t.log)
+  const showTasks = !tasksLoading && tasks.length > 0
+  const addButton = (
+    <button type="button" onClick={() => setAddOpen(true)} className="min-h-12 rounded-3xl border-[2.5px] border-dashed border-ink bg-white text-[15px] font-semibold">+ Add a task</button>
+  )
+  const upcomingVisit = nextVisit(visits)
   const hasVaccineDates = !vaccines || vaccines.some((v) => v.last_dose)
 
   const toggle = (t: TodayTask) => log.mutate({ taskId: t.id, status: t.log?.status === 'done' ? null : 'done' })
-  const pickMood = (m: Mood) => {
-    setMoodPick(m)
-    if (m === 'not_great') navigate('/mood')
-    else mood.mutate({ mood: m })
-  }
   const snoozeMeal = (t: TodayTask) => {
     setMealOpen(null)
     setDeferred((d) => [...d, t.id])
@@ -70,22 +73,26 @@ export function TodayPage() {
     <div className="flex flex-1 flex-col gap-4 px-6 pb-6 pt-4">
       <TabHeader pet={pet} />
 
-      {tasksLoading ? null : tasks.length === 0 ? (
-        <EmptyState variant="no-tasks" petName={pet.name} onAction={() => navigate(`/pets/${pet.id}/edit`)} />
-      ) : allDone ? (
-        <AllDone tasks={tasks} petName={pet.name} />
+      {tasksLoading ? null : tasksError && tasks.length === 0 ? (
+        <EmptyState variant="error" petName={tasksError.message} onAction={() => refetch()} />
+      ) : tasks.length === 0 ? (
+        <EmptyState variant="no-tasks" petName={pet.name} onAction={() => setAddOpen(true)} />
       ) : (
         <>
+          {allDone && <AllDoneCard petName={pet.name} done={doneCount} total={tasks.length} />}
           {next && (
             <NextActionCard
+              key={next.id}
               task={next}
               petName={pet.name}
               walkGoalMin={pet.walk_goal_min}
               greeting={greetingFor(new Date().getHours())}
               onMeal={() => setMealOpen(next)}
+              onDone={() => log.mutate({ taskId: next.id, status: 'done' })}
               onLater={() => setDeferred((d) => [...d, next.id])}
             />
           )}
+          {upcomingVisit && <UpcomingVisitCard visit={upcomingVisit} />}
           <section aria-label="This week" className="flex flex-col gap-2 rounded-[22px] border-[2.5px] border-ink bg-white px-3.5 py-3">
             <button type="button" onClick={() => navigate('/streak')} className="flex w-full items-baseline justify-between text-left">
               <span className="text-base font-semibold">{streak.current} day streak</span>
@@ -93,26 +100,29 @@ export function TodayPage() {
             </button>
             <WeekDots week={streak.week} />
           </section>
-          <section aria-label="Mood check-in" className="flex flex-col gap-2">
-            <span className="text-base font-semibold">How's {pet.name} feeling?</span>
-            <div className="grid grid-cols-4 gap-2" role="radiogroup">
-              {MOODS.map((m) => (
-                <button
-                  key={m.v}
-                  type="button"
-                  role="radio"
-                  aria-checked={moodPick === m.v}
-                  onClick={() => pickMood(m.v)}
-                  className={cn('flex min-h-17 flex-col items-center justify-center gap-0.5 rounded-[18px] border-[2.5px] border-ink px-0 py-1 text-xs font-semibold', moodPick === m.v ? 'bg-yellow shadow-[0_3px_0_#111]' : 'bg-white')}
-                >
-                  <MoodFace mood={m.v} />{m.label}
-                </button>
-              ))}
-            </div>
-          </section>
-          <ComingUpList tasks={rest} doneCount={doneCount} total={tasks.length} onToggle={toggle} showVaccineNudge={!hasVaccineDates} />
+          {(open.length > 0 || !hasVaccineDates) && <ComingUpList title="Coming up" meta={`${open.length} left`} tasks={open} onToggle={toggle} onRemove={setRemoving} showVaccineNudge={!hasVaccineDates} />}
+          {handled.length > 0 && <ComingUpList title="Completed" meta={`${doneCount} of ${tasks.length} done`} tasks={handled} onToggle={toggle} onRemove={setRemoving} />}
+          {addButton}
+          <TodayTips pet={pet} />
         </>
       )}
+
+      {!showTasks && addButton}
+      {addOpen && (
+        <AddTaskDialog
+          open
+          onOpenChange={setAddOpen}
+          pending={addTask.isPending}
+          onSave={(v) => addTask.mutate(v, { onSuccess: () => setAddOpen(false), onError: (e) => toast.error(e.message) })}
+        />
+      )}
+
+      <RemoveTaskDialog
+        task={removing}
+        pending={removeTask.isPending}
+        onClose={() => setRemoving(null)}
+        onConfirm={() => removing && removeTask.mutate(removing.id, { onSuccess: () => setRemoving(null), onError: (e) => toast.error(e.message) })}
+      />
 
       <MealReminderDialog
         task={mealOpen}

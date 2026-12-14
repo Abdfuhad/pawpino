@@ -1,5 +1,5 @@
 -- Pawpino schema: paste the whole file into Supabase Dashboard -> SQL Editor -> New query -> Run.
--- Generated from supabase/migrations/*.sql (0001_init, 0002_public_cards, 0003_storage).
+-- Generated from supabase/migrations/*.sql (0001_init, 0002_public_cards, 0003_storage, 0004_task_frequency, 0005_task_custom_days, 0006_task_once, 0007_pet_weight_range, 0008_pet_size).
 
 -- ===== supabase/migrations/0001_init.sql =====
 -- Pawpino schema. Every table has RLS; access flows from pet ownership.
@@ -223,3 +223,45 @@ create policy "owners replace pet photos" on storage.objects for update to authe
 create policy "owners delete pet photos" on storage.objects for delete to authenticated
   using (bucket_id = 'pet-photos' and owns_pet((storage.foldername(name))[1]::uuid));
 
+-- ===== supabase/migrations/0004_task_frequency.sql =====
+-- Tasks repeat daily (meals, walks, most things) or weekly on one weekday (medicine, other).
+-- weekday follows JS Date.getDay(): 0 = Sunday ... 6 = Saturday.
+alter table tasks
+  add column frequency text not null default 'daily' check (frequency in ('daily', 'weekly')),
+  add column weekday smallint check (weekday between 0 and 6),
+  add constraint tasks_weekly_needs_weekday check (frequency = 'daily' or weekday is not null);
+
+-- ===== supabase/migrations/0005_task_custom_days.sql =====
+-- "custom" repeat: a task due on several chosen weekdays (0 = Sunday ... 6 = Saturday).
+alter table tasks
+  add column weekdays smallint[],
+  drop constraint tasks_frequency_check,
+  drop constraint tasks_weekly_needs_weekday,
+  add constraint tasks_frequency_check check (frequency in ('daily', 'weekly', 'custom')),
+  add constraint tasks_weekly_needs_weekday check (frequency <> 'weekly' or weekday is not null),
+  add constraint tasks_custom_needs_weekdays check (
+    frequency <> 'custom'
+    or (weekdays is not null and cardinality(weekdays) > 0 and weekdays <@ array[0, 1, 2, 3, 4, 5, 6]::smallint[])
+  );
+
+-- ===== supabase/migrations/0006_task_once.sql =====
+-- "once" repeat: a one-off task shown only on on_date.
+alter table tasks
+  add column on_date date,
+  drop constraint tasks_frequency_check,
+  add constraint tasks_frequency_check check (frequency in ('daily', 'weekly', 'custom', 'once')),
+  add constraint tasks_once_needs_date check (frequency <> 'once' or on_date is not null);
+
+-- ===== supabase/migrations/0007_pet_weight_range.sql =====
+-- The healthy weight range for a pet (kg), set by the owner from their vet's advice. Both or neither.
+alter table pets
+  add column ideal_kg_min numeric(5,2),
+  add column ideal_kg_max numeric(5,2),
+  add constraint pets_ideal_range check (
+    (ideal_kg_min is null and ideal_kg_max is null)
+    or (ideal_kg_min is not null and ideal_kg_max is not null and ideal_kg_min > 0 and ideal_kg_max >= ideal_kg_min)
+  );
+
+-- ===== supabase/migrations/0008_pet_size.sql =====
+-- Dog size class (adult weight: small under 10 kg, medium 10-25 kg, large over 25 kg), used to pick a typical weight range.
+alter table pets add column size_class text check (size_class in ('small', 'medium', 'large'));

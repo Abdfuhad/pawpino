@@ -6,11 +6,12 @@ import { supabase } from '@/shared/lib/supabase'
 export type Pet = PetRow
 type PetUpdate = Database['public']['Tables']['pets']['Update']
 
-const DEFAULT_TASKS = [
-  { kind: 'meal', title: 'Breakfast', scheduled_time: '08:00', sort: 0 },
-  { kind: 'walk', title: 'Morning walk', scheduled_time: '08:30', sort: 1 },
-  { kind: 'meal', title: 'Dinner', scheduled_time: '18:30', sort: 2 },
-] as const
+// Starter routine so Today isn't empty. Daily, so they work before the repeat migrations; owners rename, retime or remove them.
+const defaultTasks = (petId: string, species: string) => [
+  { title: 'Breakfast', kind: 'meal', scheduled_time: '08:00' },
+  { title: 'Dinner', kind: 'meal', scheduled_time: '19:00' },
+  ...(species === 'dog' ? [{ title: 'Morning walk', kind: 'walk', scheduled_time: '07:00' }] : []),
+].map((t) => ({ ...t, pet_id: petId })) as Database['public']['Tables']['tasks']['Insert'][]
 
 const DEFAULT_VACCINES = ['Rabies', 'DHPP', 'Leptospirosis', 'Kennel cough']
 
@@ -27,7 +28,8 @@ export async function createPetFromDraft(d: PetDraft, ownerId: string): Promise<
         owner_id: ownerId,
         name: d.name.trim(),
         species: d.species,
-        breed: d.breed?.trim() || null,
+        // no column for the type of an 'other' pet, so it rides in breed: "Rabbit · Holland Lop"
+        breed: [d.species === 'other' ? d.petType : '', d.breed].map((x) => x?.trim()).filter(Boolean).join(' · ') || null,
         sex: d.sex,
         age_band: d.ageBand ?? '1_3',
         goals: d.goals,
@@ -35,13 +37,18 @@ export async function createPetFromDraft(d: PetDraft, ownerId: string): Promise<
       .select()
       .single(),
   ) as Pet
-  // The pet row is the thing that must not be lost or duplicated; defaults are best-effort and editable later.
+  // The pet row is the thing that must not be lost or duplicated; the default vaccines are best-effort and editable later.
   try {
-    check(await supabase.from('tasks').insert(DEFAULT_TASKS.map((t) => ({ ...t, pet_id: pet.id }))))
     check(await supabase.from('vaccines').insert(DEFAULT_VACCINES.map((name) => ({ pet_id: pet.id, name, interval_months: 12, last_dose: null }))))
   } catch (e) {
-    toast.error(`${pet.name} was saved, but the default tasks could not be added. You can add them from the profile.`)
+    toast.error(`${pet.name} was saved, but the default vaccines could not be added. You can add them from the Health tab.`)
     console.warn('seeding defaults failed', e)
+  }
+  try {
+    check(await supabase.from('tasks').insert(defaultTasks(pet.id, pet.species)))
+  } catch (e) {
+    toast.error(`${pet.name} was saved, but the starter tasks could not be added. You can add them from Today.`)
+    console.warn('seeding tasks failed', e)
   }
   return pet
 }

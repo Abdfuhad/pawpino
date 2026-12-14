@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { LogStatus } from '@/shared/lib/database.types'
 import { toLocalDate } from '@/shared/lib/dates'
 import { queryKeys } from '@/shared/lib/queryKeys'
-import { deleteTaskLog, fetchTodayTasks, isNetworkError, upsertTaskLog, type TodayTask } from './tasksApi'
+import { addTask, deleteTask, deleteTaskLog, fetchTodayTasks, isNetworkError, upsertTaskLog, type NewTask, type TodayTask } from './tasksApi'
 
 export function useTodayTasks(petId: string | undefined, date = toLocalDate()) {
   return useQuery({
@@ -39,5 +39,22 @@ export function useLogTask(petId: string, date = toLocalDate()) {
       qc.invalidateQueries({ queryKey: key })
       qc.invalidateQueries({ queryKey: queryKeys.tasks.logs(petId) })
     },
+  })
+}
+
+export function useAddTask(petId: string) {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (v: NewTask) => addTask({ petId, ...v }),
+    // Tasks repeat every day, so refresh every date's list, not just today's.
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['tasks', petId] }),
+  })
+}
+
+export function useRemoveTask(petId: string) {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (id: string) => deleteTask(id),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['tasks', petId] }),
   })
 }

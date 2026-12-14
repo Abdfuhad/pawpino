@@ -14,11 +14,13 @@ async function fetchStreakInput(petId: string) {
   const since = addDays(toLocalDate(), -LOOKBACK_DAYS)
   const [logs, tasks] = await Promise.all([
     supabase.from('task_logs').select().eq('pet_id', petId).gte('done_on', since),
-    supabase.from('tasks').select('id').eq('pet_id', petId),
+    supabase.from('tasks').select('id').eq('pet_id', petId).eq('frequency', 'daily'),
   ])
   if (logs.error) throw new Error(logs.error.message)
   if (tasks.error) throw new Error(tasks.error.message)
-  return { logs: (logs.data ?? []) as TaskLogRow[], taskCount: tasks.data?.length ?? 0 }
+  // Weekly tasks are not due every day, so neither they nor their logs count toward a complete day.
+  const dailyIds = new Set((tasks.data ?? []).map((t) => t.id))
+  return { logs: ((logs.data ?? []) as TaskLogRow[]).filter((l) => dailyIds.has(l.task_id)), taskCount: dailyIds.size }
 }
 
 export function useStreak(petId: string | undefined): Streak {

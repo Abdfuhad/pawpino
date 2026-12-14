@@ -1,11 +1,12 @@
 import { Pip } from '@/shared/pip/Pip'
 import { Button } from '@/shared/ui/button'
 
-type Variant = 'no-tasks' | 'offline' | 'no-pets'
+type Variant = 'no-tasks' | 'offline' | 'no-pets' | 'error'
 
 const COPY: Record<Variant, { title: string; body: (name: string) => string; action: string; bg: string }> = {
   'no-tasks': { title: 'No tasks today', body: (n) => `${n}'s day is free. Add a walk or a meal.`, action: 'Add a task', bg: 'bg-lilac' },
   offline: { title: "You're offline", body: () => "We'll save what you do and sync later.", action: 'Try again', bg: 'bg-sky' },
+  error: { title: "Couldn't load tasks", body: (n) => n, action: 'Try again', bg: 'bg-peach' },
   'no-pets': { title: 'No pets yet', body: () => 'Add your first pet to get started.', action: 'Add a pet', bg: 'bg-peach' },
 }
 
