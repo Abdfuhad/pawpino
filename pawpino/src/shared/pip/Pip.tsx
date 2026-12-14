@@ -3,7 +3,7 @@ import './pip.css'
 import { usePipSpecies, type PipSpecies } from './species'
 
 const SpeciesContext = createContext<PipSpecies>('dog')
-const FUR: Record<PipSpecies, string> = { dog: 'currentColor', cat: '#B9C2CF', rabbit: '#D8CCBE', hamster: '#E3A857', guinea: '#C98B5A', parrot: '#5FC48A' }
+const FUR: Record<PipSpecies, string> = { dog: '#E0A93B', cat: '#B9C2CF', rabbit: '#D8CCBE', hamster: '#E3A857', guinea: '#C98B5A', parrot: '#5FC48A' }
 
 export type PipPose = 'hello' | 'yum' | 'walk' | 'resting' | 'done' | 'ding'
 
