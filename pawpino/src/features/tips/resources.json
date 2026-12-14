@@ -1,0 +1,562 @@
+[
+  {
+    "id": "aaha-parasites-2026",
+    "type": "news",
+    "title": "AAHA guidelines flag emerging parasites and rising drug resistance",
+    "source": "AVMA News",
+    "date": "2026-12-08",
+    "url": "https://www.avma.org/news/aaha-guidelines-flag-emerging-parasites-rising-drug-resistance",
+    "pets": [
+      "dog",
+      "cat"
+    ],
+    "category": "health"
+  },
+  {
+    "id": "avma-dogs-cats-2026",
+    "type": "news",
+    "title": "Dogs still reign, but cats are closing the gap, AVMA data show",
+    "source": "AVMA News",
+    "url": "https://www.avma.org/news/dogs-still-reign-cats-are-closing-gap-avma-data-show",
+    "pets": [
+      "all"
+    ]
+  },
+  {
+    "id": "avma-all-pets-gen-z",
+    "type": "news",
+    "title": "Welcome all types and ages of pets, prepare for Gen Z",
+    "source": "AVMA News",
+    "url": "https://www.avma.org/news/welcome-all-types-and-ages-pets-prepare-gen-z",
+    "pets": [
+      "all"
+    ]
+  },
+  {
+    "id": "avma-cancer-care",
+    "type": "blog",
+    "title": "Explore new possibilities in cancer care",
+    "source": "AVMA Blog",
+    "date": "2026-12-07",
+    "url": "https://www.avma.org/blog/explore-new-possibilities-cancer-care",
+    "pets": [
+      "dog",
+      "cat"
+    ],
+    "category": "health"
+  },
+  {
+    "id": "petmd-holiday-safety",
+    "type": "blog",
+    "title": "Pet holiday safety: keep pets safe at Christmas",
+    "source": "PetMD",
+    "url": "https://www.petmd.com/hub/pet-holiday-safety",
+    "pets": [
+      "all"
+    ],
+    "category": "health"
+  },
+  {
+    "id": "petmd-cat-rabies",
+    "type": "blog",
+    "title": "Rabies vaccine for cats: schedule, cost and side effects",
+    "source": "PetMD",
+    "url": "https://www.petmd.com/cat/care/what-you-need-know-about-rabies-vaccines-cats",
+    "pets": [
+      "cat"
+    ],
+    "category": "health"
+  },
+  {
+    "id": "akc-dog-health",
+    "type": "blog",
+    "title": "Dog health: canine healthcare issues and tips",
+    "source": "AKC",
+    "url": "https://www.akc.org/expert-advice/health/",
+    "pets": [
+      "dog"
+    ],
+    "category": "health"
+  },
+  {
+    "id": "petmd-adopt-rabbit",
+    "type": "blog",
+    "title": "What you need to know before you adopt a rabbit",
+    "source": "PetMD",
+    "url": "https://www.petmd.com/rabbit/care/what-you-need-know-you-adopt-rabbit",
+    "pets": [
+      "rabbit"
+    ],
+    "category": "health"
+  },
+  {
+    "id": "petmd-rabbit-fleas",
+    "type": "blog",
+    "title": "How to get rid of fleas on rabbits",
+    "source": "PetMD",
+    "url": "https://www.petmd.com/rabbit/conditions/infectious-parasitic/how-get-rid-fleas-rabbits",
+    "pets": [
+      "rabbit"
+    ],
+    "category": "health"
+  },
+  {
+    "id": "yt-nails",
+    "type": "video",
+    "title": "How to trim your cat's and dog's nails",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=sqdHs-5XJ-8",
+    "youtubeId": "sqdHs-5XJ-8",
+    "pets": [
+      "dog",
+      "cat"
+    ],
+    "category": "health"
+  },
+  {
+    "id": "yt-teeth",
+    "type": "video",
+    "title": "How to brush your dog's and cat's teeth",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=1NnegTZKKu0",
+    "youtubeId": "1NnegTZKKu0",
+    "pets": [
+      "dog",
+      "cat"
+    ],
+    "category": "health"
+  },
+  {
+    "id": "yt-vet-health-checks",
+    "type": "video",
+    "title": "Vet advice: why health checks are important for pets",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=W3Bte9fSZEA",
+    "youtubeId": "W3Bte9fSZEA",
+    "pets": [
+      "all"
+    ],
+    "category": "health"
+  },
+  {
+    "id": "yt-rabbit-health-check",
+    "type": "video",
+    "title": "How to health-check your rabbits",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=lizZ_9Cqolg",
+    "youtubeId": "lizZ_9Cqolg",
+    "pets": [
+      "rabbit"
+    ],
+    "category": "health"
+  },
+  {
+    "id": "yt-rabbit-healthy",
+    "type": "video",
+    "title": "PDSA vet advice: how to keep your rabbit healthy",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=3PZO9wN7V-8",
+    "youtubeId": "3PZO9wN7V-8",
+    "pets": [
+      "rabbit"
+    ],
+    "category": "health"
+  },
+  {
+    "id": "yt-guinea-health-check",
+    "type": "video",
+    "title": "How to do a complete guinea pig health check",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=IZCuFHhVi2I",
+    "youtubeId": "IZCuFHhVi2I",
+    "pets": [
+      "guinea"
+    ],
+    "category": "health"
+  },
+  {
+    "id": "yt-hamster-health-check",
+    "type": "video",
+    "title": "How to give your hamster a full body health check",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=Dat0ltohq1o",
+    "youtubeId": "Dat0ltohq1o",
+    "pets": [
+      "hamster"
+    ],
+    "category": "health"
+  },
+  {
+    "id": "yt-BV36RjcaNrM",
+    "type": "video",
+    "title": "First step to training your new puppy",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=BV36RjcaNrM",
+    "youtubeId": "BV36RjcaNrM",
+    "pets": [
+      "dog"
+    ],
+    "category": "training"
+  },
+  {
+    "id": "yt-qq0Im3f-ETY",
+    "type": "video",
+    "title": "How to teach your puppy to sit, lie down and stay",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=qq0Im3f-ETY",
+    "youtubeId": "qq0Im3f-ETY",
+    "pets": [
+      "dog"
+    ],
+    "category": "training"
+  },
+  {
+    "id": "yt-AW9oI9G9hc0",
+    "type": "video",
+    "title": "How to keep indoor cats happy",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=AW9oI9G9hc0",
+    "youtubeId": "AW9oI9G9hc0",
+    "pets": [
+      "cat"
+    ],
+    "category": "exercise"
+  },
+  {
+    "id": "yt-Q3Zq6QTtjBA",
+    "type": "video",
+    "title": "Indoor cat exercise tips from a vet",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=Q3Zq6QTtjBA",
+    "youtubeId": "Q3Zq6QTtjBA",
+    "pets": [
+      "cat"
+    ],
+    "category": "exercise"
+  },
+  {
+    "id": "yt-gUZsH9jIysc",
+    "type": "video",
+    "title": "Senior cat care tips, from a vet's perspective",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=gUZsH9jIysc",
+    "youtubeId": "gUZsH9jIysc",
+    "pets": [
+      "cat"
+    ],
+    "category": "health"
+  },
+  {
+    "id": "yt-DZpxZt2Si8I",
+    "type": "video",
+    "title": "Avian vet tips for healthy parrots",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=DZpxZt2Si8I",
+    "youtubeId": "DZpxZt2Si8I",
+    "pets": [
+      "parrot"
+    ],
+    "category": "health"
+  },
+  {
+    "id": "yt-OnPE460DREQ",
+    "type": "video",
+    "title": "What do parrots eat? A vet's guide to parrot diets",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=OnPE460DREQ",
+    "youtubeId": "OnPE460DREQ",
+    "pets": [
+      "parrot"
+    ],
+    "category": "food"
+  },
+  {
+    "id": "yt-Q8sP6Jz2vv8",
+    "type": "video",
+    "title": "Parrot food: what should you feed your pet bird?",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=Q8sP6Jz2vv8",
+    "youtubeId": "Q8sP6Jz2vv8",
+    "pets": [
+      "parrot"
+    ],
+    "category": "food"
+  },
+  {
+    "id": "petmd-all-parrots",
+    "type": "blog",
+    "title": "All about parrots",
+    "source": "PetMD",
+    "url": "https://www.petmd.com/bird/general-health/all-about-parrots",
+    "pets": [
+      "parrot"
+    ],
+    "category": "health"
+  },
+  {
+    "id": "petmd-parakeet",
+    "type": "blog",
+    "title": "Parakeet care sheet",
+    "source": "PetMD",
+    "url": "https://www.petmd.com/bird/parakeet-care-sheet",
+    "pets": [
+      "parrot"
+    ],
+    "category": "health"
+  },
+  {
+    "id": "petmd-hamster",
+    "type": "blog",
+    "title": "Hamster care sheet",
+    "source": "PetMD",
+    "url": "https://www.petmd.com/exotic/hamster-care-sheet",
+    "pets": [
+      "hamster"
+    ],
+    "category": "health"
+  },
+  {
+    "id": "petmd-guinea",
+    "type": "blog",
+    "title": "Guinea pig care sheet",
+    "source": "PetMD",
+    "url": "https://www.petmd.com/exotic/guinea-pig-care-sheet",
+    "pets": [
+      "guinea"
+    ],
+    "category": "health"
+  },
+  {
+    "id": "petmd-guinea-care",
+    "type": "blog",
+    "title": "How to care for your guinea pig: a guide for pet parents",
+    "source": "PetMD",
+    "url": "https://www.petmd.com/exotic/how-to-care-for-your-guinea-pig",
+    "pets": [
+      "guinea"
+    ],
+    "category": "health"
+  },
+  {
+    "id": "yt-XIxGBQfZigw",
+    "type": "video",
+    "title": "A veterinarian's guide to dog nutrition",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=XIxGBQfZigw",
+    "youtubeId": "XIxGBQfZigw",
+    "category": "food",
+    "pets": [
+      "dog"
+    ]
+  },
+  {
+    "id": "yt-SGQlCClddMw",
+    "type": "video",
+    "title": "How much should I feed my cat? Vet-recommended guidelines",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=SGQlCClddMw",
+    "youtubeId": "SGQlCClddMw",
+    "category": "food",
+    "pets": [
+      "cat"
+    ]
+  },
+  {
+    "id": "yt-I43IO4Mp4n0",
+    "type": "video",
+    "title": "Puppy and kitten feeding guide (8 weeks to 1 year)",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=I43IO4Mp4n0",
+    "youtubeId": "I43IO4Mp4n0",
+    "category": "food",
+    "pets": [
+      "dog",
+      "cat"
+    ]
+  },
+  {
+    "id": "yt-z7qPnBqsJns",
+    "type": "video",
+    "title": "How to feed overweight pets: a vet's guide",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=z7qPnBqsJns",
+    "youtubeId": "z7qPnBqsJns",
+    "category": "food",
+    "pets": [
+      "dog",
+      "cat"
+    ]
+  },
+  {
+    "id": "petmd-dog-food-labels",
+    "type": "blog",
+    "title": "A guide to dog food ingredients and reading labels",
+    "source": "PetMD",
+    "url": "https://www.petmd.com/dog/nutrition/pet-food-ingredient-and-label-guide",
+    "category": "food",
+    "pets": [
+      "dog"
+    ]
+  },
+  {
+    "id": "akc-dog-food",
+    "type": "blog",
+    "title": "Best dog food: how to know what's right for your dog",
+    "source": "AKC",
+    "url": "https://www.akc.org/expert-advice/nutrition/nutrition-feeding/",
+    "category": "food",
+    "pets": [
+      "dog"
+    ]
+  },
+  {
+    "id": "petmd-age-food",
+    "type": "blog",
+    "title": "Age-appropriate food for pets: why it's important",
+    "source": "PetMD",
+    "url": "https://www.petmd.com/dog/nutrition/age-appropriate-food-pets-why-its-important",
+    "category": "food",
+    "pets": [
+      "dog",
+      "cat"
+    ]
+  },
+  {
+    "id": "petmd-cat-dog-food",
+    "type": "blog",
+    "title": "Is it safe for cats to eat dog food?",
+    "source": "PetMD",
+    "url": "https://www.petmd.com/cat/nutrition/can-cats-eat-dog-food",
+    "category": "food",
+    "pets": [
+      "cat"
+    ]
+  },
+  {
+    "id": "petmd-what-rabbits-eat",
+    "type": "blog",
+    "title": "What do rabbits eat? Everything a pet parent should know",
+    "source": "PetMD",
+    "url": "https://www.petmd.com/exotic/what-do-rabbits-eat",
+    "category": "food",
+    "pets": [
+      "rabbit"
+    ]
+  },
+  {
+    "id": "petmd-feed-rabbit",
+    "type": "blog",
+    "title": "What do you feed a rabbit?",
+    "source": "PetMD",
+    "url": "https://www.petmd.com/rabbit/nutrition/evr_rb_what-do-you-feed-a-rabbit",
+    "category": "food",
+    "pets": [
+      "rabbit"
+    ]
+  },
+  {
+    "id": "yt-5XARnYK6NII",
+    "type": "video",
+    "title": "Learn 7 cat tricks in 10 minutes: easy clicker training",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=5XARnYK6NII",
+    "youtubeId": "5XARnYK6NII",
+    "category": "training",
+    "pets": [
+      "cat"
+    ]
+  },
+  {
+    "id": "yt-DIExKWE2lcg",
+    "type": "video",
+    "title": "The 5 tricks every cat needs to learn",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=DIExKWE2lcg",
+    "youtubeId": "DIExKWE2lcg",
+    "category": "training",
+    "pets": [
+      "cat"
+    ]
+  },
+  {
+    "id": "yt-ho3mMkNhtm4",
+    "type": "video",
+    "title": "How to teach bunnies tricks: clicker training rabbits",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=ho3mMkNhtm4",
+    "youtubeId": "ho3mMkNhtm4",
+    "category": "training",
+    "pets": [
+      "rabbit"
+    ]
+  },
+  {
+    "id": "yt-iqLn7DuNtM8",
+    "type": "video",
+    "title": "Clicker training for rabbits: charging the clicker and target training",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=iqLn7DuNtM8",
+    "youtubeId": "iqLn7DuNtM8",
+    "category": "training",
+    "pets": [
+      "rabbit"
+    ]
+  },
+  {
+    "id": "yt-N1VH2-pe6mA",
+    "type": "video",
+    "title": "Clicker training and teaching a lovebird to \"step up\"",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=N1VH2-pe6mA",
+    "youtubeId": "N1VH2-pe6mA",
+    "category": "training",
+    "pets": [
+      "parrot"
+    ]
+  },
+  {
+    "id": "yt-hGP_JxVXPXw",
+    "type": "video",
+    "title": "Pet bird clicker training",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=hGP_JxVXPXw",
+    "youtubeId": "hGP_JxVXPXw",
+    "category": "training",
+    "pets": [
+      "parrot"
+    ]
+  },
+  {
+    "id": "petmd-litter-train-kitten",
+    "type": "blog",
+    "title": "How to litter train a kitten",
+    "source": "PetMD",
+    "url": "https://www.petmd.com/cat/general-health/how-to-litter-train-kitten",
+    "category": "training",
+    "pets": [
+      "cat"
+    ]
+  },
+  {
+    "id": "vca-litter-train",
+    "type": "blog",
+    "title": "House training for kittens and cats",
+    "source": "VCA Animal Hospitals",
+    "url": "https://vcahospitals.com/know-your-pet/kitten-behavior-and-training---litter-box-training",
+    "category": "training",
+    "pets": [
+      "cat"
+    ]
+  },
+  {
+    "id": "vca-bunny-basics",
+    "type": "blog",
+    "title": "Spotlight: bunny care basics",
+    "source": "VCA Animal Hospitals",
+    "url": "https://vcahospitals.com/resources/preventive/bunny-care-basics",
+    "category": "health",
+    "pets": [
+      "rabbit"
+    ]
+  }
+]

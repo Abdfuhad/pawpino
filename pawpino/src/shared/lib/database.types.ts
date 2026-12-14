@@ -1,6 +1,7 @@
 // Hand-written to match supabase/migrations/0001_init.sql.
 // Regenerate with `npm run types` once a local or hosted database is reachable.
 
+export type DogSize = 'small' | 'medium' | 'large'
 export type Species = 'dog' | 'cat' | 'other'
 export type PetSex = 'male' | 'female' | 'other'
 export type AgeBand = 'under_1' | '1_3' | '4_7' | '8_plus'
@@ -21,8 +22,17 @@ export type ProfileRow = { id: string; display_name: string | null; phone: strin
 export type PetRow = {
   id: string; owner_id: string; name: string; species: Species; breed: string | null; sex: PetSex; age_band: AgeBand
   goals: string[]; photo_url: string | null; walk_goal_min: number; meals_per_day: number; created_at: string
+  ideal_kg_min: number | null; ideal_kg_max: number | null // healthy weight range, both or neither
+  size_class: DogSize | null
 }
-export type TaskRow = { id: string; pet_id: string; kind: TaskKind; title: string; scheduled_time: string; sort: number; created_at: string }
+export type TaskFrequency = 'daily' | 'weekly' | 'custom' | 'once'
+export type TaskRow = {
+  id: string; pet_id: string; kind: TaskKind; title: string; scheduled_time: string; sort: number; created_at: string
+  frequency: TaskFrequency
+  weekday: number | null // 0 = Sunday; set for weekly
+  weekdays: number[] | null // set for custom
+  on_date: string | null // YYYY-MM-DD; set for once
+}
 export type TaskLogRow = { id: string; task_id: string; pet_id: string; done_on: string; status: LogStatus; done_at: string }
 export type WalkRow = {
   id: string; pet_id: string; started_at: string; ended_at: string | null; duration_s: number | null

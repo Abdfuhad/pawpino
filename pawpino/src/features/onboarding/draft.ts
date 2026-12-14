@@ -6,6 +6,7 @@ const KEY = 'pawpino.petDraft'
 export const petDraftSchema = z.object({
   name: z.string(),
   species: z.enum(['dog', 'cat', 'other']),
+  petType: z.string().optional(), // only for species 'other', e.g. Rabbit
   breed: z.string().optional(),
   sex: z.enum(['male', 'female', 'other']),
   ageBand: z.enum(['under_1', '1_3', '4_7', '8_plus']).optional(),

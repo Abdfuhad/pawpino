@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useMoodSummary } from '@/features/mood/useMoodSummary'
 import { useActivePet } from '@/features/pets/usePets'
@@ -6,7 +7,9 @@ import { TabHeader } from '@/shared/layout/TabHeader'
 import { daysBetween, formatDate, toLocalDate } from '@/shared/lib/dates'
 import { cn } from '@/shared/lib/utils'
 import { Pip } from '@/shared/pip/Pip'
+import { AddWeightDialog } from './AddWeightDialog'
 import { useVaccines, useVisits, useWeights } from './useHealth'
+import { WeightCheck } from './WeightCheck'
 import { STATE_LABEL, vaccineStatus, type VaccineState } from './vaccines'
 
 const PILL: Record<VaccineState, string> = { unknown: 'bg-white border-dashed', due_soon: 'bg-peach', overdue: 'bg-[#FFD6D0]', up_to_date: 'bg-mint' }
@@ -18,6 +21,7 @@ export function HealthPage() {
   const { summary } = useMoodSummary(pet?.id)
   const { data: vaccines = [] } = useVaccines(pet?.id)
   const { data: visits = [] } = useVisits(pet?.id)
+  const [weightOpen, setWeightOpen] = useState(false)
   if (!pet) return null
   const today = toLocalDate()
   const latest = weights[0]
@@ -43,6 +47,9 @@ export function HealthPage() {
           <span className="text-xs text-brown">{summary.detail}</span>
         </section>
       </div>
+
+      <WeightCheck pet={pet} latestKg={latest ? Number(latest.kg) : undefined} monthAgoKg={monthAgo ? Number(monthAgo.kg) : undefined} onAdd={() => setWeightOpen(true)} />
+      {weightOpen && <AddWeightDialog pet={pet} onClose={() => setWeightOpen(false)} />}
 
       <section aria-label="Vaccines" className="flex flex-col gap-2.5 rounded-[22px] border-[2.5px] border-ink bg-white p-3.5">
         <div className="flex items-baseline justify-between">

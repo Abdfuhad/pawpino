@@ -5,12 +5,28 @@
     "teaser": "Grit, salt and tiny cuts hide between the pads",
     "category": "health",
     "readMin": 2,
-    "species": ["dog"],
-    "ageBands": ["under_1", "1_3", "4_7", "8_plus"],
+    "species": [
+      "dog"
+    ],
+    "ageBands": [
+      "under_1",
+      "1_3",
+      "4_7",
+      "8_plus"
+    ],
     "sections": [
-      { "heading": "Why it matters.", "body": "Pads pick up grit, salt and seeds. A quick look catches small cuts before they get sore." },
-      { "heading": "How to do it.", "body": "Sit {pet} down, lift each paw and spread the toes. Wipe with a damp cloth and feel for anything stuck." },
-      { "heading": "See a vet if", "body": "a pad is bleeding, swollen, or {pet} keeps licking one paw for more than a day." }
+      {
+        "heading": "Why it matters.",
+        "body": "Pads pick up grit, salt and seeds. A quick look catches small cuts before they get sore."
+      },
+      {
+        "heading": "How to do it.",
+        "body": "Sit {pet} down, lift each paw and spread the toes. Wipe with a damp cloth and feel for anything stuck."
+      },
+      {
+        "heading": "See a vet if",
+        "body": "a pad is bleeding, swollen, or {pet} keeps licking one paw for more than a day."
+      }
     ]
   },
   {
@@ -19,12 +35,26 @@
     "teaser": "How much exercise {pet} really needs",
     "category": "exercise",
     "readMin": 3,
-    "species": ["dog"],
-    "ageBands": ["under_1", "1_3"],
+    "species": [
+      "dog"
+    ],
+    "ageBands": [
+      "under_1",
+      "1_3"
+    ],
     "sections": [
-      { "heading": "A good rule.", "body": "Two walks a day, 30 to 45 minutes each, plus some play. Young dogs need variety more than distance." },
-      { "heading": "Mix it up.", "body": "Sniffing is tiring in a good way. Let {pet} choose the route one day a week." },
-      { "heading": "Watch for", "body": "lagging behind, lying down or panting hard. That is the sign to turn home." }
+      {
+        "heading": "A good rule.",
+        "body": "Two walks a day, 30 to 45 minutes each, plus some play. Young dogs need variety more than distance."
+      },
+      {
+        "heading": "Mix it up.",
+        "body": "Sniffing is tiring in a good way. Let {pet} choose the route one day a week."
+      },
+      {
+        "heading": "Watch for",
+        "body": "lagging behind, lying down or panting hard. That is the sign to turn home."
+      }
     ]
   },
   {
@@ -33,12 +63,28 @@
     "teaser": "Itching: fleas, food or dry skin?",
     "category": "health",
     "readMin": 3,
-    "species": ["dog"],
-    "ageBands": ["under_1", "1_3", "4_7", "8_plus"],
+    "species": [
+      "dog"
+    ],
+    "ageBands": [
+      "under_1",
+      "1_3",
+      "4_7",
+      "8_plus"
+    ],
     "sections": [
-      { "heading": "Common causes.", "body": "Fleas, dry skin, a new food or pollen. Check the skin behind the ears and near the tail." },
-      { "heading": "Try this first.", "body": "Comb for fleas, wipe paws after walks and keep a note of when it happens." },
-      { "heading": "See a vet if", "body": "the skin is red or sore, or it lasts more than a week." }
+      {
+        "heading": "Common causes.",
+        "body": "Fleas, dry skin, a new food or pollen. Check the skin behind the ears and near the tail."
+      },
+      {
+        "heading": "Try this first.",
+        "body": "Comb for fleas, wipe paws after walks and keep a note of when it happens."
+      },
+      {
+        "heading": "See a vet if",
+        "body": "the skin is red or sore, or it lasts more than a week."
+      }
     ],
     "logPrompt": "{pet} scratched today. Want to log it?"
   },
@@ -48,12 +94,29 @@
     "teaser": "How much water is enough each day",
     "category": "food",
     "readMin": 2,
-    "species": ["dog", "cat", "other"],
-    "ageBands": ["under_1", "1_3", "4_7", "8_plus"],
+    "species": [
+      "dog",
+      "cat"
+    ],
+    "ageBands": [
+      "under_1",
+      "1_3",
+      "4_7",
+      "8_plus"
+    ],
     "sections": [
-      { "heading": "How much.", "body": "Roughly 50 ml per kilo a day. {pet} will drink more after walks and in warm weather." },
-      { "heading": "Keep it inviting.", "body": "Rinse the bowl daily and keep a second one in another room." },
-      { "heading": "See a vet if", "body": "{pet} suddenly drinks far more or far less than usual for a few days." }
+      {
+        "heading": "How much.",
+        "body": "Roughly 50 ml per kilo a day. {pet} will drink more after walks and in warm weather."
+      },
+      {
+        "heading": "Keep it inviting.",
+        "body": "Rinse the bowl daily and keep a second one in another room."
+      },
+      {
+        "heading": "See a vet if",
+        "body": "{pet} suddenly drinks far more or far less than usual for a few days."
+      }
     ]
   },
   {
@@ -62,12 +125,28 @@
     "teaser": "Three 5-minute training games",
     "category": "training",
     "readMin": 4,
-    "species": ["dog"],
-    "ageBands": ["under_1", "1_3", "4_7", "8_plus"],
+    "species": [
+      "dog"
+    ],
+    "ageBands": [
+      "under_1",
+      "1_3",
+      "4_7",
+      "8_plus"
+    ],
     "sections": [
-      { "heading": "Sit.", "body": "Hold a treat above {pet}'s nose and move it back. The bottom goes down, the treat goes in." },
-      { "heading": "Stay.", "body": "Ask for a sit, take one step back, return and reward. Add a step each day." },
-      { "heading": "Find it.", "body": "Hide a treat under one of three cups. Great for rainy days." }
+      {
+        "heading": "Sit.",
+        "body": "Hold a treat above {pet}'s nose and move it back. The bottom goes down, the treat goes in."
+      },
+      {
+        "heading": "Stay.",
+        "body": "Ask for a sit, take one step back, return and reward. Add a step each day."
+      },
+      {
+        "heading": "Find it.",
+        "body": "Hide a treat under one of three cups. Great for rainy days."
+      }
     ]
   },
   {
@@ -76,12 +155,25 @@
     "teaser": "Small changes that help an older dog",
     "category": "health",
     "readMin": 3,
-    "species": ["dog"],
-    "ageBands": ["8_plus"],
+    "species": [
+      "dog"
+    ],
+    "ageBands": [
+      "8_plus"
+    ],
     "sections": [
-      { "heading": "Softer landings.", "body": "A thicker bed and a non-slip mat by the food bowl make a big difference to stiff joints." },
-      { "heading": "Shorter, more often.", "body": "Two gentle walks beat one long one. Let {pet} set the pace." },
-      { "heading": "See a vet if", "body": "{pet} struggles with stairs, pants at rest or loses weight without a diet change." }
+      {
+        "heading": "Softer landings.",
+        "body": "A thicker bed and a non-slip mat by the food bowl make a big difference to stiff joints."
+      },
+      {
+        "heading": "Shorter, more often.",
+        "body": "Two gentle walks beat one long one. Let {pet} set the pace."
+      },
+      {
+        "heading": "See a vet if",
+        "body": "{pet} struggles with stairs, pants at rest or loses weight without a diet change."
+      }
     ]
   },
   {
@@ -90,12 +182,28 @@
     "teaser": "One tray per cat, plus one",
     "category": "health",
     "readMin": 2,
-    "species": ["cat"],
-    "ageBands": ["under_1", "1_3", "4_7", "8_plus"],
+    "species": [
+      "cat"
+    ],
+    "ageBands": [
+      "under_1",
+      "1_3",
+      "4_7",
+      "8_plus"
+    ],
     "sections": [
-      { "heading": "The rule.", "body": "One tray per cat, plus one spare, in quiet spots away from food." },
-      { "heading": "Keep it clean.", "body": "Scoop daily and change fully each week. {pet} will tell you if it slips." },
-      { "heading": "See a vet if", "body": "{pet} strains, cries in the tray or goes outside it suddenly." }
+      {
+        "heading": "The rule.",
+        "body": "One tray per cat, plus one spare, in quiet spots away from food."
+      },
+      {
+        "heading": "Keep it clean.",
+        "body": "Scoop daily and change fully each week. {pet} will tell you if it slips."
+      },
+      {
+        "heading": "See a vet if",
+        "body": "{pet} strains, cries in the tray or goes outside it suddenly."
+      }
     ]
   },
   {
@@ -104,12 +212,28 @@
     "teaser": "Play that burns energy and stress",
     "category": "exercise",
     "readMin": 2,
-    "species": ["cat"],
-    "ageBands": ["under_1", "1_3", "4_7", "8_plus"],
+    "species": [
+      "cat"
+    ],
+    "ageBands": [
+      "under_1",
+      "1_3",
+      "4_7",
+      "8_plus"
+    ],
     "sections": [
-      { "heading": "Chase, catch, eat.", "body": "Wand toy for ten minutes, let {pet} catch it, then a small meal. That is the whole hunt." },
-      { "heading": "Twice a day.", "body": "Morning and before bed. Fewer 4am wake-ups." },
-      { "heading": "Rotate toys", "body": "so {pet} does not get bored of the same feather." }
+      {
+        "heading": "Chase, catch, eat.",
+        "body": "Wand toy for ten minutes, let {pet} catch it, then a small meal. That is the whole hunt."
+      },
+      {
+        "heading": "Twice a day.",
+        "body": "Morning and before bed. Fewer 4am wake-ups."
+      },
+      {
+        "heading": "Rotate toys",
+        "body": "so {pet} does not get bored of the same feather."
+      }
     ]
   },
   {
@@ -118,12 +242,27 @@
     "teaser": "How much to feed an indoor cat",
     "category": "food",
     "readMin": 3,
-    "species": ["cat"],
-    "ageBands": ["1_3", "4_7", "8_plus"],
+    "species": [
+      "cat"
+    ],
+    "ageBands": [
+      "1_3",
+      "4_7",
+      "8_plus"
+    ],
     "sections": [
-      { "heading": "Measure, don't pour.", "body": "Weigh the daily amount once and split it across two or three meals." },
-      { "heading": "Wet and dry.", "body": "Mixing both keeps {pet} hydrated and interested." },
-      { "heading": "See a vet if", "body": "{pet} gains or loses weight quickly, or stops eating for a day." }
+      {
+        "heading": "Measure, don't pour.",
+        "body": "Weigh the daily amount once and split it across two or three meals."
+      },
+      {
+        "heading": "Wet and dry.",
+        "body": "Mixing both keeps {pet} hydrated and interested."
+      },
+      {
+        "heading": "See a vet if",
+        "body": "{pet} gains or loses weight quickly, or stops eating for a day."
+      }
     ]
   },
   {
@@ -132,12 +271,703 @@
     "teaser": "Save the sofa with the right post",
     "category": "training",
     "readMin": 2,
-    "species": ["cat"],
-    "ageBands": ["under_1", "1_3", "4_7", "8_plus"],
+    "species": [
+      "cat"
+    ],
+    "ageBands": [
+      "under_1",
+      "1_3",
+      "4_7",
+      "8_plus"
+    ],
     "sections": [
-      { "heading": "Tall and sturdy.", "body": "The post should be taller than {pet} at full stretch and not wobble." },
-      { "heading": "Place it well.", "body": "Next to the spot being scratched now, then move it slowly." },
-      { "heading": "Reward", "body": "every scratch on the post with a treat for the first week." }
+      {
+        "heading": "Tall and sturdy.",
+        "body": "The post should be taller than {pet} at full stretch and not wobble."
+      },
+      {
+        "heading": "Place it well.",
+        "body": "Next to the spot being scratched now, then move it slowly."
+      },
+      {
+        "heading": "Reward",
+        "body": "every scratch on the post with a treat for the first week."
+      }
+    ]
+  },
+  {
+    "slug": "weight-over-dog",
+    "title": "Helping {pet} lose extra weight",
+    "teaser": "Small changes add up, and your vet can set a goal",
+    "category": "health",
+    "readMin": 2,
+    "species": [
+      "dog"
+    ],
+    "ageBands": [
+      "1_3",
+      "4_7",
+      "8_plus"
+    ],
+    "forWeight": [
+      "over"
+    ],
+    "sections": [
+      {
+        "heading": "Why it matters.",
+        "body": "Extra weight strains joints and the heart and can shorten a dog's life. Even a little over the healthy range is worth acting on."
+      },
+      {
+        "heading": "What helps.",
+        "body": "Measure every meal with a cup instead of guessing. Count treats as part of the daily food and swap some for carrot sticks or a piece of {pet}'s own kibble. Add a few extra minutes to each walk rather than one long burst."
+      },
+      {
+        "heading": "Go slowly.",
+        "body": "Aim to lose about 1 to 2% of body weight a week. Weigh {pet} every 2 to 4 weeks and write it down here."
+      },
+      {
+        "heading": "Check with your vet.",
+        "body": "Ask before cutting food or changing diets, and get {pet} checked if the weight goes up without eating more."
+      }
+    ]
+  },
+  {
+    "slug": "weight-under-dog",
+    "title": "When {pet} is a bit light",
+    "teaser": "Check the food first, then ask the vet",
+    "category": "health",
+    "readMin": 2,
+    "species": [
+      "dog"
+    ],
+    "ageBands": [
+      "1_3",
+      "4_7",
+      "8_plus"
+    ],
+    "forWeight": [
+      "under"
+    ],
+    "sections": [
+      {
+        "heading": "What to look for.",
+        "body": "You should feel ribs easily but not see them sharply, and see a waist from above. A dog that is very bony may be under its healthy weight."
+      },
+      {
+        "heading": "What helps.",
+        "body": "Check the amount on the food bag for {pet}'s weight and age, and feed on a schedule so meals are not skipped. Warm food a little to make it more appealing, and keep treats from replacing meals."
+      },
+      {
+        "heading": "Rule things out.",
+        "body": "Worms, sore teeth, stress and illness can all cause weight loss. If {pet} is losing weight, eating less, or tired, see a vet."
+      },
+      {
+        "heading": "Track it.",
+        "body": "Weigh {pet} every 2 weeks until the weight is back in range."
+      }
+    ]
+  },
+  {
+    "slug": "weight-over-cat",
+    "title": "Helping {pet} slim down safely",
+    "teaser": "Cats must lose weight slowly",
+    "category": "health",
+    "readMin": 2,
+    "species": [
+      "cat"
+    ],
+    "ageBands": [
+      "1_3",
+      "4_7",
+      "8_plus"
+    ],
+    "forWeight": [
+      "over"
+    ],
+    "sections": [
+      {
+        "heading": "Why it matters.",
+        "body": "Overweight cats are more likely to get diabetes and sore joints, and they groom less easily."
+      },
+      {
+        "heading": "What helps.",
+        "body": "Measure meals on a scale or with a marked scoop. Split the day's food into small meals, use a puzzle feeder, and add short play sessions with a wand toy every day."
+      },
+      {
+        "heading": "Go slowly.",
+        "body": "Cats should lose no more than about 1% of body weight a week. Fast weight loss can harm the liver."
+      },
+      {
+        "heading": "Check with your vet.",
+        "body": "Always ask before changing {pet}'s food. Never put a cat on a strict diet without vet advice."
+      }
+    ]
+  },
+  {
+    "slug": "weight-under-cat",
+    "title": "When {pet} is losing weight",
+    "teaser": "A thin cat needs a check-up",
+    "category": "health",
+    "readMin": 2,
+    "species": [
+      "cat"
+    ],
+    "ageBands": [
+      "1_3",
+      "4_7",
+      "8_plus"
+    ],
+    "forWeight": [
+      "under"
+    ],
+    "sections": [
+      {
+        "heading": "What to look for.",
+        "body": "You should feel ribs under a thin layer of fat. Sharp bones, a thin back or a drawn-in tummy can mean {pet} is underweight."
+      },
+      {
+        "heading": "What helps.",
+        "body": "Offer a good quality food in small meals through the day, keep the bowl clean and away from the litter tray, and try a different texture if {pet} is fussy."
+      },
+      {
+        "heading": "See a vet soon.",
+        "body": "Weight loss in cats is often a sign of dental pain, thyroid or kidney trouble. Do not wait if {pet} also drinks more, vomits or hides."
+      },
+      {
+        "heading": "Track it.",
+        "body": "Weigh {pet} every 2 weeks and share the numbers with your vet."
+      }
+    ]
+  },
+  {
+    "slug": "weigh-your-pet-monthly",
+    "title": "Weigh {pet} once a month",
+    "teaser": "A steady weight is the easiest sign of good health",
+    "category": "health",
+    "readMin": 1,
+    "species": [
+      "dog",
+      "cat"
+    ],
+    "ageBands": [
+      "under_1",
+      "1_3",
+      "4_7",
+      "8_plus"
+    ],
+    "forWeight": [
+      "healthy",
+      "growing",
+      "unknown"
+    ],
+    "sections": [
+      {
+        "heading": "Why weigh.",
+        "body": "A change in weight is often the first sign something is off, before you can see it."
+      },
+      {
+        "heading": "How to do it.",
+        "body": "Weigh at about the same time of day. At home, weigh yourself holding {pet}, then subtract your own weight. Or ask the vet clinic: most let you pop in for free."
+      },
+      {
+        "heading": "Healthy range.",
+        "body": "Ask your vet what range suits {pet}'s breed and size, and set it in the weight card so Pawpino can tell you when {pet} is over or under."
+      },
+      {
+        "heading": "Growing pets.",
+        "body": "Puppies and kittens gain quickly. Share the numbers with the vet instead of worrying about a range."
+      }
+    ]
+  },
+  {
+    "slug": "weight-over-senior",
+    "title": "Extra weight is harder on an older {pet}",
+    "teaser": "Gentle changes protect stiff joints",
+    "category": "health",
+    "readMin": 2,
+    "species": [
+      "dog",
+      "cat"
+    ],
+    "ageBands": [
+      "8_plus"
+    ],
+    "forWeight": [
+      "over"
+    ],
+    "sections": [
+      {
+        "heading": "Why age matters.",
+        "body": "Older pets move less and carry extra weight on joints that are already wearing. Even a little extra can make getting up and stairs harder."
+      },
+      {
+        "heading": "What helps.",
+        "body": "Shorter, gentler walks or play more often, a measured portion at each meal, and fewer treats. Ask your vet about a senior diet."
+      },
+      {
+        "heading": "Go slowly.",
+        "body": "Older pets should lose weight gradually. Plan the target and the food change with your vet first."
+      }
+    ]
+  },
+  {
+    "slug": "weight-under-senior",
+    "title": "Weight loss in an older {pet}",
+    "teaser": "Do not wait it out: book a check",
+    "category": "health",
+    "readMin": 2,
+    "species": [
+      "dog",
+      "cat"
+    ],
+    "ageBands": [
+      "8_plus"
+    ],
+    "forWeight": [
+      "under"
+    ],
+    "sections": [
+      {
+        "heading": "Why age matters.",
+        "body": "Older pets can lose weight from dental pain, kidney, thyroid or heart trouble, and often hide it well. Weight loss is worth a vet visit even if {pet} still eats."
+      },
+      {
+        "heading": "What to note.",
+        "body": "Write down appetite, thirst, energy and toilet habits for the vet, and keep weighing {pet} every 2 weeks."
+      },
+      {
+        "heading": "At home.",
+        "body": "Offer softer, warmed food in small meals and keep water close. Do not change the diet before the vet has checked {pet}."
+      }
+    ]
+  },
+  {
+    "slug": "rabbit-hay-first",
+    "title": "Hay first, every day",
+    "teaser": "Most of a rabbit's food should be hay",
+    "category": "food",
+    "readMin": 2,
+    "species": [
+      "other"
+    ],
+    "pets": [
+      "rabbit"
+    ],
+    "ageBands": [
+      "under_1",
+      "1_3",
+      "4_7",
+      "8_plus"
+    ],
+    "sections": [
+      {
+        "heading": "How much.",
+        "body": "Hay should make up most of what {pet} eats, and a pile should always be available. Add a handful of leafy greens and a small measure of pellets."
+      },
+      {
+        "heading": "Why it matters.",
+        "body": "Chewing hay wears teeth down and keeps the gut moving. Treats and fruit are for small, occasional moments."
+      },
+      {
+        "heading": "See a vet if",
+        "body": "{pet} stops eating or passing droppings for 12 hours. Call a vet the same day."
+      }
+    ]
+  },
+  {
+    "slug": "rabbit-teeth-chew",
+    "title": "Teeth that never stop growing",
+    "teaser": "Chew toys and hay keep them worn down",
+    "category": "health",
+    "readMin": 2,
+    "species": [
+      "other"
+    ],
+    "pets": [
+      "rabbit"
+    ],
+    "ageBands": [
+      "under_1",
+      "1_3",
+      "4_7",
+      "8_plus"
+    ],
+    "sections": [
+      {
+        "heading": "The basics.",
+        "body": "A rabbit's teeth grow all their lives. Hay, willow and cardboard to chew give them the wear they need."
+      },
+      {
+        "heading": "Watch for.",
+        "body": "Drooling, dropping food, a wet chin or eating less can mean a tooth problem."
+      },
+      {
+        "heading": "See a vet if",
+        "body": "you notice any of these signs in {pet}. Dental problems are easier to treat early."
+      }
+    ]
+  },
+  {
+    "slug": "rabbit-space-to-run",
+    "title": "Room to run and hop",
+    "teaser": "Rabbits need space, not just a hutch",
+    "category": "exercise",
+    "readMin": 2,
+    "species": [
+      "other"
+    ],
+    "pets": [
+      "rabbit"
+    ],
+    "ageBands": [
+      "under_1",
+      "1_3",
+      "4_7",
+      "8_plus"
+    ],
+    "sections": [
+      {
+        "heading": "How much.",
+        "body": "{pet} needs a few hours a day somewhere big enough to run, stretch out and jump."
+      },
+      {
+        "heading": "Make it safe.",
+        "body": "Cover or lift cables, and remove houseplants and anything {pet} should not chew."
+      },
+      {
+        "heading": "Make it fun.",
+        "body": "Add tunnels, boxes to hide in and a digging box."
+      }
+    ]
+  },
+  {
+    "slug": "hamster-wheel-bedding",
+    "title": "A big wheel and deep bedding",
+    "teaser": "Room to run and dig keeps a hamster busy",
+    "category": "exercise",
+    "readMin": 2,
+    "species": [
+      "other"
+    ],
+    "pets": [
+      "hamster"
+    ],
+    "ageBands": [
+      "under_1",
+      "1_3",
+      "4_7",
+      "8_plus"
+    ],
+    "sections": [
+      {
+        "heading": "The wheel.",
+        "body": "Pick a solid-surface wheel big enough that {pet}'s back stays straight while running. Wire rungs can catch feet."
+      },
+      {
+        "heading": "The bedding.",
+        "body": "Give {pet} deep, dust-free bedding to burrow in. Avoid cedar shavings."
+      },
+      {
+        "heading": "Why it matters.",
+        "body": "Running and digging use up a lot of energy and stop {pet} getting bored."
+      }
+    ]
+  },
+  {
+    "slug": "hamster-night-owl",
+    "title": "Hamsters are night owls",
+    "teaser": "Handle in the evening, not during their sleep",
+    "category": "health",
+    "readMin": 2,
+    "species": [
+      "other"
+    ],
+    "pets": [
+      "hamster"
+    ],
+    "ageBands": [
+      "under_1",
+      "1_3",
+      "4_7",
+      "8_plus"
+    ],
+    "sections": [
+      {
+        "heading": "The routine.",
+        "body": "Hamsters sleep in the day. Wake {pet} gently and handle in the evening, after washing your hands."
+      },
+      {
+        "heading": "A weekly look.",
+        "body": "Check eyes, nose, teeth, fur and bottom for anything wet, sore or bald."
+      },
+      {
+        "heading": "See a vet if",
+        "body": "{pet} is lethargic, loses weight or has a swelling that doesn't go away."
+      }
+    ]
+  },
+  {
+    "slug": "hamster-food-stash",
+    "title": "Seeds, pellets and a stash check",
+    "teaser": "Remove old hoarded food",
+    "category": "food",
+    "readMin": 2,
+    "species": [
+      "other"
+    ],
+    "pets": [
+      "hamster"
+    ],
+    "ageBands": [
+      "under_1",
+      "1_3",
+      "4_7",
+      "8_plus"
+    ],
+    "sections": [
+      {
+        "heading": "What to feed.",
+        "body": "A good hamster mix or pellets, with a small amount of fresh vegetable now and then."
+      },
+      {
+        "heading": "The stash.",
+        "body": "{pet} hides food in the bedding. Check each day and remove fresh food before it goes mouldy."
+      },
+      {
+        "heading": "Water.",
+        "body": "Fresh water daily, from a bottle {pet} can reach easily."
+      }
+    ]
+  },
+  {
+    "slug": "guinea-vitamin-c",
+    "title": "Vitamin C every day",
+    "teaser": "Guinea pigs can't make their own",
+    "category": "food",
+    "readMin": 2,
+    "species": [
+      "other"
+    ],
+    "pets": [
+      "guinea"
+    ],
+    "ageBands": [
+      "under_1",
+      "1_3",
+      "4_7",
+      "8_plus"
+    ],
+    "sections": [
+      {
+        "heading": "Why.",
+        "body": "Guinea pigs can't make vitamin C, and without it they can become ill with scurvy."
+      },
+      {
+        "heading": "How.",
+        "body": "Give {pet} a daily portion of vegetables rich in vitamin C, such as bell pepper, alongside unlimited hay and a small portion of pellets."
+      },
+      {
+        "heading": "Hay.",
+        "body": "Hay should always be there. It is most of what {pet} eats and keeps teeth worn down."
+      }
+    ]
+  },
+  {
+    "slug": "guinea-pals",
+    "title": "Guinea pigs like company",
+    "teaser": "They are social and need hiding places",
+    "category": "health",
+    "readMin": 2,
+    "species": [
+      "other"
+    ],
+    "pets": [
+      "guinea"
+    ],
+    "ageBands": [
+      "under_1",
+      "1_3",
+      "4_7",
+      "8_plus"
+    ],
+    "sections": [
+      {
+        "heading": "Company.",
+        "body": "Guinea pigs are happiest with another guinea pig. Talk to a vet or rescue about good pairings."
+      },
+      {
+        "heading": "Hide and seek.",
+        "body": "Give {pet} at least one house or tunnel to hide in. Feeling safe lowers stress."
+      },
+      {
+        "heading": "Weigh in.",
+        "body": "Weigh {pet} on kitchen scales each week. Steady weight is a good sign; a drop is a reason to call a vet."
+      }
+    ]
+  },
+  {
+    "slug": "guinea-floor-time",
+    "title": "Supervised floor time",
+    "teaser": "Space to run keeps a guinea pig fit",
+    "category": "exercise",
+    "readMin": 2,
+    "species": [
+      "other"
+    ],
+    "pets": [
+      "guinea"
+    ],
+    "ageBands": [
+      "under_1",
+      "1_3",
+      "4_7",
+      "8_plus"
+    ],
+    "sections": [
+      {
+        "heading": "Why.",
+        "body": "A bigger space than the cage lets {pet} run, explore and stay at a healthy weight."
+      },
+      {
+        "heading": "Keep it safe.",
+        "body": "Block gaps and cables, keep other pets away and watch {pet} at all times."
+      },
+      {
+        "heading": "Nails.",
+        "body": "Check nails every few weeks. Overgrown nails need trimming."
+      }
+    ]
+  },
+  {
+    "slug": "parrot-not-just-seed",
+    "title": "More than a bowl of seed",
+    "teaser": "A seed-only diet is missing key nutrients",
+    "category": "food",
+    "readMin": 2,
+    "species": [
+      "other"
+    ],
+    "pets": [
+      "parrot"
+    ],
+    "ageBands": [
+      "under_1",
+      "1_3",
+      "4_7",
+      "8_plus"
+    ],
+    "sections": [
+      {
+        "heading": "Mix it up.",
+        "body": "Offer {pet} pellets, plus a variety of vegetables and a little fruit. Use seeds as a treat."
+      },
+      {
+        "heading": "Never feed.",
+        "body": "Avocado, chocolate, caffeine and onion are toxic to parrots."
+      },
+      {
+        "heading": "Go slowly.",
+        "body": "Change diets gradually, and ask an avian vet before big changes."
+      }
+    ]
+  },
+  {
+    "slug": "parrot-out-of-cage",
+    "title": "Daily out-of-cage time",
+    "teaser": "Social birds need company and things to do",
+    "category": "exercise",
+    "readMin": 2,
+    "species": [
+      "other"
+    ],
+    "pets": [
+      "parrot"
+    ],
+    "ageBands": [
+      "under_1",
+      "1_3",
+      "4_7",
+      "8_plus"
+    ],
+    "sections": [
+      {
+        "heading": "Why.",
+        "body": "Parrots are social and clever. {pet} needs time out of the cage every day to fly, climb and interact."
+      },
+      {
+        "heading": "Keep busy.",
+        "body": "Foraging toys, things to shred and regular swaps keep {pet} from getting bored."
+      },
+      {
+        "heading": "Sleep.",
+        "body": "Give {pet} a dark, quiet place to sleep for 10 to 12 hours."
+      }
+    ]
+  },
+  {
+    "slug": "parrot-air-safety",
+    "title": "Keep the air safe",
+    "teaser": "Birds are very sensitive to fumes",
+    "category": "health",
+    "readMin": 2,
+    "species": [
+      "other"
+    ],
+    "pets": [
+      "parrot"
+    ],
+    "ageBands": [
+      "under_1",
+      "1_3",
+      "4_7",
+      "8_plus"
+    ],
+    "sections": [
+      {
+        "heading": "Avoid.",
+        "body": "Non-stick (Teflon) cookware fumes, aerosols, scented candles and smoke can seriously harm birds."
+      },
+      {
+        "heading": "Do.",
+        "body": "Keep {pet} out of the kitchen when cooking and keep the room well ventilated."
+      },
+      {
+        "heading": "See a vet if",
+        "body": "{pet} is breathing hard, fluffed up or sitting low on the perch. Birds hide illness, so act quickly."
+      }
+    ]
+  },
+  {
+    "slug": "parrot-step-up",
+    "title": "Teach \"step up\"",
+    "teaser": "A kind, reward-based start",
+    "category": "training",
+    "readMin": 3,
+    "species": [
+      "other"
+    ],
+    "pets": [
+      "parrot"
+    ],
+    "ageBands": [
+      "under_1",
+      "1_3",
+      "4_7",
+      "8_plus"
+    ],
+    "sections": [
+      {
+        "heading": "How.",
+        "body": "Offer a finger or hand at chest height, say \"step up\", and reward {pet} with a favourite treat when it steps on."
+      },
+      {
+        "heading": "Keep it short.",
+        "body": "A few minutes a few times a day works better than one long session."
+      },
+      {
+        "heading": "Never.",
+        "body": "Don't force or punish {pet}. Trust builds faster with rewards."
+      }
     ]
   }
 ]

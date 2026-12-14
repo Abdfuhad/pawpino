@@ -1,5 +1,4 @@
 import { screen } from '@testing-library/react'
-import { useLogMood } from '@/features/mood/useLogMood'
 import { useNotifications } from '@/features/notifications/useNotifications'
 import { useActivePet, usePets } from '@/features/pets/usePets'
 import { useStreak } from '@/features/streak/useStreak'
@@ -9,18 +8,16 @@ import { useLogTask, useTodayTasks } from './useTodayTasks'
 
 vi.mock('@/features/pets/usePets', () => ({ usePets: vi.fn(), useActivePet: vi.fn() }))
 vi.mock('@/features/streak/useStreak', () => ({ useStreak: vi.fn() }))
-vi.mock('@/features/mood/useLogMood', () => ({ useLogMood: vi.fn() }))
 vi.mock('@/features/notifications/useNotifications', () => ({ useNotifications: vi.fn() }))
 vi.mock('@/features/notifications/useSyncNotifications', () => ({ useSyncNotifications: vi.fn() }))
-vi.mock('@/features/health/useHealth', () => ({ useVaccines: vi.fn(() => ({ data: [] })) }))
-vi.mock('./useTodayTasks', () => ({ useTodayTasks: vi.fn(), useLogTask: vi.fn() }))
+vi.mock('@/features/health/useHealth', () => ({ useVaccines: vi.fn(() => ({ data: [] })), useVisits: vi.fn(() => ({ data: [] })) }))
+vi.mock('./useTodayTasks', () => ({ useTodayTasks: vi.fn(), useLogTask: vi.fn(), useAddTask: vi.fn(() => ({ mutate: vi.fn(), isPending: false })), useRemoveTask: vi.fn(() => ({ mutate: vi.fn(), isPending: false })) }))
 
 beforeEach(() => {
   vi.mocked(usePets).mockReturnValue({ data: undefined } as never)
   vi.mocked(useTodayTasks).mockReturnValue({ data: undefined, isLoading: false } as never)
   vi.mocked(useLogTask).mockReturnValue({ mutate: vi.fn() } as never)
   vi.mocked(useStreak).mockReturnValue({ current: 0, best: 0, week: [], month: new Set() } as never)
-  vi.mocked(useLogMood).mockReturnValue({ mutate: vi.fn() } as never)
   vi.mocked(useNotifications).mockReturnValue({ data: [] } as never)
 })
 

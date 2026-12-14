@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useCallback, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useSyncExternalStore } from 'react'
+import { setPipSpecies } from '@/shared/pip/species'
 import { queryKeys } from '@/shared/lib/queryKeys'
 import { listPets, updatePet, type Pet } from './petsApi'
 
@@ -24,6 +25,7 @@ export function useActivePet(): { pet: Pet | undefined; pets: Pet[]; isLoading: 
   const isOffline = isPending && fetchStatus === 'paused'
   const activeId = useSyncExternalStore(subscribe, getActiveId, () => null)
   const pet = pets.find((p) => p.id === activeId) ?? pets[0]
+  useEffect(() => setPipSpecies(pet?.species, pet?.breed), [pet?.species, pet?.breed])
   return { pet, pets, isLoading: isPending, isOffline, setActivePetId: useCallback(setActivePetId, []) }
 }
 

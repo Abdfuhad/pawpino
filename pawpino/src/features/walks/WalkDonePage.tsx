@@ -57,7 +57,7 @@ export function WalkDonePage() {
       </section>
       {up && (
         <button type="button" onClick={() => navigate('/today')} className="flex min-h-15 items-center gap-3 rounded-[18px] border-[2.5px] border-ink bg-white px-3 py-2 text-left">
-          <span className="flex size-10 flex-none items-center justify-center rounded-xl bg-card" aria-hidden="true"><TaskIcon kind={up.kind} /></span>
+          <span className="flex size-10 flex-none items-center justify-center rounded-xl bg-card" aria-hidden="true"><TaskIcon kind={up.kind} title={up.title} /></span>
           <div className="flex flex-1 flex-col"><span className="text-[13px] text-brown">Up next</span><span className="text-base font-semibold">{up.title}, {formatTime(up.scheduled_time)}</span></div>
           <ChevronRight />
         </button>
