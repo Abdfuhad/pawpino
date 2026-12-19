@@ -4,12 +4,12 @@ import { useMoodSummary } from '@/features/mood/useMoodSummary'
 import { useNotifications } from '@/features/notifications/useNotifications'
 import { useActivePet, usePets } from '@/features/pets/usePets'
 import { HealthPage } from './HealthPage'
-import { useVaccines, useVisits, useWeights } from './useHealth'
+import { useDocuments, useVaccines, useVisits, useWeights } from './useHealth'
 
 vi.mock('@/features/pets/usePets', () => ({ useActivePet: vi.fn(), usePets: vi.fn() }))
 vi.mock('@/features/mood/useMoodSummary', () => ({ useMoodSummary: vi.fn() }))
 vi.mock('@/features/notifications/useNotifications', () => ({ useNotifications: vi.fn() }))
-vi.mock('./useHealth', () => ({ useVaccines: vi.fn(), useVisits: vi.fn(), useWeights: vi.fn() }))
+vi.mock('./useHealth', () => ({ useDocuments: vi.fn(), useVaccines: vi.fn(), useVisits: vi.fn(), useWeights: vi.fn() }))
 
 beforeEach(() => {
   vi.setSystemTime(new Date(2026, 11, 6))
@@ -24,6 +24,7 @@ beforeEach(() => {
     { id: 'v3', name: 'Leptospirosis', interval_months: 12, last_dose: null, remind_days_before: 7 },
   ] } as never)
   vi.mocked(useVisits).mockReturnValue({ data: [] } as never)
+  vi.mocked(useDocuments).mockReturnValue({ data: [{ id: 'd1' }] } as never)
 })
 afterEach(() => vi.useRealTimers())
 
@@ -39,4 +40,5 @@ it('renders weight delta, mood, vaccine statuses and the empty next-visit card',
   expect(within(vac).getByText('Next dose 10 Dec 2026')).toBeInTheDocument()
   expect(within(vac).getByRole('link', { name: /Add missing dates/ })).toBeInTheDocument()
   expect(screen.getByText('Nothing booked yet')).toBeInTheDocument()
+  expect(within(screen.getByRole('region', { name: 'Documents' })).getByText('1 saved')).toBeInTheDocument()
 })

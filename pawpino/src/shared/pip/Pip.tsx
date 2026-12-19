@@ -3,7 +3,7 @@ import './pip.css'
 import { usePipSpecies, type PipSpecies } from './species'
 
 const SpeciesContext = createContext<PipSpecies>('dog')
-const FUR: Record<PipSpecies, string> = { dog: '#E0A93B', cat: '#B9C2CF', rabbit: '#D8CCBE', hamster: '#E3A857', guinea: '#C98B5A', parrot: '#5FC48A' }
+const FUR: Record<PipSpecies, string> = { dog: '#E0A93B', cat: '#B9C2CF', rabbit: '#D8CCBE', hamster: '#E3A857', guinea: '#C98B5A', parrot: '#5FC48A', other: '#8FC9B8' }
 
 export type PipPose = 'hello' | 'yum' | 'walk' | 'resting' | 'done' | 'ding'
 
@@ -19,7 +19,7 @@ const LABELS: Record<PipPose, string> = {
 type Eyes = 'open' | 'happy' | 'sleepy'
 type Mouth = 'smile' | 'grin' | 'open' | 'small'
 
-const MUZZLE: Record<PipSpecies, [number, number]> = { dog: [24, 18], cat: [20, 14], rabbit: [18, 13], hamster: [32, 20], guinea: [22, 16], parrot: [20, 14] }
+const MUZZLE: Record<PipSpecies, [number, number]> = { dog: [24, 18], cat: [20, 14], rabbit: [18, 13], hamster: [32, 20], guinea: [22, 16], parrot: [20, 14], other: [22, 16] }
 const INK = '#3B2A20'
 
 function Ears({ kind }: { kind: PipSpecies }) {
@@ -56,6 +56,13 @@ function Ears({ kind }: { kind: PipSpecies }) {
           <ellipse cx="120" cy="50" rx="16" ry="12" fill="currentColor" transform="rotate(28 120 50)" />
           <ellipse cx="41" cy="51" rx="9" ry="6" fill="#FF8F7A" transform="rotate(-28 41 51)" />
           <ellipse cx="119" cy="51" rx="9" ry="6" fill="#FF8F7A" transform="rotate(28 119 51)" />
+        </>
+      )
+    case 'other':
+      return (
+        <>
+          <circle cx="46" cy="36" r="13" fill="currentColor" /><circle cx="114" cy="36" r="13" fill="currentColor" />
+          <circle cx="46" cy="37" r="7" fill="#FF8F7A" /><circle cx="114" cy="37" r="7" fill="#FF8F7A" />
         </>
       )
     case 'parrot':
@@ -100,6 +107,8 @@ function Nose({ kind }: { kind: PipSpecies }) {
       return <><ellipse cx="80" cy="78" rx="5" ry="3.6" fill="#FF8F7A" stroke={INK} strokeWidth="1.4" />{whiskers(16)}</>
     case 'guinea':
       return <><ellipse cx="80" cy="78" rx="6.5" ry="4.5" fill={INK} />{whiskers(12)}</>
+    case 'other':
+      return <ellipse cx="80" cy="78" rx="6" ry="4.2" fill={INK} />
     case 'parrot':
       return (
         <>
@@ -260,7 +269,7 @@ const POSES: Record<PipPose, () => React.JSX.Element> = {
   ),
 }
 
-/** Pip, as a dog, cat, rabbit, hamster, guinea pig or parrot: follows the active pet unless `species` is given. */
+/** Pip, as a dog, cat, rabbit, hamster, guinea pig, parrot or a generic critter for any other pet: follows the active pet unless `species` is given. */
 export function Pip({ pose, size = 190, className, species }: { pose: PipPose; size?: number; className?: string; species?: PipSpecies }) {
   const active = usePipSpecies()
   const kind = species ?? active

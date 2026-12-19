@@ -33,7 +33,7 @@ export function StreakPage() {
                 initial={{ scale: 0.6, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ delay: i * 0.04 }}
-                className={cn('flex size-9 items-center justify-center rounded-full border-2', d.done ? 'border-ink bg-mint' : d.isToday ? 'border-dashed border-ink bg-white' : 'border-sand bg-white')}
+                className={cn('flex size-9 items-center justify-center rounded-full border-2', d.done ? 'border-ink bg-yellow' : d.isToday ? 'border-dashed border-ink bg-white' : 'border-sand bg-white')}
               >
                 {d.done && <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg>}
               </motion.span>
@@ -55,7 +55,7 @@ export function StreakPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: i * 0.012 }}
-              className={cn('flex h-9.5 items-center justify-center rounded-xl border-2 text-[13px] font-semibold', done ? 'border-ink bg-mint' : iso === streak.today ? 'border-ink bg-yellow' : 'border-sand bg-white text-brown')}
+              className={cn('flex h-9.5 items-center justify-center rounded-xl border-2 text-[13px] font-semibold', done ? 'border-ink bg-yellow' : iso === streak.today ? 'border-dashed border-ink bg-white' : 'border-sand bg-white text-brown')}
             >
               {day}
             </motion.span>

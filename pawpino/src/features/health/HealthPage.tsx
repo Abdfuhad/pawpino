@@ -8,7 +8,7 @@ import { daysBetween, formatDate, toLocalDate } from '@/shared/lib/dates'
 import { cn } from '@/shared/lib/utils'
 import { Pip } from '@/shared/pip/Pip'
 import { AddWeightDialog } from './AddWeightDialog'
-import { useVaccines, useVisits, useWeights } from './useHealth'
+import { useDocuments, useVaccines, useVisits, useWeights } from './useHealth'
 import { WeightCheck } from './WeightCheck'
 import { STATE_LABEL, vaccineStatus, type VaccineState } from './vaccines'
 
@@ -21,6 +21,7 @@ export function HealthPage() {
   const { summary } = useMoodSummary(pet?.id)
   const { data: vaccines = [] } = useVaccines(pet?.id)
   const { data: visits = [] } = useVisits(pet?.id)
+  const { data: documents = [] } = useDocuments(pet?.id)
   const [weightOpen, setWeightOpen] = useState(false)
   if (!pet) return null
   const today = toLocalDate()
@@ -50,6 +51,17 @@ export function HealthPage() {
 
       <WeightCheck pet={pet} latestKg={latest ? Number(latest.kg) : undefined} monthAgoKg={monthAgo ? Number(monthAgo.kg) : undefined} onAdd={() => setWeightOpen(true)} />
       {weightOpen && <AddWeightDialog pet={pet} onClose={() => setWeightOpen(false)} />}
+
+      <section aria-label="Documents" className="flex items-center gap-3 rounded-[22px] border-[2.5px] border-ink bg-white p-3.5">
+        <span className="flex size-11 flex-none items-center justify-center rounded-[14px] bg-peach text-xl" aria-hidden="true">📄</span>
+        <div className="flex flex-1 flex-col">
+          <span className="text-base font-semibold">Documents</span>
+          <span className="text-[13px] text-brown">{documents.length ? `${documents.length} saved` : 'Certificates and ID papers'}</span>
+        </div>
+        <button type="button" onClick={() => navigate('/health/documents')} className="flex min-h-10 items-center gap-1 rounded-3xl border-2 border-ink bg-white px-3 text-sm font-semibold">
+          {documents.length ? 'See all' : 'Add'} <ChevronRight />
+        </button>
+      </section>
 
       <section aria-label="Vaccines" className="flex flex-col gap-2.5 rounded-[22px] border-[2.5px] border-ink bg-white p-3.5">
         <div className="flex items-baseline justify-between">

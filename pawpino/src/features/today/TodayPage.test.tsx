@@ -11,7 +11,7 @@ import type { TodayTask } from './tasksApi'
 vi.mock('@/features/pets/usePets', () => ({ usePets: vi.fn(), useActivePet: vi.fn() }))
 vi.mock('@/features/streak/useStreak', () => ({ useStreak: vi.fn() }))
 vi.mock('@/features/notifications/useNotifications', () => ({ useNotifications: vi.fn() }))
-vi.mock('@/features/health/useHealth', () => ({ useVaccines: vi.fn(() => ({ data: [] })), useVisits: vi.fn(() => ({ data: [] })) }))
+vi.mock('@/features/health/useHealth', () => ({ useVaccines: vi.fn(() => ({ data: [] })), useVisits: vi.fn(() => ({ data: [] })), useDocuments: vi.fn(() => ({ data: [] })), useAddDocument: vi.fn(() => ({ mutate: vi.fn(), isPending: false })) }))
 vi.mock('./useTodayTasks', () => ({ useTodayTasks: vi.fn(), useLogTask: vi.fn(), useAddTask: vi.fn(() => ({ mutate: vi.fn(), isPending: false })), useRemoveTask: vi.fn(() => ({ mutate: vi.fn(), isPending: false })) }))
 
 const pet = { id: 'p1', name: 'Buddy', species: 'dog', age_band: '1_3', walk_goal_min: 30 }

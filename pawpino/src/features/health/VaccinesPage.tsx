@@ -6,7 +6,9 @@ import { PipSays } from '@/shared/components/PipSays'
 import { BackArrow } from '@/shared/layout/PageHeader'
 import { formatDate } from '@/shared/lib/dates'
 import { Switch } from '@/shared/ui/switch'
-import { useSetVaccine, useVaccines } from './useHealth'
+import { AddDocumentDialog } from './AddDocumentDialog'
+import type { VaccineRow } from '@/shared/lib/database.types'
+import { useAddDocument, useSetVaccine, useVaccines } from './useHealth'
 
 const HINT: Record<string, (name: string) => string> = {
   Rabies: () => 'Every year',
@@ -20,7 +22,9 @@ export function VaccinesPage() {
   const { pet } = useActivePet()
   const { data: vaccines = [] } = useVaccines(pet?.id)
   const set = useSetVaccine(pet?.id)
+  const addDocument = useAddDocument(pet?.id)
   const [editing, setEditing] = useState<string | null>(null)
+  const [certFor, setCertFor] = useState<VaccineRow | null>(null)
   const name = pet?.name ?? 'your pet'
   const remind = vaccines.length > 0 && vaccines.every((v) => v.remind_days_before > 0)
 
@@ -63,6 +67,14 @@ export function VaccinesPage() {
                 {v.last_dose ? formatDate(v.last_dose) : 'Add date'}
               </button>
             )}
+            <button
+              type="button"
+              aria-label={`Add ${v.name} certificate`}
+              onClick={() => setCertFor(v)}
+              className="flex size-11 flex-none items-center justify-center rounded-full border-2 border-ink bg-peach text-lg"
+            >
+              <span aria-hidden="true">📎</span>
+            </button>
           </div>
         ))}
       </div>
@@ -78,6 +90,21 @@ export function VaccinesPage() {
           className="h-7.5 w-13 border-2 border-ink data-[state=checked]:bg-ink data-[state=unchecked]:bg-white [&>span]:border-2 [&>span]:border-ink [&>span]:bg-yellow"
         />
       </div>
+      {certFor && (
+        <AddDocumentDialog
+          open
+          initial={{ kind: 'vaccination', title: `${certFor.name} certificate`, issued_on: certFor.last_dose ?? '' }}
+          pending={addDocument.isPending}
+          onOpenChange={(o) => !o && setCertFor(null)}
+          onSave={(doc) => addDocument.mutate(doc, {
+            onSuccess: () => {
+              // the certificate's vaccination date is also the vaccine's last dose
+              if (doc.issued_on && doc.issued_on !== certFor.last_dose) set.mutate({ id: certFor.id, patch: { last_dose: doc.issued_on } })
+              setCertFor(null)
+            },
+          })}
+        />
+      )}
       <div className="flex-1" />
       <BigButton onClick={() => navigate('/health')}>Save dates</BigButton>
       <button type="button" onClick={() => navigate('/health')} className="min-h-11 text-[15px] font-medium underline">I'll do this later</button>

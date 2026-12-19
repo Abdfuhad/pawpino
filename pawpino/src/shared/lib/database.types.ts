@@ -42,6 +42,11 @@ export type WalkMomentRow = { id: string; walk_id: string; kind: MomentKind; at:
 export type MoodLogRow = { id: string; pet_id: string; logged_on: string; mood: Mood; symptoms: string[]; duration: SymptomDuration | null; created_at: string }
 export type VaccineRow = { id: string; pet_id: string; name: string; interval_months: number; last_dose: string | null; remind_days_before: number; created_at: string }
 export type VetVisitRow = { id: string; pet_id: string; title: string; vet_name: string | null; clinic: string | null; at: string; notes: string | null; created_at: string }
+export type DocumentKind = 'vaccination' | 'import_id' | 'other'
+export type PetDocumentRow = {
+  id: string; pet_id: string; kind: DocumentKind; title: string; issued_on: string | null; expires_on: string | null
+  file_path: string; file_name: string; mime_type: string; size_bytes: number; created_at: string
+}
 export type WeightRow = { id: string; pet_id: string; measured_on: string; kg: number; created_at: string }
 export type EmergencyInfoRow = {
   pet_id: string; vet_name: string | null; vet_phone: string | null; allergies: string | null
@@ -62,6 +67,7 @@ export type Database = {
       mood_logs: Table<MoodLogRow, 'pet_id' | 'logged_on' | 'mood', 'created_at'>
       vaccines: Table<VaccineRow, 'pet_id' | 'name' | 'interval_months', 'created_at'>
       vet_visits: Table<VetVisitRow, 'pet_id' | 'title' | 'at', 'created_at'>
+      pet_documents: Table<PetDocumentRow, 'pet_id' | 'kind' | 'title' | 'file_path' | 'file_name' | 'mime_type' | 'size_bytes', 'created_at'>
       weights: Table<WeightRow, 'pet_id' | 'measured_on' | 'kg', 'created_at'>
       emergency_info: Table<EmergencyInfoRow, 'pet_id'>
       notifications: Table<NotificationRow, 'user_id' | 'title' | 'kind', 'created_at'>
