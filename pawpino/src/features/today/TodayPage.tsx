@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { toast } from 'sonner'
 import { useSyncNotifications } from '@/features/notifications/useSyncNotifications'
+import { DocumentsCard } from '@/features/health/DocumentsCard'
 import { useVaccines, useVisits } from '@/features/health/useHealth'
 import { useActivePet } from '@/features/pets/usePets'
 import { useStreak } from '@/features/streak/useStreak'
@@ -72,6 +73,7 @@ export function TodayPage() {
   return (
     <div className="flex flex-1 flex-col gap-4 px-6 pb-6 pt-4">
       <TabHeader pet={pet} />
+      <DocumentsCard pet={pet} />
 
       {tasksLoading ? null : tasksError && tasks.length === 0 ? (
         <EmptyState variant="error" petName={tasksError.message} onAction={() => refetch()} />

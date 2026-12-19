@@ -10,6 +10,7 @@ import { WalkDonePage } from '@/features/walks/WalkDonePage'
 import { WalkPage } from '@/features/walks/WalkPage'
 import { MoodCheckInPage } from '@/features/mood/MoodCheckInPage'
 import { StreakPage } from '@/features/streak/StreakPage'
+import { DocumentsPage } from '@/features/health/DocumentsPage'
 import { HealthPage } from '@/features/health/HealthPage'
 import { VaccinesPage } from '@/features/health/VaccinesPage'
 import { VetVisitsPage } from '@/features/health/VetVisitsPage'
@@ -72,6 +73,7 @@ export const routes: RouteObject[] = [
           { path: '/streak', element: <StreakPage /> },
           { path: '/health/vaccines', element: <VaccinesPage /> },
           { path: '/health/visits', element: <VetVisitsPage /> },
+          { path: '/health/documents', element: <DocumentsPage /> },
           { path: '/tips/:slug', element: <TipDetailPage /> },
           { path: '/profile/emergency', element: <EmergencyCardPage /> },
           { path: '/notifications', element: <NotificationsPage /> },

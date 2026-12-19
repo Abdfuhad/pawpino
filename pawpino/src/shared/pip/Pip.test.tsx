@@ -29,7 +29,7 @@ it('follows the species the app has set, unless one is passed', () => {
   localStorage.clear()
 })
 
-it.each(['rabbit', 'hamster', 'guinea', 'parrot'] as const)('draws a distinct %s with no dog ears', (species) => {
+it.each(['rabbit', 'hamster', 'guinea', 'parrot', 'other'] as const)('draws a distinct %s with no dog ears', (species) => {
   const { container } = render(<Pip pose="hello" species={species} />)
   expect(container.querySelector('ellipse[fill="#C97A2B"]')).toBeNull()
 })
@@ -37,6 +37,7 @@ it.each(['rabbit', 'hamster', 'guinea', 'parrot'] as const)('draws a distinct %s
 it('picks the Pip from an other pet\'s saved type', () => {
   expect(pipKindFor('other', 'Rabbit · Holland Lop')).toBe('rabbit')
   expect(pipKindFor('other', 'Guinea pigs')).toBe('guinea')
-  expect(pipKindFor('other', 'Axolotl')).toBe('dog')
+  expect(pipKindFor('other', 'Axolotl')).toBe('other')
+  expect(pipKindFor('other', null)).toBe('other')
   expect(pipKindFor('cat', 'Rabbit')).toBe('cat')
 })

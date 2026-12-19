@@ -12,6 +12,7 @@ export const queryKeys = {
   health: {
     vaccines: (petId: string) => ['vaccines', petId] as const,
     visits: (petId: string) => ['visits', petId] as const,
+    documents: (petId: string) => ['documents', petId] as const,
     weights: (petId: string) => ['weights', petId] as const,
     emergency: (petId: string) => ['emergency', petId] as const,
   },

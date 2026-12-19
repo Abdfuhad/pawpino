@@ -65,3 +65,26 @@ it('anon can fetch one public card by id but cannot list pets or cards', async (
   expect(pets.rows[0].n).toBe(0)
   await expect(as(db, null, (q) => q(`select * from public_cards`))).rejects.toThrow(/does not exist/)
 })
+
+describe('pet documents', () => {
+  it("only the pet's owner can read or add documents", async () => {
+    const db = await freshDb()
+    await createUser(db, ALICE); await createUser(db, BOB)
+    const pet = await as(db, ALICE, (q) => q<{ id: string }>(`insert into pets(owner_id, name, species, age_band) values ($1, 'Buddy', 'dog', '1_3') returning id`, [ALICE]))
+    const petId = pet.rows[0].id
+    const insert = `insert into pet_documents(pet_id, kind, title, file_path, file_name, mime_type, size_bytes) values ($1, 'vaccination', 'Rabies', $2, 'r.pdf', 'application/pdf', 10)`
+    await as(db, ALICE, (q) => q(insert, [petId, `${petId}/r.pdf`]))
+    await expect(as(db, BOB, (q) => q(insert, [petId, `${petId}/x.pdf`]))).rejects.toThrow(/row-level security/)
+    const bob = await as(db, BOB, (q) => q<{ n: number }>(`select count(*)::int as n from pet_documents`))
+    expect(bob.rows[0].n).toBe(0)
+  })
+
+  it('rejects an unknown kind and a blank title', async () => {
+    const db = await freshDb()
+    await createUser(db, ALICE)
+    const pet = await as(db, ALICE, (q) => q<{ id: string }>(`insert into pets(owner_id, name, species, age_band) values ($1, 'Buddy', 'dog', '1_3') returning id`, [ALICE]))
+    const bad = (kind: string, title: string) => as(db, ALICE, (q) => q(`insert into pet_documents(pet_id, kind, title, file_path, file_name, mime_type, size_bytes) values ($1, $2, $3, 'p', 'f', 'application/pdf', 1)`, [pet.rows[0].id, kind, title]))
+    await expect(bad('passport', 'x')).rejects.toThrow()
+    await expect(bad('other', '  ')).rejects.toThrow()
+  })
+})

@@ -1,5 +1,5 @@
 -- Pawpino schema: paste the whole file into Supabase Dashboard -> SQL Editor -> New query -> Run.
--- Generated from supabase/migrations/*.sql (0001_init, 0002_public_cards, 0003_storage, 0004_task_frequency, 0005_task_custom_days, 0006_task_once, 0007_pet_weight_range, 0008_pet_size).
+-- Generated from supabase/migrations/*.sql (0001_init, 0002_public_cards, 0003_storage, 0004_task_frequency, 0005_task_custom_days, 0006_task_once, 0007_pet_weight_range, 0008_pet_size, 0009_pet_documents, 0010_documents_storage, 0011_document_issued_on).
 
 -- ===== supabase/migrations/0001_init.sql =====
 -- Pawpino schema. Every table has RLS; access flows from pet ownership.
@@ -265,3 +265,40 @@ alter table pets
 -- ===== supabase/migrations/0008_pet_size.sql =====
 -- Dog size class (adult weight: small under 10 kg, medium 10-25 kg, large over 25 kg), used to pick a typical weight range.
 alter table pets add column size_class text check (size_class in ('small', 'medium', 'large'));
+
+-- ===== supabase/migrations/0009_pet_documents.sql =====
+-- Pet paperwork: vaccination certificates, import/ID papers (microchip, pedigree, permits). The files live in the private pet-documents bucket.
+create table pet_documents (
+  id uuid primary key default gen_random_uuid(),
+  pet_id uuid not null references pets on delete cascade,
+  kind text not null check (kind in ('vaccination', 'import_id', 'other')),
+  title text not null check (length(trim(title)) > 0),
+  expires_on date,
+  file_path text not null,
+  file_name text not null,
+  mime_type text not null,
+  size_bytes integer not null check (size_bytes > 0),
+  created_at timestamptz not null default now()
+);
+
+create index pet_documents_pet_id_idx on pet_documents (pet_id);
+alter table pet_documents enable row level security;
+create policy "own pet documents" on pet_documents for all using (owns_pet(pet_id)) with check (owns_pet(pet_id));
+
+-- ===== supabase/migrations/0010_documents_storage.sql =====
+-- Private bucket for pet documents: no public URLs, owners read through signed links. Files live under <pet_id>/<file>.
+-- Skipped by the PGlite tests (no storage schema there).
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('pet-documents', 'pet-documents', false, 10485760, array['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'image/heic'])
+on conflict (id) do nothing;
+
+create policy "owners read pet documents" on storage.objects for select to authenticated
+  using (bucket_id = 'pet-documents' and owns_pet((storage.foldername(name))[1]::uuid));
+create policy "owners upload pet documents" on storage.objects for insert to authenticated
+  with check (bucket_id = 'pet-documents' and owns_pet((storage.foldername(name))[1]::uuid));
+create policy "owners delete pet documents" on storage.objects for delete to authenticated
+  using (bucket_id = 'pet-documents' and owns_pet((storage.foldername(name))[1]::uuid));
+
+-- ===== supabase/migrations/0011_document_issued_on.sql =====
+-- When the document was issued; for a vaccination certificate this is the vaccination date.
+alter table pet_documents add column issued_on date;

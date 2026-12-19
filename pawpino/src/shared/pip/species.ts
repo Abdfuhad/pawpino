@@ -2,9 +2,9 @@ import { useSyncExternalStore } from 'react'
 import type { Species } from '@/shared/lib/database.types'
 
 export type CommonPet = 'rabbit' | 'hamster' | 'guinea pig' | 'parrot'
-export type PipSpecies = 'dog' | 'cat' | 'rabbit' | 'hamster' | 'guinea' | 'parrot'
+export type PipSpecies = 'dog' | 'cat' | 'rabbit' | 'hamster' | 'guinea' | 'parrot' | 'other'
 const KEY = 'pawpino.pipSpecies' // cleared on sign-out with the other pawpino.* keys
-const KINDS: readonly PipSpecies[] = ['dog', 'cat', 'rabbit', 'hamster', 'guinea', 'parrot']
+const KINDS: readonly PipSpecies[] = ['dog', 'cat', 'rabbit', 'hamster', 'guinea', 'parrot', 'other']
 const listeners = new Set<() => void>()
 const subscribe = (cb: () => void) => { listeners.add(cb); return () => { listeners.delete(cb) } }
 const read = (): PipSpecies => {
@@ -18,11 +18,11 @@ export function commonPetType(breed: string | null | undefined): CommonPet | nul
   return t === 'rabbit' || t === 'hamster' || t === 'guinea pig' || t === 'parrot' ? t : null
 }
 
-/** Which Pip to draw: dogs and cats as themselves, common "other" pets by their type, anything else the dog. */
+/** Which Pip to draw: dogs and cats as themselves, common "other" pets by their type, any other pet the generic critter. */
 export function pipKindFor(species: Species, breed?: string | null): PipSpecies {
   if (species !== 'other') return species
   const t = commonPetType(breed)
-  return t === 'guinea pig' ? 'guinea' : t ?? 'dog'
+  return t === 'guinea pig' ? 'guinea' : t ?? 'other'
 }
 
 /** The pet type every Pip and task icon follows. */

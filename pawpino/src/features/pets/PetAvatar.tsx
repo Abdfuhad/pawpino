@@ -1,12 +1,22 @@
 import { otherPetGlyph } from './otherPetGlyphs'
 import type { Pet } from './petsApi'
 
+// Any other pet: a friendly round critter with two small ears.
+const GENERIC_GLYPH = (
+  <>
+    <circle cx="6.5" cy="7" r="3" /><circle cx="17.5" cy="7" r="3" />
+    <circle cx="12" cy="13.5" r="7.5" />
+    <circle cx="9.2" cy="12.5" r="1.2" fill="#fff" /><circle cx="14.8" cy="12.5" r="1.2" fill="#fff" />
+    <ellipse cx="12" cy="15.8" rx="1.6" ry="1.1" fill="#fff" />
+  </>
+)
+
 /** Photo if there is one, else a species glyph in a white box. */
 export function PetAvatar({ pet, size = 40, className = '' }: { pet: Pick<Pet, 'name' | 'species' | 'photo_url'> & { breed?: string | null }; size?: number; className?: string }) {
   if (pet.photo_url) {
     return <img src={pet.photo_url} alt={pet.name} width={size} height={size} className={`rounded-xl border-2 border-ink object-cover ${className}`} style={{ width: size, height: size }} />
   }
-  const other = pet.species === 'other' ? otherPetGlyph(pet.breed) : null
+  const other = pet.species === 'other' ? (otherPetGlyph(pet.breed) ?? GENERIC_GLYPH) : null
   return (
     <span className={`flex flex-none items-center justify-center rounded-xl border-2 border-ink bg-white ${className}`} style={{ width: size, height: size }} aria-hidden="true">
       <svg width={size * 0.6} height={size * 0.6} viewBox="0 0 24 24" fill="#111">
