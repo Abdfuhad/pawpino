@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router'
 import { formatTime } from '@/shared/lib/dates'
 import { motion } from 'motion/react'
-import { WalkIcon } from './icons'
+import { TaskIcon } from './icons'
 import { TaskScene } from './TaskScene'
 import type { TodayTask } from './tasksApi'
 
@@ -35,14 +35,10 @@ export function NextActionCard({ task, petName, walkGoalMin, greeting, onMeal, o
           onClick={() => (isWalk ? navigate('/walk') : isMeal ? onMeal() : onDone())}
           className="flex h-13 flex-1 items-center justify-center gap-2 rounded-[26px] border-[2.5px] border-ink bg-ink text-[17px] font-semibold text-white shadow-[0_4px_0_#FFC531] active:translate-y-0.5 active:shadow-none"
         >
-          {isWalk ? <><WalkIcon size={26} stroke="#fff" /> Start walk</> : isMeal ? <><BowlIconWhite /> Fed!</> : 'Done'}
+          <TaskIcon kind={task.kind} title={task.title} size={26} color="#fff" /> {isWalk ? 'Start walk' : isMeal ? 'Fed!' : 'Done'}
         </button>
         <button type="button" onClick={onLater} className="h-13 w-24 rounded-[26px] border-[2.5px] border-ink bg-white text-base font-semibold">Later</button>
       </div>
     </motion.section>
   )
-}
-
-function BowlIconWhite() {
-  return <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h16a8 8 0 01-16 0z" /><path d="M8 8a4 4 0 018 0" /></svg>
 }

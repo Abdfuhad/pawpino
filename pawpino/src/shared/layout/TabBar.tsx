@@ -1,13 +1,13 @@
 import { NavLink } from 'react-router'
 import { cn } from '@/shared/lib/utils'
 
-const ICON = { width: 22, height: 22, viewBox: '0 0 24 24', fill: 'none', stroke: '#111', strokeWidth: 2.2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const
+const ICON = { width: 22, height: 22, viewBox: '0 0 24 24', fill: '#111', 'aria-hidden': true } as const
 
 const TABS = [
-  { to: '/today', label: 'Today', d: 'M4 11l8-7 8 7v9H4z' },
-  { to: '/health', label: 'Health', d: 'M12 20s-7-4.4-7-10a4 4 0 017-2.4A4 4 0 0119 10c0 5.6-7 10-7 10z' },
-  { to: '/tips', label: 'Tips', d: 'M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9V16h7v-2.1A6 6 0 0012 3z' },
-  { to: '/profile', label: 'Profile', d: 'M4 20c1-4 4-6 8-6s7 2 8 6M12 4a4 4 0 100 8 4 4 0 000-8z' },
+  { to: '/today', label: 'Today', d: 'M12 2.8l9.5 7.9V21h-6.6v-6.2H9.1V21H2.5V10.7z' },
+  { to: '/health', label: 'Health', d: 'M12 21s-8.5-5.2-8.5-11.2A4.8 4.8 0 0112 7.1a4.8 4.8 0 018.5 2.7C20.5 15.8 12 21 12 21z' },
+  { to: '/tips', label: 'Tips', d: 'M12 2a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2zM9 19h6v1.5a1.5 1.5 0 01-1.5 1.5h-3A1.5 1.5 0 019 20.5z' },
+  { to: '/profile', label: 'Profile', d: 'M12 3.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9zM3.5 21c0-4.4 3.8-7 8.5-7s8.5 2.6 8.5 7z' },
 ]
 
 export function TabBar() {

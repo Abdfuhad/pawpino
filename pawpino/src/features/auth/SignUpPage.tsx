@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router'
 import { toast } from 'sonner'
 import { z } from 'zod'
 import { BigButton } from '@/shared/components/BigButton'
+import { afterAuthPath } from '@/features/family/pendingJoin'
 import { Field } from '@/shared/components/Field'
 import { AppleIcon, AuthShell, GoogleIcon, OrDivider } from './AuthShell'
 import { signUpWithEmail } from './authApi'
@@ -23,7 +24,7 @@ export function SignUpPage() {
     setError(null)
     try {
       await signUpWithEmail(form)
-      navigate('/setup/card')
+      navigate(afterAuthPath('/setup/card'))
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Something went wrong')
     } finally {

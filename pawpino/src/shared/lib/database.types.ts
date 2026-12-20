@@ -53,6 +53,8 @@ export type EmergencyInfoRow = {
   owner_name: string | null; owner_phone: string | null; lost_mode: boolean
 }
 export type NotificationRow = { id: string; user_id: string; title: string; body: string | null; kind: string; read: boolean; created_at: string }
+export type PetMemberRow = { pet_id: string; user_id: string; joined_at: string }
+export type PetInviteRow = { pet_id: string; token: string; expires_at: string }
 export type SavedTipRow = { user_id: string; tip_slug: string; created_at: string }
 
 export type Database = {
@@ -72,10 +74,15 @@ export type Database = {
       emergency_info: Table<EmergencyInfoRow, 'pet_id'>
       notifications: Table<NotificationRow, 'user_id' | 'title' | 'kind', 'created_at'>
       saved_tips: Table<SavedTipRow, 'user_id' | 'tip_slug', 'created_at'>
+      pet_members: Table<PetMemberRow, 'pet_id' | 'user_id', 'joined_at'>
+      pet_invites: Table<PetInviteRow, 'pet_id' | 'token' | 'expires_at'>
     }
     Views: Record<string, never>
     Functions: {
       owns_pet: { Args: { p: string }; Returns: boolean }
+      preview_invite: { Args: { p_token: string }; Returns: { pet_name: string; species: Species; photo_url: string | null; owner_name: string | null }[] }
+      join_pet: { Args: { p_token: string }; Returns: string }
+      list_pet_members: { Args: { p_pet: string }; Returns: { user_id: string; display_name: string | null; joined_at: string }[] }
       get_public_card: { Args: { p_id: string }; Returns: Pick<PetRow, 'id' | 'name' | 'breed' | 'species' | 'sex' | 'age_band' | 'photo_url'>[] }
     }
     Enums: {

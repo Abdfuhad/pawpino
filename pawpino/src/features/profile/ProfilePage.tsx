@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { toast } from 'sonner'
 import { signOut } from '@/features/auth/authApi'
+import { useSession } from '@/features/auth/useSession'
 import { AGE_WORDS, SEX_LABEL } from '@/features/pets/labels'
 import { PetAvatar } from '@/features/pets/PetAvatar'
 import { uploadPetPhoto } from '@/features/pets/petsApi'
@@ -20,6 +21,7 @@ export function ProfilePage() {
   const { pet } = useActivePet()
   const update = useUpdatePet()
   const navigate = useNavigate()
+  const uid = useSession().session?.user.id
   const qc = useQueryClient()
   const [goalOpen, setGoalOpen] = useState(false)
   const [cameraOpen, setCameraOpen] = useState(false)
@@ -31,6 +33,8 @@ export function ProfilePage() {
     onError: () => toast.error('Couldn’t save the photo. Check your connection and try again.'),
   })
   if (!pet) return null
+  // A family member sees the pet but only its creator (the admin) edits it.
+  const isMember = !!uid && !!pet.owner_id && pet.owner_id !== uid
   const goal = pet.walk_goal_min
   const setGoal = (n: number) => update.mutate({ id: pet.id, patch: { walk_goal_min: Math.min(GOAL_MAX, Math.max(GOAL_MIN, n)) } })
   // No push in v1: reminders are the in-app bell, so there is nothing to ask the browser for.
@@ -55,11 +59,11 @@ export function ProfilePage() {
           <h1 className="text-[26px] font-semibold leading-tight">{pet.name}</h1>
           <p className="text-[15px] text-brown">{[pet.breed, SEX_LABEL[pet.sex].toLowerCase(), AGE_WORDS[pet.age_band]].filter(Boolean).join(', ')}</p>
         </div>
-        <Link to={`/pets/${pet.id}/edit`} className="flex min-h-11 items-center rounded-3xl border-2 border-ink bg-white px-4 text-sm font-semibold">Edit</Link>
+        {!isMember && <Link to={`/pets/${pet.id}/edit`} className="flex min-h-11 items-center rounded-3xl border-2 border-ink bg-white px-4 text-sm font-semibold">Edit</Link>}
       </div>
       <div className="flex flex-col gap-2.5">
         <Link to={`/share/${pet.id}`} className={row}><Row title="Care card" hint={`Share ${pet.name}'s card`} /><ChevronRight /></Link>
-        <div className={`${row} opacity-60`} aria-disabled="true"><Row title="Family sharing" hint="Share care with family, coming soon" /></div>
+        <Link to="/profile/family" className={row}><Row title="Family sharing" hint="Share reminders, health and emergency card" /><ChevronRight /></Link>
         <button type="button" onClick={reminders} className={row}><Row title="Reminders" hint="Walks, meals, vaccines" /><ChevronRight /></button>
         <div className={`${row} flex-col items-stretch py-3`}>
           <button type="button" onClick={() => setGoalOpen((o) => !o)} aria-expanded={goalOpen} className="flex w-full items-center gap-3 text-left"><Row title="Walk goal" hint={`${goal} minutes a day`} /><ChevronRight /></button>

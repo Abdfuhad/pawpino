@@ -36,7 +36,7 @@ Feature-based. `src/app` (router, providers, route guards), `src/shared` (tokens
 
 ## Supabase
 
-Hosted project belongs to the user's friend; the CLI is not logged in here. URL and publishable key live in `pawpino/.env.local` (gitignored). Schema changes: edit `supabase/migrations/*.sql`, regenerate `supabase/pawpino-setup.sql` (concatenation of the three migrations) and have the owner paste it into the dashboard SQL Editor. There is no Docker on this machine: RLS is tested with PGlite in `supabase/tests/`, storage policies are not covered there.
+Hosted project belongs to the user's friend; the CLI is not logged in here. URL and publishable key live in `pawpino/.env.local` (gitignored). Schema changes: edit `supabase/migrations/*.sql`, regenerate `supabase/pawpino-setup.sql` (concatenation of the three migrations) and have the owner paste it into the dashboard SQL Editor. The setup file is for a fresh project; an existing project gets only the new migration file pasted (e.g. `0012_family_sharing.sql`). There is no Docker on this machine: RLS is tested with PGlite in `supabase/tests/`, storage policies are not covered there.
 
 ## Testing conventions
 

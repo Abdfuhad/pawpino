@@ -23,7 +23,7 @@ beforeEach(() => {
 it('shows rows, steps the walk goal within bounds and logs out', async () => {
   renderWithRouter(<Routes><Route path="/profile" element={<ProfilePage />} /><Route path="/" element={<p>welcome</p>} /></Routes>, { route: '/profile' })
   expect(screen.getByText('Labrador, male, 1 to 3 years')).toBeInTheDocument()
-  expect(screen.getByText('Share care with family, coming soon')).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: /Family sharing/ })).toBeInTheDocument()
   expect(screen.getByRole('link', { name: /Care card/ })).toHaveAttribute('href', '/share/p1')
   fireEvent.click(screen.getByRole('button', { name: /Walk goal/ }))
   fireEvent.click(screen.getByRole('button', { name: 'More' }))

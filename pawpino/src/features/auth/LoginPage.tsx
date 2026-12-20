@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { toast } from 'sonner'
 import { BigButton } from '@/shared/components/BigButton'
+import { afterAuthPath } from '@/features/family/pendingJoin'
 import { Field } from '@/shared/components/Field'
 import { Pip } from '@/shared/pip/Pip'
 import { AppleIcon, AuthShell, GoogleIcon, OrDivider } from './AuthShell'
@@ -19,7 +20,7 @@ export function LoginPage() {
     setError(null)
     try {
       await signInWithEmail(form)
-      navigate('/today')
+      navigate(afterAuthPath('/today'))
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Something went wrong')
     } finally {
