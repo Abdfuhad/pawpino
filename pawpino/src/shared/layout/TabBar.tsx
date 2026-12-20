@@ -18,7 +18,7 @@ export function TabBar() {
           key={t.to}
           to={t.to}
           className={({ isActive }) =>
-            cn('flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-card text-xs', isActive ? 'bg-yellow font-semibold' : 'font-medium')
+            cn('flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-card text-xs', 'border-2', isActive ? 'border-ink bg-yellow font-semibold shadow-[0_3px_0_#111]' : 'border-transparent font-medium')
           }
         >
           <svg {...ICON}><path d={t.d} /></svg>

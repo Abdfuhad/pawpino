@@ -18,8 +18,8 @@ export function WeekDots({ week }: { week: WeekDay[] }) {
           transition={{ delay: i * 0.04 }}
           className={cn(
             'flex h-8.5 items-center justify-center rounded-full border-2 text-[13px] font-semibold',
-            d.done ? 'border-ink bg-yellow text-ink' : 'border-sand bg-[#F4EEDD] text-[#6B6250]',
-            d.isToday && !d.done && 'border-ink bg-white text-ink',
+            d.done ? 'border-ink bg-yellow text-ink shadow-[0_3px_0_#111]' : 'border-sand bg-[#F4EEDD] text-[#6B6250]',
+            d.isToday && !d.done && 'border-ink bg-yellow text-ink shadow-[0_3px_0_#111]',
           )}
         >
           {LETTERS[i]}

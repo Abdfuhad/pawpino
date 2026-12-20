@@ -74,11 +74,11 @@ it('renders the No tasks today empty state when the pet has no tasks', () => {
 
 it('opens the meal reminder dialog when the next task is a meal', async () => {
   setup([task('t3', 'meal', 'Dinner', '18:30:00')])
-  await userEvent.click(screen.getByRole('button', { name: /Buddy's fed/ }))
+  await userEvent.click(screen.getByRole('button', { name: /Fed!/ }))
   const dialog = screen.getByRole('dialog')
   expect(within(dialog).getByText('Dinner time for Buddy!')).toBeInTheDocument()
-  expect(within(dialog).getByRole('button', { name: 'Remind me in 15 min' })).toBeInTheDocument()
-  await userEvent.click(within(dialog).getByRole('button', { name: 'Skip this meal' }))
+  expect(within(dialog).getByRole('button', { name: 'Snooze 15 min' })).toBeInTheDocument()
+  await userEvent.click(within(dialog).getByRole('button', { name: 'Skip' }))
   expect(logTask).toHaveBeenCalledWith({ taskId: 't3', status: 'skipped' })
 })
 
@@ -111,7 +111,7 @@ it('shows the load error instead of "No tasks today" when fetching tasks fails',
 it('the yellow card button is named after a custom task and marks it done', async () => {
   setup([task('t5', 'custom', 'brushing', '12:45:00')])
   const next = screen.getByRole('region', { name: 'Up next' })
-  await userEvent.click(within(next).getByRole('button', { name: 'Buddy brushed!' }))
+  await userEvent.click(within(next).getByRole('button', { name: 'Done' }))
   expect(logTask).toHaveBeenCalledWith({ taskId: 't5', status: 'done' })
 })
 

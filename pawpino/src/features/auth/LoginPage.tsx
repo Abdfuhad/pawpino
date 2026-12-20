@@ -47,10 +47,10 @@ export function LoginPage() {
       />
       {error && <p role="alert" className="text-sm text-coral">{error}</p>}
       <BigButton disabled={!valid || busy} onClick={submit}>Log in</BigButton>
-      <OrDivider>or with email</OrDivider>
+      <OrDivider>or</OrDivider>
       <div className="flex flex-col gap-2">
-        <BigButton variant="secondary" icon={<GoogleIcon />} onClick={() => toast('Coming soon')}>Continue with Google</BigButton>
-        <BigButton variant="secondary" icon={<AppleIcon />} onClick={() => toast('Coming soon')}>Continue with Apple</BigButton>
+        <BigButton variant="secondary" icon={<GoogleIcon />} onClick={() => toast('Google sign-in is coming soon. Use your email for now.')}>Continue with Google</BigButton>
+        <BigButton variant="secondary" icon={<AppleIcon />} onClick={() => toast('Apple sign-in is coming soon. Use your email for now.')}>Continue with Apple</BigButton>
       </div>
       <div className="flex-1" />
       <Link to="/signup" className="flex min-h-11 items-center justify-center text-[15px] font-medium">

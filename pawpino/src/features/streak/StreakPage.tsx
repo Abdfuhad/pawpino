@@ -64,7 +64,7 @@ export function StreakPage() {
       </div>
       <div className="flex items-center gap-3 rounded-[20px] border-[2.5px] border-ink bg-paleyellow px-3.5 py-3">
         <Pip pose="done" size={44} />
-        <span className="text-sm">Green days mean every task was done.</span>
+        <span className="text-sm">Yellow days mean every task was done. Keep the chain going!</span>
       </div>
     </div>
   )

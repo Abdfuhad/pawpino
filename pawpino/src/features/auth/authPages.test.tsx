@@ -30,7 +30,7 @@ it('shows the auth error and keeps OAuth as coming soon', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Log in' }))
   expect(await screen.findByRole('alert')).toHaveTextContent('Invalid login credentials')
   fireEvent.click(screen.getByRole('button', { name: /Continue with Google/ }))
-  expect(toast).toHaveBeenCalledWith('Coming soon')
+  expect(toast).toHaveBeenCalledWith('Google sign-in is coming soon. Use your email for now.')
 })
 
 it('signs up with a name and goes to the care card', async () => {

@@ -36,10 +36,10 @@ export function SignUpPage() {
       <p className="text-sm text-brown">Save your pet's card so it's safe on every phone.</p>
       <h1 className="text-[26px] font-semibold leading-tight">Create your account</h1>
       <div className="flex flex-col gap-2">
-        <BigButton variant="secondary" icon={<GoogleIcon />} onClick={() => toast('Coming soon')}>Continue with Google</BigButton>
-        <BigButton variant="secondary" icon={<AppleIcon />} onClick={() => toast('Coming soon')}>Continue with Apple</BigButton>
+        <BigButton variant="secondary" icon={<GoogleIcon />} onClick={() => toast('Google sign-in is coming soon. Use your email for now.')}>Continue with Google</BigButton>
+        <BigButton variant="secondary" icon={<AppleIcon />} onClick={() => toast('Apple sign-in is coming soon. Use your email for now.')}>Continue with Apple</BigButton>
       </div>
-      <OrDivider>or with email</OrDivider>
+      <OrDivider>or sign up with email</OrDivider>
       <Field label="What should we call you?" placeholder="Your first name" autoComplete="given-name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
       <Field label="Email" type="email" placeholder="you@example.com" autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
       <Field
