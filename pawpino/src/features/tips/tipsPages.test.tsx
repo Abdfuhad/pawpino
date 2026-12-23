@@ -68,3 +68,13 @@ it('Food tab mixes food videos and blogs in with the food tips', () => {
   expect(screen.getByRole('link', { name: /dog food ingredients/i })).toBeInTheDocument()
   expect(screen.queryByRole('link', { name: /how much should i feed my cat/i })).not.toBeInTheDocument()
 })
+
+it('the Saved tab lists the tips you saved, or says how to save one', () => {
+  renderWithRouter(<Routes><Route path="/tips" element={<TipsPage />} /></Routes>, { route: '/tips' })
+  fireEvent.click(screen.getByRole('tab', { name: 'Saved' }))
+  expect(screen.getByText('Fresh water, always')).toBeInTheDocument()
+  vi.mocked(useSavedTips).mockReturnValue({ data: [] } as never)
+  renderWithRouter(<Routes><Route path="/tips" element={<TipsPage />} /></Routes>, { route: '/tips' })
+  fireEvent.click(screen.getAllByRole('tab', { name: 'Saved' })[1])
+  expect(screen.getByText('Nothing saved yet. Tap Save on a tip to keep it here.')).toBeInTheDocument()
+})
