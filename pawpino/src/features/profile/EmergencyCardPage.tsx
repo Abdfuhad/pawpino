@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { useVaccines, useWeights } from '@/features/health/useHealth'
 import { vaccineSummary } from '@/features/health/vaccines'
 import { SEX_LABEL } from '@/features/pets/labels'
+import { PetAvatar } from '@/features/pets/PetAvatar'
+import { PawIcon } from '@/features/today/icons'
 import { useActivePet } from '@/features/pets/usePets'
 import { PageHeader } from '@/shared/layout/PageHeader'
 import { toLocalDate } from '@/shared/lib/dates'
@@ -39,17 +41,30 @@ export function EmergencyCardPage() {
           <h2 className="text-[26px] font-semibold leading-tight">If {pet.name} needs help fast</h2>
           <p className="text-[15px] text-brown">Show this to a vet or a finder.</p>
         </div>
-        <section aria-label="Emergency details" className={`flex flex-col gap-3 rounded-[22px] border-[2.5px] border-ink p-4 shadow-[0_5px_0_#111] ${lost ? 'bg-coral/20' : 'bg-card'}`}>
-          <div>
-            <p className="text-[22px] font-semibold leading-tight">{pet.name}</p>
-            <p className="text-sm text-brown">{line}</p>
+        <section
+          aria-label="Emergency details"
+          className={`relative flex min-h-[230px] flex-col gap-3 overflow-hidden rounded-[22px] border-[2.5px] border-ink p-4 shadow-[0_6px_0_#111] ${lost ? 'bg-[linear-gradient(135deg,#FF8F7A_0%,#E8534A_100%)]' : 'bg-[linear-gradient(135deg,#FFE27A_0%,#FFC531_55%,#F2A65A_100%)]'}`}
+        >
+          <span aria-hidden="true" className="pointer-events-none absolute -bottom-10 -right-8 rotate-[-18deg] opacity-[0.09]"><PawIcon size={190} color="#111" /></span>
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.18em]">Pawpino · Pet ID</span>
+            {lost && <span className="rounded-full border-2 border-ink bg-white px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide">Lost pet</span>}
           </div>
-          {rows.map(([k, v]) => (
-            <div key={k} className="flex flex-col border-t-2 border-sand pt-2.5">
-              <span className="text-xs font-semibold uppercase tracking-[0.08em] text-brown">{k}</span>
-              <span className="text-[15px] font-medium">{v || 'Not added yet'}</span>
+          <div className="flex items-center gap-3">
+            <PetAvatar pet={pet} size={56} className="flex-none rounded-2xl" />
+            <div className="min-w-0">
+              <p className="truncate text-[24px] font-semibold leading-tight">{pet.name}</p>
+              <p className="text-sm">{line}</p>
             </div>
-          ))}
+          </div>
+          <dl className="grid grid-cols-2 gap-x-3 gap-y-2.5">
+            {rows.map(([k, v]) => (
+              <div key={k} className="min-w-0">
+                <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] opacity-70">{k}</dt>
+                <dd className="break-words text-[14px] font-semibold leading-snug">{v || 'Not added yet'}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
         <button type="button" onClick={() => setEditing(true)} className="min-h-11 self-start text-[15px] font-semibold underline">Edit details</button>
         <div className="flex-1" />

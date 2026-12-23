@@ -21,7 +21,7 @@ export function OfflineBanner() {
   return (
     <div role="status" className="mx-6 mt-3 rounded-card border-[2.5px] border-ink bg-sky px-4 py-2 text-sm">
       <span className="font-semibold">You're offline</span>
-      <span className="text-brown"> — We'll save what you do and sync later.</span>
+      <span className="text-brown"> — we'll keep your changes safe and sync them when you're back online.</span>
     </div>
   )
 }

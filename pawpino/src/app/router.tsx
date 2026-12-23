@@ -3,6 +3,8 @@ import { ForgotPasswordPage } from '@/features/auth/ForgotPasswordPage'
 import { LoginPage } from '@/features/auth/LoginPage'
 import { SignUpPage } from '@/features/auth/SignUpPage'
 import { CareCardPage } from '@/features/onboarding/CareCardPage'
+import { FamilyPage } from '@/features/family/FamilyPage'
+import { JoinPage } from '@/features/family/JoinPage'
 import { AddPetPage } from '@/features/pets/AddPetPage'
 import { EditPetPage } from '@/features/pets/EditPetPage'
 import { TodayPage } from '@/features/today/TodayPage'
@@ -49,6 +51,7 @@ export const routes: RouteObject[] = [
       { path: '/setup/age', element: <AgeStep /> },
       { path: '/setup/goals', element: <GoalsStep /> },
       { path: '/share/:petId', element: <ShareCardPage /> },
+      { path: '/join/:token', element: <JoinPage /> },
     ],
   },
   {
@@ -76,6 +79,7 @@ export const routes: RouteObject[] = [
           { path: '/health/documents', element: <DocumentsPage /> },
           { path: '/tips/:slug', element: <TipDetailPage /> },
           { path: '/profile/emergency', element: <EmergencyCardPage /> },
+          { path: '/profile/family', element: <FamilyPage /> },
           { path: '/notifications', element: <NotificationsPage /> },
           { path: '/pets/new', element: <AddPetPage /> },
           { path: '/pets/:petId/edit', element: <EditPetPage /> },

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { toast } from 'sonner'
 import { BigButton } from '@/shared/components/BigButton'
+import { afterAuthPath } from '@/features/family/pendingJoin'
 import { Field } from '@/shared/components/Field'
 import { Pip } from '@/shared/pip/Pip'
 import { AppleIcon, AuthShell, GoogleIcon, OrDivider } from './AuthShell'
@@ -19,7 +20,7 @@ export function LoginPage() {
     setError(null)
     try {
       await signInWithEmail(form)
-      navigate('/today')
+      navigate(afterAuthPath('/today'))
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Something went wrong')
     } finally {
@@ -47,10 +48,10 @@ export function LoginPage() {
       />
       {error && <p role="alert" className="text-sm text-coral">{error}</p>}
       <BigButton disabled={!valid || busy} onClick={submit}>Log in</BigButton>
-      <OrDivider>or with email</OrDivider>
+      <OrDivider>or</OrDivider>
       <div className="flex flex-col gap-2">
-        <BigButton variant="secondary" icon={<GoogleIcon />} onClick={() => toast('Coming soon')}>Continue with Google</BigButton>
-        <BigButton variant="secondary" icon={<AppleIcon />} onClick={() => toast('Coming soon')}>Continue with Apple</BigButton>
+        <BigButton variant="secondary" icon={<GoogleIcon />} onClick={() => toast('Google sign-in is coming soon. Use your email for now.')}>Continue with Google</BigButton>
+        <BigButton variant="secondary" icon={<AppleIcon />} onClick={() => toast('Apple sign-in is coming soon. Use your email for now.')}>Continue with Apple</BigButton>
       </div>
       <div className="flex-1" />
       <Link to="/signup" className="flex min-h-11 items-center justify-center text-[15px] font-medium">

@@ -73,7 +73,6 @@ export function TodayPage() {
   return (
     <div className="flex flex-1 flex-col gap-4 px-6 pb-6 pt-4">
       <TabHeader pet={pet} />
-      <DocumentsCard pet={pet} />
 
       {tasksLoading ? null : tasksError && tasks.length === 0 ? (
         <EmptyState variant="error" petName={tasksError.message} onAction={() => refetch()} />
@@ -103,6 +102,7 @@ export function TodayPage() {
             <WeekDots week={streak.week} />
           </section>
           {(open.length > 0 || !hasVaccineDates) && <ComingUpList title="Coming up" meta={`${open.length} left`} tasks={open} onToggle={toggle} onRemove={setRemoving} showVaccineNudge={!hasVaccineDates} />}
+          <DocumentsCard pet={pet} />
           {handled.length > 0 && <ComingUpList title="Completed" meta={`${doneCount} of ${tasks.length} done`} tasks={handled} onToggle={toggle} onRemove={setRemoving} />}
           {addButton}
           <TodayTips pet={pet} />

@@ -16,6 +16,11 @@ export const queryKeys = {
     weights: (petId: string) => ['weights', petId] as const,
     emergency: (petId: string) => ['emergency', petId] as const,
   },
+  family: {
+    invite: (petId: string) => ['family-invite', petId] as const,
+    members: (petId: string) => ['family-members', petId] as const,
+    preview: (token: string) => ['family-preview', token] as const,
+  },
   tips: { saved: () => ['saved-tips'] as const },
   notifications: { all: () => ['notifications'] as const },
 }

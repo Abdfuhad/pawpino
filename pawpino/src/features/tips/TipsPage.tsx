@@ -9,25 +9,27 @@ import { cn } from '@/shared/lib/utils'
 import { Pip } from '@/shared/pip/Pip'
 import { pipKindFor } from '@/shared/pip/species'
 import { ResourceCard } from './ResourceCard'
+import { useSavedTips } from './tipsApi'
 import { mixFeed, resourcesFor, resourcesInCategory, TYPE_LABEL, type ResourceType } from './resources'
 import { CATEGORY_LABEL, forPet, tipOfTheDay, tipsFor, type TipCategory } from './tips'
 
-type Filter = 'for' | TipCategory | ResourceType
+type Filter = 'for' | 'saved' | TipCategory | ResourceType
 
 export function TipsPage() {
   const { pet } = useActivePet()
   const [filter, setFilter] = useState<Filter>('for')
+  const { data: saved = [] } = useSavedTips()
   if (!pet) return null
   const mine = tipsFor(pet)
   const today = tipOfTheDay(mine, toLocalDate())
   const kind = pipKindFor(pet.species, pet.breed)
   const isResource = filter === 'news' || filter === 'blog' || filter === 'video'
   const resources = isResource ? resourcesFor(kind, filter) : []
-  const list = isResource ? [] : (filter === 'for' ? mine : mine.filter((t) => t.category === filter)).filter((t) => t.slug !== today?.slug)
+  const list = isResource ? [] : filter === 'saved' ? mine.filter((t) => saved.includes(t.slug)) : (filter === 'for' ? mine : mine.filter((t) => t.category === filter)).filter((t) => t.slug !== today?.slug)
   // Tips tabs mix in the videos, blogs and news for that topic; the first tab mixes everything.
-  const feedResources = filter === 'for' ? (['video', 'blog', 'news'] as const).flatMap((t) => resourcesFor(kind, t)) : isResource ? [] : resourcesInCategory(kind, filter)
+  const feedResources = filter === 'for' ? (['video', 'blog', 'news'] as const).flatMap((t) => resourcesFor(kind, t)) : isResource || filter === 'saved' ? [] : resourcesInCategory(kind, filter)
   const feed = mixFeed(list, feedResources)
-  const filters: { v: Filter; label: string }[] = [{ v: 'for', label: `For ${pet.name}` }, { v: 'food', label: 'Food' }, { v: 'health', label: 'Health' }, { v: 'training', label: 'Training' }, { v: 'news', label: TYPE_LABEL.news }, { v: 'blog', label: TYPE_LABEL.blog }, { v: 'video', label: TYPE_LABEL.video }]
+  const filters: { v: Filter; label: string }[] = [{ v: 'for', label: `For ${pet.name}` }, { v: 'saved', label: 'Saved' }, { v: 'food', label: 'Food' }, { v: 'health', label: 'Health' }, { v: 'training', label: 'Training' }, { v: 'news', label: TYPE_LABEL.news }, { v: 'blog', label: TYPE_LABEL.blog }, { v: 'video', label: TYPE_LABEL.video }]
 
   return (
     <div className="flex flex-1 flex-col gap-4 px-6 pb-6 pt-4">
@@ -71,7 +73,7 @@ export function TipsPage() {
             <ChevronRight />
           </Link>
         ))(item.tip))}
-        {!isResource && feed.length === 0 && <p className="py-6 text-center text-sm text-brown">No {filter === 'for' ? '' : CATEGORY_LABEL[filter as TipCategory].toLowerCase()} tips for {pet.name} yet.</p>}
+        {!isResource && feed.length === 0 && <p className="py-6 text-center text-sm text-brown">{filter === 'saved' ? 'Nothing saved yet. Tap Save on a tip to keep it here.' : `No ${filter === 'for' ? '' : CATEGORY_LABEL[filter as TipCategory].toLowerCase()} tips for ${pet.name} yet.`}</p>}
       </div>
     </div>
   )
